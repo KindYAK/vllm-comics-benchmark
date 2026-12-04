@@ -76,3 +76,37 @@ def combined_normalized_loss(true_order, classified_order, alpha=0.5):
     # Combine losses
     combined_loss = alpha * lcs_loss + (1 - alpha) * bsd_loss
     return combined_loss
+
+
+def item_loss(predicted_true_order):
+    """Loss for one comic: predicted_true_order lists true panel indices in the model's order."""
+    n = len(predicted_true_order)
+    return combined_normalized_loss(list(range(n)), list(predicted_true_order))
+
+
+def stratified_mean(values, strata, stratum_sizes):
+    """Full-dataset estimate of a mean from a stratified sample, with its standard error.
+
+    values[i] belongs to stratum strata[i]; stratum_sizes[h] is N_h, the number of comics
+    stratum h has in the full dataset. Strata of the full dataset that have no sampled
+    item are dropped and their weight is spread over the others (reported as coverage).
+    """
+    import math
+    from collections import defaultdict
+
+    by = defaultdict(list)
+    for v, h in zip(values, strata):
+        by[h].append(v)
+    total = sum(stratum_sizes[h] for h in by)
+    mean = 0.0
+    var = 0.0
+    for h, vs in by.items():
+        n_h, N_h = len(vs), stratum_sizes[h]
+        w = N_h / total
+        m = sum(vs) / n_h
+        mean += w * m
+        if n_h > 1:
+            s2 = sum((v - m) ** 2 for v in vs) / (n_h - 1)
+            var += w * w * s2 / n_h * max(0.0, 1 - n_h / N_h)
+    coverage = total / sum(stratum_sizes.values())
+    return mean, math.sqrt(var), coverage

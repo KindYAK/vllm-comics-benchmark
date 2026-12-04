@@ -1,20 +1,34 @@
 [tool.poetry]
 name = "llm-comics-benchmark"
-version = "0.1.0"
-description = ""
+version = "0.2.0"
+description = "Benchmark: can vision LLMs restore the order of shuffled comic panels?"
 authors = ["Kirill Yakunin <yakunin.k@mail.ru>"]
 readme = "README.md"
+packages = [{ include = "bench" }]
 
 [tool.poetry.dependencies]
 python = "^3.11"
-jupyter = "^1.0.0"
-opencv-python = "^4.10.0.84"
-urllib3 = "^2.2.2"
+httpx = ">=0.27"
 pillow = "^10.4.0"
-openai = "^1.43.0"
-tenacity = "^9.0.0"
 python-dotenv = "^1.0.1"
-scipy = "^1.14.1"
+numpy = ">=1.26"
+matplotlib = ">=3.8"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+
+[tool.poetry.group.kumiko]
+optional = true
+
+[tool.poetry.group.kumiko.dependencies]
+# only needed to cut new comics into panels with kumiko
+opencv-python = "^4.10.0.84"
+
+[tool.poetry.group.notebook]
+optional = true
+
+[tool.poetry.group.notebook.dependencies]
+jupyter = "^1.0.0"
 
 [build-system]
 requires = ["poetry-core"]
