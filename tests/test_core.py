@@ -83,7 +83,8 @@ def test_allocate():
 
 
 def test_registry_defaults():
-    assert registry.get("glm-5.4").default_effort == "high"
+    no_medium = registry.Model("x", "v/x", "L", "X", 1, "sync", None, (1, 1), (1, 1), ("low", "high"))
+    assert no_medium.default_effort == "high"
     assert registry.get("claude-haiku-4.5").default_effort is None
     assert registry.get("claude-opus-5.5").default_effort == "medium"
     for m in registry.MODELS:

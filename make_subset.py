@@ -19,7 +19,7 @@ sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comic
 two strongest screeners (or all but one screener) agree on the same wrong order, which often
 means the panel cut or its reading order is wrong. Check those by eye.
 
-  python make_subset.py --k 160 --frontier-k 100
+  python make_subset.py --k 180 --frontier-k 100
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
 """
 from __future__ import annotations
@@ -79,7 +79,7 @@ def allocate(sizes: dict[str, int], weights: dict[str, float], k: int, minimum: 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--k", type=int, default=160, help="size of the core subset")
+    ap.add_argument("--k", type=int, default=180, help="size of the core subset")
     ap.add_argument("--frontier-k", type=int, default=100, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
     ap.add_argument("--min", type=int, default=4, help="minimum comics per stratum in core")
