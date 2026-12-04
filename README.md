@@ -4,17 +4,16 @@
 
 **Can a vision LLM put shuffled comic panels back in order?**
 
-1794 xkcd comics · 7305 panels · Claude and GPT generations from small models to flagships · cost vs quality
+1794 xkcd comics · 7305 panels · any vision LLM through OpenRouter · quality vs cost and reasoning effort
 
 [![python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![status](https://img.shields.io/badge/status-v2%20%E2%80%94%20runs%20pending-f2a600)](#status)
-[![models](https://img.shields.io/badge/models-15-257de0)](#models)
+[![comics](https://img.shields.io/badge/comics-1794-257de0)](#how-it-works)
 [![runs via](https://img.shields.io/badge/runs%20via-OpenRouter-6566F1)](https://openrouter.ai/docs/batch-quickstart)
 [![code license](https://img.shields.io/badge/code-CC%20BY%204.0-00b894)](LICENSE)
 [![data](https://img.shields.io/badge/comics-xkcd%20CC%20BY--NC%202.5-9c9c9c)](https://xkcd.com/license.html)
 
-[How it works](#how-it-works) · [Models](#models) · [Plan and budget](#plan-and-budget) ·
-[Related work](#related-work) · [Quickstart](#quickstart) · [Citation](#citation)
+[How it works](#how-it-works) · [v2](#v2-why-the-2024-numbers-are-void) · [Related work](#related-work) ·
+[Quickstart](#quickstart) · [Citation](#citation)
 
 </div>
 
@@ -29,21 +28,15 @@ counter overflowing from 32,767 to −32,768 *is* the joke, and it also fixes th
 ordering is cheap to score automatically, hard to game, and graded rather than pass/fail, which
 makes it a good probe of narrative understanding across model sizes and reasoning budgets.
 
-## Status
-
-**v2 is built, no model has been run yet.** The 2024 numbers turned out to be void (see
-[below](#v2-why-the-2024-numbers-are-void)). The pipeline, the difficulty-weighted subset and the
-chart are ready; results and the cost-vs-quality chart will appear here after the run.
-
 ## How it works
 
 ```mermaid
 flowchart LR
     A["1794 xkcd comics<br/>cut into panels"] --> B["fixed random shuffle<br/>per comic"]
-    B --> C["screening on all comics<br/>Haiku 5.5 · GPT-6 Luna · GPT-6.2 Sol"]
+    B --> C["screening on all comics<br/>small and strong models"]
     C --> D["difficulty strata<br/>panel count × tercile"]
-    D --> E["core subset · 130 comics<br/>every model, default effort"]
-    D --> F["frontier subset · 50 comics<br/>reasoning-effort sweep"]
+    D --> E["core subset<br/>every model, default effort"]
+    D --> F["frontier subset<br/>reasoning-effort sweep"]
     C --> G["weighted scores =<br/>full-dataset estimates"]
     E --> G
     F --> G
@@ -77,43 +70,6 @@ flowchart LR
 Panels were cut with [Kumiko](https://github.com/njean42/kumiko). Comics where the strong screeners
 agree on the same "wrong" order are listed for a manual check: usually a bad cut or reading order.
 
-## Models
-
-A line on the chart is one generation, from the smallest model to the flagship, at the default
-reasoning effort (`medium`; `high` for models without medium; as-is for models without a
-reasoning control).
-
-| Line | Models | Reasoning sweep |
-|---|---|---|
-| **Claude 5.5** | Haiku 5.5 · Sonnet 5.5 · Opus 5.5 · Fable 5.2 | Opus 5.5: low, high |
-| **Claude 4.x** | Haiku 4.5 · Sonnet 4.6 · Opus 4.8 | |
-| **GPT-6.2** | Sol · Astra | Sol: low, high, xhigh |
-| **GPT-6** | Luna · Sol · Astra | |
-| single points | Grok 4.7 · DeepSeek V4.1 Flash · GPT-4o (the 2024 baseline) | |
-
-GPT-6 and GPT-6.2 have no Terra size, and GPT-6.2 has no Luna yet (OpenRouter, 2026-12-04).
-The registry with prices, tariffs and efforts is [`bench/registry.py`](bench/registry.py).
-
-## Plan and budget
-
-The run is sized for about **$50**:
-
-| Stage | What | Comics | Est. cost |
-|---|---|---|---|
-| 0 · smoke | all 15 models, synchronous, to check that answers parse and efforts apply | 5 | $3 |
-| 1 · screening | Haiku 5.5 and GPT-6 Luna (medium), GPT-6.2 Sol (low) | 1794 | $12 |
-| 2 · core | every model at its default effort | 130 | $32 |
-| 3 · sweep | Opus 5.5 low/high, GPT-6.2 Sol high/xhigh | 50 | $5 |
-| | **total** | | **$52** |
-| options | Fable 5.2 and Astra sweeps, Opus 5.5 xhigh/max, Claude 5 and GPT-5.6 lines, Qwen4 Max, GLM-5.4 | | +$51 |
-
-The cheapest tariff of each model is used: OpenRouter's [Batch API](https://openrouter.ai/docs/guides/features/batch-api)
-(Claude, GPT-6.2, GPT-4o, Grok; about −50%) or the [flex service tier](https://openrouter.ai/docs/guides/features/service-tiers)
-(GPT-6, DeepSeek; about −50%). Estimates assume 1.5k reasoning tokens per 4-panel comic at medium
-effort; [`budget.py`](budget.py) switches to measured token counts after the smoke test, and the
-subset size is picked after screening to keep the total. With 130 comics a model's score has a
-standard error of about ±0.03; differences between models on the same comics are tighter.
-
 ## v2: why the 2024 numbers are void
 
 <picture>
@@ -136,8 +92,11 @@ random (0.57 overall). The 2024 code and results stay in [`legacy/`](legacy) for
 
 ## Related work
 
-Shuffled-sequence ordering is an old idea; applied to comics and multimodal LLMs it took off in
-2025. This repository went public on **2024-10-23** with GPT-4o and GPT-4o-mini runs.
+**To our knowledge, this is the first benchmark built for exactly this setting: restoring the
+order of shuffled comic panels with LLMs.** It went public on **2024-10-23** with GPT-4o and
+GPT-4o-mini runs. Ordering shuffled image sequences is an older idea, and earlier multi-image
+benchmarks include ordering among many tasks; comic-specific panel reordering for multimodal LLMs
+took off in 2025.
 
 | Date | Work | Relation |
 |---|---|---|
@@ -154,10 +113,6 @@ Shuffled-sequence ordering is an old idea; applied to comics and multimodal LLMs
 | Nov 2025 | [AI4VA-FG](https://arxiv.org/abs/2511.06490) | panel and dialog reordering |
 | 2026 | [CHROMIC](https://aclanthology.org/2026.eacl-long.205.pdf) (EACL) · [ComicVQA](https://aclanthology.org/2026.findings-acl.1268/) (ACL Findings) · [CMPM](https://arxiv.org/abs/2608.26866) | panel reordering, panel sorting, multi-panel memes |
 
-What this repository adds: the current model generations side by side, priced, as a cost-vs-quality
-frontier with reasoning-effort sweeps, on a difficulty-weighted subset that keeps full-dataset
-estimates.
-
 ## Quickstart
 
 ```bash
@@ -167,17 +122,16 @@ echo "OPENROUTER_API_KEY=sk-or-..." >> .env
 
 python run.py --model role:core --limit 5 --mode nobatch --dry-run   # what it would cost
 python run.py --model role:core --limit 5 --mode nobatch             # 0 · smoke test
-python budget.py                                                     #     re-estimate with real tokens
 python run.py --model role:screen                                    # 1 · screening, all comics
 python make_subset.py                                                #     -> subsets/core.json, frontier.json
 python run.py --model role:core --subset subsets/core.json --no-wait                       # 2
-python run.py --model role:frontier --effort sweep --subset subsets/frontier.json --no-wait  # 3
+python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait     # 3
 python run.py --collect                                              # wait for batches
 python aggregate.py && python plot.py                                # summary.csv, chart
 ```
 
-`--dry-run` prints the plan and its cost estimate without sending anything; `--max-cost 10` refuses a
-call whose estimate is higher and stops a synchronous run once it has spent that much. After the
+`--dry-run` prints what would run and its estimated cost without sending anything; `--max-cost 10`
+refuses a call whose estimate is higher and stops a synchronous run once it has spent that much. After the
 smoke test, check in `results/raw/` that answers parse and that `reasoning_tokens` change with the
 effort. The panel images (`data/xkcd/<comic>/panel_k.jpg`) are not in the main branch; the
 [`panels`](https://github.com/KindYAK/vllm-comics-benchmark/tree/panels) branch has them under hashed
@@ -195,10 +149,9 @@ names, mapped in [`data/panel_urls.json`](data/panel_urls.json).
 | [`bench/registry.py`](bench/registry.py) | models, lines, tiers, tariffs, prices, efforts, roles |
 | [`bench/metrics.py`](bench/metrics.py) | loss and the stratified estimator |
 | [`bench/estimate.py`](bench/estimate.py) | token and cost estimates, calibrated from results |
-| [`run.py`](run.py) | run models: resume, budget guard, batches |
+| [`run.py`](run.py) | run models: resume, cost guard, batches |
 | [`make_subset.py`](make_subset.py) | difficulty-stratified subsets and suspicious comics |
 | [`aggregate.py`](aggregate.py) · [`plot.py`](plot.py) | summary table and the cost-vs-quality chart |
-| [`budget.py`](budget.py) | cost of the plan, stage by stage |
 | [`publish_panels.py`](publish_panels.py) | stage panels under hashed names for the `panels` branch |
 | [`docs/make_figures.py`](docs/make_figures.py) | the figures of this page |
 | [`legacy/`](legacy) | the 2024 code and results |

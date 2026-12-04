@@ -2,7 +2,7 @@
 
 Prices are USD per 1M tokens: `std` is the regular price (what the cost axis of the
 chart uses, so models are compared at list price), `paid` is what the chosen `mode`
-costs. Refresh with `python budget.py --check-prices` before a big run.
+costs. Check them against https://openrouter.ai/api/v1/models before a big run.
 
 mode:
   flex  - synchronous request with service_tier=flex (about -50%, slower); images inline
@@ -12,7 +12,7 @@ mode:
 role:
   core     - one point per model on the difficulty subset, at the default effort
   frontier - core + a reasoning-effort sweep on the frontier subset
-  extra    - optional, outside the plan; run with --model role:extra
+  extra    - optional models; run with --model role:extra
 
 screen: if set, the model also runs on *all* comics at this effort and its errors define comic
 difficulty (make_subset.py). Screeners span small, mid and strong models of two vendors:
@@ -20,7 +20,8 @@ small ones separate easy comics from the rest, strong ones find the comics that 
 at the top (and, when two strong models agree on the same "wrong" order, a broken panel cut).
 When the screening effort is the default effort, that full run is also the model's point.
 
-`extra_sweep` lists optional efforts on top of the plan (see budget.py).
+`sweep` lists the efforts of the reasoning sweep (besides the default one); any model can have
+one (`--model role:sweep --effort sweep`). `extra_sweep` lists optional sweep efforts.
 """
 from __future__ import annotations
 
@@ -45,7 +46,7 @@ class Model:
     efforts: tuple[str, ...] = ()   # supported reasoning efforts, () = no reasoning control
     role: str = "core"
     sweep: tuple[str, ...] = ()     # efforts of the reasoning sweep (role=frontier)
-    extra_sweep: tuple[str, ...] = ()  # optional efforts, outside the plan
+    extra_sweep: tuple[str, ...] = ()  # optional sweep efforts
     screen: str | None = None       # effort of the full-dataset screening run, None = no screening
     default: str | None = field(default=None)
 
@@ -76,14 +77,13 @@ MODELS: list[Model] = [
     Model("claude-opus-5", "anthropic/claude-opus-5", "Claude 5", "Opus 5", 3,
           "batch", "anthropic", (5, 25), (2.5, 12.5), A5, role="extra"),
     Model("claude-haiku-5.5", "anthropic/claude-haiku-5.5", "Claude 5.5", "Haiku 5.5", 1,
-          "batch", "anthropic", (0.1, 0.5), (0.05, 0.25), A5, screen="medium"),
+          "batch", "anthropic", (0.1, 0.5), (0.05, 0.25), A5, screen="medium", sweep=("low", "high", "xhigh", "max")),
     Model("claude-sonnet-5.5", "anthropic/claude-sonnet-5.5", "Claude 5.5", "Sonnet 5.5", 2,
-          "batch", "anthropic", (2, 10), (1, 5), A5, extra_sweep=("low",)),
+          "batch", "anthropic", (2, 10), (1, 5), A5, extra_sweep=("low", "high", "xhigh", "max")),
     Model("claude-opus-5.5", "anthropic/claude-opus-5.5", "Claude 5.5", "Opus 5.5", 3,
-          "batch", "anthropic", (4, 20), (2, 10), A5, role="frontier", sweep=("low", "high"),
-          extra_sweep=("xhigh", "max")),
+          "batch", "anthropic", (4, 20), (2, 10), A5, role="frontier", sweep=("low", "high", "xhigh", "max")),
     Model("claude-fable-5.2", "anthropic/claude-fable-5.2", "Claude 5.5", "Fable 5.2", 4,
-          "batch", "anthropic", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh")),
+          "batch", "anthropic", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh", "max")),
     # --- OpenAI: flex up to GPT-6.1, batch for 6.2 and 4o ----------------------------------
     Model("gpt-4o-mini", "openai/gpt-4o-mini", "GPT-4o", "4o-mini", 1,
           "batch", "openai", (0.15, 0.6), (0.075, 0.3), role="extra"),
@@ -96,16 +96,16 @@ MODELS: list[Model] = [
     Model("gpt-5.6-sol", "openai/gpt-5.6-sol", "GPT-5.6", "Sol", 3,
           "flex", "openai", (5, 30), (2.5, 15), A5, role="extra"),
     Model("gpt-6-luna", "openai/gpt-6-luna", "GPT-6", "Luna", 1,
-          "flex", "openai", (0.1, 0.5), (0.05, 0.25), A5, screen="medium"),
+          "flex", "openai", (0.1, 0.5), (0.05, 0.25), A5, screen="medium", sweep=("low", "high", "xhigh", "max")),
     Model("gpt-6-sol", "openai/gpt-6-sol", "GPT-6", "Sol", 3,
           "flex", "openai", (2, 10), (1, 5), A5),
     Model("gpt-6-astra", "openai/gpt-6-astra", "GPT-6", "Astra", 4,
           "flex", "openai", (10, 50), (5, 25), A5),
     Model("gpt-6.2-sol", "openai/gpt-6.2-sol", "GPT-6.2", "Sol", 3,
-          "batch", "openai", (2, 10), (1, 5), A5, role="frontier", sweep=("low", "high", "xhigh"),
+          "batch", "openai", (2, 10), (1, 5), A5, role="frontier", sweep=("low", "high", "xhigh", "max"),
           screen="low"),
     Model("gpt-6.2-astra", "openai/gpt-6.2-astra", "GPT-6.2", "Astra", 4,
-          "batch", "openai", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh")),
+          "batch", "openai", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh", "max")),
     # --- other vendors: one point each -----------------------------------------------------
     Model("grok-4.7", "x-ai/grok-4.7", "Grok", "Grok 4.7", 4,
           "batch", "xai", (2, 6), (1.6, 4.8), ("low", "medium", "high", "xhigh")),

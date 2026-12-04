@@ -9,3 +9,5 @@ data/xkcd/
 data/xkcd_og/
 xkcd_archive/
 results/demo_*.png
+# local planning tool, not part of the published repo
+budget.py
