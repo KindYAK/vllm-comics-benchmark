@@ -86,7 +86,7 @@ MODELS: list[Model] = [
           "batch", "anthropic", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh", "max")),
     # --- OpenAI: flex up to GPT-6.1, batch for 6.2 and 4o ----------------------------------
     Model("gpt-4o-mini", "openai/gpt-4o-mini", "GPT-4o", "4o-mini", 1,
-          "batch", "openai", (0.15, 0.6), (0.075, 0.3), role="extra"),
+          "batch", "openai", (0.15, 0.6), (0.075, 0.3)),
     Model("gpt-4o", "openai/gpt-4o", "GPT-4o", "4o", 3,
           "batch", "openai", (2.5, 10), (1.25, 5)),
     Model("gpt-5.6-luna", "openai/gpt-5.6-luna", "GPT-5.6", "Luna", 1,
