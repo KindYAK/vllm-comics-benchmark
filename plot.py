@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """Cost -> quality chart from results/summary.csv (run aggregate.py first).
 
-Three panels with shared axes: Claude, GPT, other vendors (+ GPT-4o as the 2024 baseline). In each panel a line is
-one generation, its points the model sizes at the default effort (small -> flagship). Dotted
-branches are effort sweeps of the frontier models. Grey dots are every other model, for
-context; the dashed line is a random order.
+Two panels with shared axes: Claude and GPT (with GPT-4o, the 2024 baseline). In each panel a
+line is one generation, its points the model sizes at the default effort (small -> flagship).
+Dotted branches are effort sweeps. Grey dots are the models of the other panel, for context;
+the dashed line is a random order.
 
   python plot.py                 # results/cost_vs_quality.png
   python plot.py --demo          # fake numbers, to check the layout before any run
@@ -38,10 +38,8 @@ EFFORT_SHORT = {"none": "", "minimal": "min", "low": "low", "medium": "med", "hi
 # panel -> lines, newest first (newest gets slot 1); a line keeps its color everywhere
 PANELS = [
     ("Claude", ["Claude 5.5", "Claude 5", "Claude 4.x"]),
-    ("GPT", ["GPT-6.2", "GPT-6", "GPT-5.6"]),
-    ("Other vendors and the 2024 baseline", []),
+    ("GPT", ["GPT-6.2", "GPT-6", "GPT-5.6", "GPT-4o"]),
 ]
-OTHERS = {"Grok", "Qwen", "GLM", "DeepSeek", "GPT-4o"}
 
 
 def load(path: Path) -> list[dict]:
@@ -96,7 +94,7 @@ def draw(rows: list[dict], out: Path, title: str) -> None:
     ylo = min(ys + ([rnd["quality"]] if rnd else [])) - 0.04
     ylim = (max(0, ylo), min(1.0, max(ys) + 0.05))
 
-    fig, axes = plt.subplots(1, 3, figsize=(16, 6.2), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(13, 6.2), sharex=True, sharey=True)
     for ax, (panel, lines) in zip(axes, PANELS):
         ax.set_xscale("log")
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
@@ -145,13 +143,6 @@ def draw(rows: list[dict], out: Path, title: str) -> None:
                         ax.annotate(EFFORT_SHORT.get(r["effort"], r["effort"]), (r["cost_per_1k"], r["quality"]),
                                     xytext=(0, 6), textcoords="offset points", fontsize=7, color=TEXT2,
                                     ha="center")
-        if panel.startswith("Other"):  # single-point vendors, direct-labelled
-            for r in models:
-                if r["line"] in OTHERS and r is default_point(rows, r["key"]):
-                    ax.scatter(r["cost_per_1k"], r["quality"], s=40, color="white", edgecolors=TEXT2,
-                               linewidths=1.5, zorder=4)
-                    ax.annotate(r["tier"], (r["cost_per_1k"], r["quality"]), xytext=(6, 3),
-                                textcoords="offset points", fontsize=8, color=TEXT2)
         ax.set_title(panel, loc="left", fontsize=12, color=TEXT, fontweight="bold")
         ax.set_xlim(*xlim)
         ax.set_ylim(*ylim)
@@ -159,7 +150,7 @@ def draw(rows: list[dict], out: Path, title: str) -> None:
     axes[0].set_ylabel("quality = 1 − loss")
     fig.suptitle(title, x=0.01, ha="left", fontsize=14, color=TEXT, fontweight="bold")
     fig.text(0.01, 0.925, "Lines: one generation, model sizes at the default effort. Dotted: effort sweep "
-             "(hollow points). Grey: all other models.", fontsize=9, color=TEXT2)
+             "(hollow points). Grey: the models of the other panel.", fontsize=9, color=TEXT2)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=150, facecolor="white")
