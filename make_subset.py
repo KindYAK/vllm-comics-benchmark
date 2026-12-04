@@ -112,7 +112,7 @@ def main() -> None:
     ap.add_argument("--k", type=int, default=180, help="size of the core subset")
     ap.add_argument("--frontier-k", type=int, default=100, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
-    ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of
+    ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of "
                     "at least 18 x min comics has that many per stratum)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--screeners", default=",".join(m.key for m in registry.SCREENERS))
