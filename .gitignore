@@ -1,3 +1,11 @@
 .env
 .idea
 .git
+__pycache__/
+*.pyc
+.pytest_cache/
+# dataset folders (panels are published on the `panels` branch)
+data/xkcd/
+data/xkcd_og/
+xkcd_archive/
+results/demo_*.png

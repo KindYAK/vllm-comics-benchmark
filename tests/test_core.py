@@ -1,0 +1,96 @@
+from collections import Counter
+
+import pytest
+
+from bench import registry
+from bench.client import build_body, make_record
+from bench.data import Comic, load_comics, shown_order
+from bench.metrics import item_loss, stratified_mean
+from bench.prompt import ParseError, build_content, parse_answer
+from bench.results import random_loss
+from make_subset import allocate
+
+
+def test_shuffle_is_fixed_per_comic_and_uniform():
+    assert shown_order("736-Cemetery.jpg", 5) == shown_order("736-Cemetery.jpg", 5)
+    perms = Counter(tuple(shown_order(f"{i}-x", 2)) for i in range(2000))
+    # the 2024 code showed every 2-panel comic reversed; now each order is ~50%
+    assert 0.45 < perms[(0, 1)] / 2000 < 0.55
+    perms4 = Counter(tuple(shown_order(f"{i}-x", 4)) for i in range(4800))
+    assert len(perms4) == 24 and max(perms4.values()) < 300
+
+
+def test_parse_answer_formats():
+    assert parse_answer("blah\nThe correct order of the panels is: 3, 1, 2", 3) == [3, 1, 2]
+    assert parse_answer("**The correct order of the panels is: 2, 1.**", 2) == [2, 1]
+    assert parse_answer("The correct order of the panels is 3 → 1 → 2", 3) == [3, 1, 2]
+    assert parse_answer("reasoning...\n\n2, 3, 1", 3) == [2, 3, 1]
+    with pytest.raises(ParseError):
+        parse_answer("The correct order of the panels is: 1, 1, 2", 3)
+    with pytest.raises(ParseError):
+        parse_answer("", 3)
+    with pytest.raises(ParseError):
+        parse_answer("I am not sure.", 3)
+
+
+def test_loss_and_random_baseline():
+    assert item_loss([0, 1, 2, 3]) == 0
+    assert item_loss([3, 2, 1, 0]) == 1
+    assert random_loss(2) == 0.5
+    assert 0.4 < random_loss(12) < 0.7
+
+
+def test_record_scores_against_true_order():
+    comic = Comic("736-Cemetery.jpg", 736, tuple(f"p{i}" for i in range(4)))
+    shown = shown_order(comic.comic_id, 4)
+    # the right answer lists, in story order, the label under which each true panel was shown
+    answer = [shown.index(t) + 1 for t in range(4)]
+    resp = {"choices": [{"message": {"content": "The correct order of the panels is: "
+                                                + ", ".join(map(str, answer))}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 1000, "completion_tokens": 500, "cost": 0.01}}
+    rec = make_record(registry.get("gpt-6-luna"), "medium", "flex", comic, resp)
+    assert not rec["failed"] and rec["loss"] == 0 and rec["exact"]
+    assert rec["cost_paid"] == 0.01 and rec["cost_std"] == pytest.approx((1000 * 0.1 + 500 * 0.5) / 1e6)
+    trunc = dict(resp, choices=[{"message": {"content": "Panel 1 shows"}, "finish_reason": "length"}])
+    assert make_record(registry.get("gpt-6-luna"), "medium", "flex", comic, trunc)["fail_reason"] == "truncated"
+
+
+def test_request_bodies():
+    comic = Comic("1-x", 1, ("a", "b"))
+    flex = build_body(registry.get("gpt-6-luna"), "medium", comic, ["u1", "u2"])
+    assert flex["service_tier"] == "flex" and flex["provider"]["only"] == ["openai"]
+    assert flex["reasoning"]["effort"] == "medium"
+    bat = build_body(registry.get("claude-opus-5.5"), "high", comic, ["u1", "u2"], for_batch=True)
+    assert "model" not in bat and "service_tier" not in bat
+    plain = build_body(registry.get("gpt-4o"), None, comic, ["u1", "u2"])
+    assert "reasoning" not in plain
+    labels = [c["text"] for c in build_content(["u1", "u2"]) if c["type"] == "text"][1:]
+    assert labels == ["Panel 1:", "Panel 2:"]
+
+
+def test_stratified_mean():
+    m, se, cov = stratified_mean([1, 0, 1, 0], ["a", "a", "b", "b"], {"a": 2, "b": 2})
+    assert m == 0.5 and se == 0 and cov == 1
+    # half of stratum b sampled; b is 3x bigger than a, so it carries 3/4 of the weight
+    m, se, _ = stratified_mean([0.0, 1.0, 1.0], ["a", "b", "b"], {"a": 1, "b": 3})
+    assert m == pytest.approx(0.75) and se == 0
+
+
+def test_allocate():
+    sizes = {"a": 100, "b": 10, "c": 3}
+    n = allocate(sizes, {"a": 100, "b": 50, "c": 30}, 60, 4)
+    assert sum(n.values()) == 60 and n["c"] == 3 and n["b"] <= 10 and n["a"] > n["b"]
+
+
+def test_registry_defaults():
+    assert registry.get("glm-5.4").default_effort == "high"
+    assert registry.get("claude-haiku-4.5").default_effort is None
+    assert registry.get("claude-opus-5.5").default_effort == "medium"
+    for m in registry.MODELS:
+        for e in m.sweep + m.extra_sweep:
+            assert e in m.efforts, (m.key, e)
+
+
+def test_dataset_present():
+    comics = load_comics()
+    assert len(comics) == 1794 and sum(c.n for c in comics) == 7305
