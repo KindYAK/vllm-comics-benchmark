@@ -106,6 +106,11 @@ MODELS: list[Model] = [
           screen="low"),
     Model("gpt-6.2-astra", "openai/gpt-6.2-astra", "GPT-6.2", "Astra", 4,
           "batch", "openai", (8, 40), (4, 20), A5, extra_sweep=("low", "high", "xhigh", "max")),
+    # --- other vendors: one point each -----------------------------------------------------
+    Model("grok-4.7", "x-ai/grok-4.7", "Grok", "Grok 4.7", 4,
+          "batch", "xai", (2, 6), (1.6, 4.8), ("low", "medium", "high", "xhigh")),
+    Model("deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash", "DeepSeek", "V4.1 Flash", 2,
+          "flex", "deepinfra", (0.14, 0.42), (0.112, 0.336), ("low", "high", "max")),
 ]
 
 SCREENERS = [m for m in MODELS if m.screen]
