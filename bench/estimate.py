@@ -1,4 +1,4 @@
-"""Token and cost estimates before a run (dry runs, budget.py).
+"""Token and cost estimates before a run (run.py --dry-run, --max-cost).
 
 Assumptions are replaced by measured averages once results exist: see `calibrate`.
 """

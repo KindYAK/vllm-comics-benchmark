@@ -5,7 +5,7 @@ Examples:
   python run.py --model role:core --limit 8 --mode nobatch   # smoke test
   python run.py --model role:screen                           # screeners on all 1794 comics (screen effort)
   python run.py --model role:core --subset subsets/core.json  # one point per model
-  python run.py --model role:frontier --effort sweep --subset subsets/frontier.json
+  python run.py --model role:sweep --effort sweep --subset subsets/frontier.json
   python run.py --model claude-opus-5.5 --dry-run             # cost estimate only
   python run.py --collect                                     # read finished batches
 
@@ -75,6 +75,8 @@ def pick_models(spec: str) -> list[registry.Model]:
             out += registry.MODELS
         elif part == "role:screen":
             out += registry.SCREENERS
+        elif part == "role:sweep":
+            out += [m for m in registry.MODELS if m.sweep]
         elif part.startswith("role:"):
             role = part[5:]
             # frontier models also need their default-effort point, so role:core includes them
@@ -248,7 +250,8 @@ def collect(wait: bool) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", help="model key(s), comma separated, or role:screen|core|frontier|extra, or all")
+    ap.add_argument("--model", help="model key(s), comma separated, or role:screen|core|frontier|sweep|extra, "
+                                    "or all")
     ap.add_argument("--effort", help="default (the model's default), screen, sweep, extra-sweep, "
                                      "or explicit e.g. low,high")
     ap.add_argument("--subset", help="subset json from make_subset.py (default: all comics)")
