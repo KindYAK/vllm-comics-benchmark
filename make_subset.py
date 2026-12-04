@@ -13,6 +13,12 @@
    artifacts such as a title plus one panel) and up-weights long ones (graded signal).
 4. Every comic carries the weight N_h / n_h, so the weighted mean over the subset still
    estimates the mean over all 1794 comics (stratified estimator; see bench/metrics.py).
+5. Subsets are nested. All comics are ranked once: the strata take turns in a fixed order
+   (the --min first comics of every stratum, then Sainte-Lague by weight), and each stratum
+   gives its comics in a fixed random order. A subset of size k is the first k comics of that
+   ranking, so the frontier subset is part of core, and a bigger core contains a smaller one.
+   To top up a model later, rebuild with a bigger --k (same screening results and options)
+   and run it on the new core.json: run.py skips the comics it already has.
 
 Writes subsets/core.json (one point per model) and subsets/frontier.json (a stratified
 sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comics where the
@@ -20,6 +26,7 @@ two strongest screeners (or all but one screener) agree on the same wrong order,
 means the panel cut or its reading order is wrong. Check those by eye.
 
   python make_subset.py --k 180 --frontier-k 100
+  python make_subset.py --k 360 --out subsets/k360  # a top-up: contains the 180 above
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
 """
 from __future__ import annotations
@@ -63,18 +70,41 @@ def legacy_losses() -> dict[str, list[float]]:
     return losses
 
 
-def allocate(sizes: dict[str, int], weights: dict[str, float], k: int, minimum: int) -> dict[str, int]:
-    """Comics per stratum: at least `minimum` (or all), the rest in proportion to `weights`."""
-    n = {h: min(sizes[h], minimum) for h in sizes}
-    k = min(k, sum(sizes.values()))
-    while sum(n.values()) < k:
-        open_ = [h for h in sizes if n[h] < sizes[h]]
-        tot = sum(weights[h] for h in open_) or len(open_)
-        room = k - sum(n[h] for h in sizes if h not in open_)
-        # one comic at a time to the open stratum furthest below its share
-        h = max(open_, key=lambda h: (weights[h] or 1) / tot * room - n[h])
+def turn_order(sizes: dict[str, int], weights: dict[str, float], minimum: int) -> list[str]:
+    """The stratum of each next comic, until every stratum is exhausted.
+
+    First `minimum` comics per stratum (or all it has), then one at a time to the open stratum
+    with the highest weight / (n + 0.5) (Sainte-Lague divisor method, roughly proportional to
+    the weights). The order does not depend on the subset size, so a bigger subset never takes
+    fewer comics from a stratum than a smaller one.
+    """
+    n = {h: 0 for h in sizes}
+    order = []
+    for _ in range(sum(sizes.values())):
+        h = max((h for h in sizes if n[h] < sizes[h]),
+                key=lambda h: (n[h] < minimum, (weights[h] or 1e-9) / (n[h] + 0.5), h))
         n[h] += 1
-    return n
+        order.append(h)
+    return order
+
+
+def allocate(sizes: dict[str, int], weights: dict[str, float], k: int, minimum: int) -> dict[str, int]:
+    """Comics per stratum in a subset of size k: the first k turns of turn_order."""
+    return dict(Counter(turn_order(sizes, weights, minimum)[:k]) + Counter({h: 0 for h in sizes}))
+
+
+def rank_comics(members: dict[str, list[str]], weights: dict[str, float], minimum: int,
+                seed: int) -> list[tuple[str, str]]:
+    """All comics as (stratum, comic_id), in the order they enter a subset."""
+    shuffled = {}
+    for h, cids in members.items():
+        shuffled[h] = sorted(cids)
+        random.Random(f"{seed}:{h}").shuffle(shuffled[h])
+    taken, ranked = Counter(), []
+    for h in turn_order({h: len(c) for h, c in members.items()}, weights, minimum):
+        ranked.append((h, shuffled[h][taken[h]]))
+        taken[h] += 1
+    return ranked
 
 
 def main() -> None:
@@ -82,13 +112,16 @@ def main() -> None:
     ap.add_argument("--k", type=int, default=180, help="size of the core subset")
     ap.add_argument("--frontier-k", type=int, default=100, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
-    ap.add_argument("--min", type=int, default=4, help="minimum comics per stratum in core")
+    ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of
+                    "at least 18 x min comics has that many per stratum)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--screeners", default=",".join(m.key for m in registry.SCREENERS))
     ap.add_argument("--legacy", action="store_true", help="use the 2024 runs as a difficulty proxy (planning)")
     ap.add_argument("--exclude-suspicious", action="store_true")
     ap.add_argument("--out", default="subsets")
     args = ap.parse_args()
+    if args.frontier_k > args.k:
+        raise SystemExit("--frontier-k must not exceed --k: the frontier subset is part of core")
 
     comics = {c.comic_id: c for c in load_comics()}
     if args.legacy:
@@ -127,24 +160,29 @@ def main() -> None:
     mean_d = {h: dsum[h] / sizes[h] for h in sizes}
 
     weight = {h: sizes[h] * (args.base + mean_d[h]) * BUCKET_FACTOR[h.split("|")[0]] for h in sizes}
-    n_core = allocate(sizes, weight, args.k, args.min)
-    rng = random.Random(args.seed)
     members = defaultdict(list)
     for cid, h in stratum_of.items():
         members[h].append(cid)
-    core = {h: sorted(rng.sample(sorted(members[h]), n_core[h])) for h in members}
-
-    n_front = allocate(n_core, {h: n_core[h] for h in n_core}, args.frontier_k, 1)
-    front = {h: sorted(rng.sample(core[h], n_front[h])) for h in core}
+    ranked = rank_comics(members, weight, args.min, args.seed)
+    core, front = defaultdict(list), defaultdict(list)
+    for i, (h, cid) in enumerate(ranked[:args.k]):
+        core[h].append(cid)
+        if i < args.frontier_k:
+            front[h].append(cid)
+    n_core = {h: len(core[h]) for h in sizes}
+    n_front = {h: len(front[h]) for h in sizes}
+    rank = {cid: i for i, (_, cid) in enumerate(ranked)}
 
     out = ROOT / args.out
     out.mkdir(exist_ok=True)
-    common = {"screeners": screeners, "base": args.base, "seed": args.seed, "legacy_proxy": args.legacy,
+    common = {"screeners": screeners, "base": args.base, "min": args.min, "seed": args.seed,
+              "exclude_suspicious": args.exclude_suspicious, "legacy_proxy": args.legacy,
               "strata": {h: {"N": sizes[h], "mean_difficulty": round(mean_d[h], 4)} for h in sorted(sizes)},
               "stratum_of": stratum_of}
     for name, picked in (("core", core), ("frontier", front)):
-        items = [{"comic_id": cid, "stratum": h, "difficulty": round(difficulty[cid], 4), "n": comics[cid].n}
-                 for h in sorted(picked) for cid in picked[h]]
+        items = [{"comic_id": cid, "stratum": h, "difficulty": round(difficulty[cid], 4), "n": comics[cid].n,
+                  "rank": rank[cid]}
+                 for h in sorted(picked) for cid in sorted(picked[h])]
         doc = {"name": name, "k": len(items), **common}
         doc["strata"] = {h: {**v, "n": len(picked.get(h, []))} for h, v in common["strata"].items()}
         doc["items"] = items
