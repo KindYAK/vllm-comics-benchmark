@@ -10,12 +10,17 @@ mode:
   sync  - regular synchronous request at list price
 
 role:
-  screen   - cheap models run on the whole dataset; their errors define comic difficulty
   core     - one point per model on the difficulty subset, at the default effort
-  frontier - core + a reasoning-effort sweep
-  extra    - not in the ~$100 plan (expensive older flagships); run with --model role:extra
+  frontier - core + a reasoning-effort sweep on the frontier subset
+  extra    - optional, outside the plan; run with --model role:extra
 
-`extra_sweep` lists efforts that are options on top of the plan (see budget.py).
+screen: if set, the model also runs on *all* comics at this effort and its errors define comic
+difficulty (make_subset.py). Screeners span small, mid and strong models of two vendors:
+small ones separate easy comics from the rest, strong ones find the comics that are hard even
+at the top (and, when two strong models agree on the same "wrong" order, a broken panel cut).
+When the screening effort is the default effort, that full run is also the model's point.
+
+`extra_sweep` lists optional efforts on top of the plan (see budget.py).
 """
 from __future__ import annotations
 
@@ -39,8 +44,9 @@ class Model:
     paid: tuple[float, float]
     efforts: tuple[str, ...] = ()   # supported reasoning efforts, () = no reasoning control
     role: str = "core"
-    sweep: tuple[str, ...] = ()     # extra efforts for role=frontier
+    sweep: tuple[str, ...] = ()     # efforts of the reasoning sweep (role=frontier)
     extra_sweep: tuple[str, ...] = ()  # optional efforts, outside the plan
+    screen: str | None = None       # effort of the full-dataset screening run, None = no screening
     default: str | None = field(default=None)
 
     @property
@@ -56,12 +62,9 @@ class Model:
 
 A5 = ("low", "medium", "high", "xhigh", "max")
 A4 = ("low", "medium", "high", "max")
-G3 = ("low", "medium", "high")
-G4 = ("low", "medium", "high", "xhigh")
-LH = ("low", "high")
 
 MODELS: list[Model] = [
-    # --- Anthropic: no flex tier, batch only -------------------------------------------
+    # --- Anthropic: no flex tier, batch only ---------------------------------------------
     Model("claude-haiku-4.5", "anthropic/claude-haiku-4.5", "Claude 4.x", "Haiku 4.5", 1,
           "batch", "anthropic", (1, 5), (0.5, 2.5)),
     Model("claude-sonnet-4.6", "anthropic/claude-sonnet-4.6", "Claude 4.x", "Sonnet 4.6", 2,
@@ -69,73 +72,54 @@ MODELS: list[Model] = [
     Model("claude-opus-4.8", "anthropic/claude-opus-4.8", "Claude 4.x", "Opus 4.8", 3,
           "batch", "anthropic", (5, 25), (2.5, 12.5), A5),
     Model("claude-sonnet-5", "anthropic/claude-sonnet-5", "Claude 5", "Sonnet 5", 2,
-          "batch", "anthropic", (2, 10), (1, 5), A5),
+          "batch", "anthropic", (2, 10), (1, 5), A5, role="extra"),
     Model("claude-opus-5", "anthropic/claude-opus-5", "Claude 5", "Opus 5", 3,
-          "batch", "anthropic", (5, 25), (2.5, 12.5), A5),
-    Model("claude-fable-5", "anthropic/claude-fable-5", "Claude 5", "Fable 5", 4,
-          "batch", "anthropic", (10, 50), (5, 25), A5, role="extra"),
+          "batch", "anthropic", (5, 25), (2.5, 12.5), A5, role="extra"),
     Model("claude-haiku-5.5", "anthropic/claude-haiku-5.5", "Claude 5.5", "Haiku 5.5", 1,
-          "batch", "anthropic", (0.1, 0.5), (0.05, 0.25), A5, role="screen"),
+          "batch", "anthropic", (0.1, 0.5), (0.05, 0.25), A5, screen="medium"),
     Model("claude-sonnet-5.5", "anthropic/claude-sonnet-5.5", "Claude 5.5", "Sonnet 5.5", 2,
-          "batch", "anthropic", (2, 10), (1, 5), A5, role="frontier", sweep=("low", "high", "max")),
+          "batch", "anthropic", (2, 10), (1, 5), A5, screen="low"),
     Model("claude-opus-5.5", "anthropic/claude-opus-5.5", "Claude 5.5", "Opus 5.5", 3,
-          "batch", "anthropic", (4, 20), (2, 10), A5, role="frontier", sweep=("low", "high"),
+          "batch", "anthropic", (4, 20), (2, 10), A5, role="frontier", sweep=("low", "high", "xhigh"),
           extra_sweep=("max",)),
     Model("claude-fable-5.2", "anthropic/claude-fable-5.2", "Claude 5.5", "Fable 5.2", 4,
-          "batch", "anthropic", (8, 40), (4, 20), A5, extra_sweep=("low", "high")),
-    # --- OpenAI: flex up to GPT-6.1, batch for 6.2 and 4o --------------------------------
+          "batch", "anthropic", (8, 40), (4, 20), A5, role="frontier", sweep=("low", "high"),
+          extra_sweep=("xhigh",)),
+    # --- OpenAI: flex up to GPT-6.1, batch for 6.2 and 4o ----------------------------------
     Model("gpt-4o-mini", "openai/gpt-4o-mini", "GPT-4o", "4o-mini", 1,
-          "batch", "openai", (0.15, 0.6), (0.075, 0.3)),
+          "batch", "openai", (0.15, 0.6), (0.075, 0.3), role="extra"),
     Model("gpt-4o", "openai/gpt-4o", "GPT-4o", "4o", 3,
           "batch", "openai", (2.5, 10), (1.25, 5)),
     Model("gpt-5.6-luna", "openai/gpt-5.6-luna", "GPT-5.6", "Luna", 1,
-          "flex", "openai", (0.2, 1.2), (0.1, 0.6), A5),
+          "flex", "openai", (0.2, 1.2), (0.1, 0.6), A5, role="extra"),
     Model("gpt-5.6-terra", "openai/gpt-5.6-terra", "GPT-5.6", "Terra", 2,
-          "flex", "openai", (2, 12), (1, 6), A5),
-    Model("gpt-5.6-sol", "openai/gpt-5.6-sol", "GPT-5.6", "Sol", 3,
-          "flex", "openai", (5, 30), (2.5, 15), A5, role="extra"),
+          "flex", "openai", (2, 12), (1, 6), A5, role="extra"),
     Model("gpt-6-luna", "openai/gpt-6-luna", "GPT-6", "Luna", 1,
-          "flex", "openai", (0.1, 0.5), (0.05, 0.25), A5, role="screen"),
+          "flex", "openai", (0.1, 0.5), (0.05, 0.25), A5, screen="medium"),
     Model("gpt-6-sol", "openai/gpt-6-sol", "GPT-6", "Sol", 3,
           "flex", "openai", (2, 10), (1, 5), A5),
-    Model("gpt-6-astra", "openai/gpt-6-astra", "GPT-6", "Astra", 4,
-          "flex", "openai", (10, 50), (5, 25), A5, role="extra"),
     Model("gpt-6.1-terra", "openai/gpt-6.1-terra", "GPT-6.1", "Terra", 2,
           "flex", "openai", (1, 5), (0.5, 2.5), A5),
     Model("gpt-6.1-sol", "openai/gpt-6.1-sol", "GPT-6.1", "Sol", 3,
           "flex", "openai", (2, 10), (1, 5), A5),
     Model("gpt-6.2-sol", "openai/gpt-6.2-sol", "GPT-6.2", "Sol", 3,
-          "batch", "openai", (2, 10), (1, 5), A5, role="frontier", sweep=("low", "high", "xhigh")),
+          "batch", "openai", (2, 10), (1, 5), A5, role="frontier", sweep=("low", "high", "xhigh"),
+          screen="low"),
     Model("gpt-6.2-astra", "openai/gpt-6.2-astra", "GPT-6.2", "Astra", 4,
-          "batch", "openai", (8, 40), (4, 20), A5, extra_sweep=("low", "high")),
-    # --- Google: flex on AI Studio / Vertex ----------------------------------------------
-    Model("gemini-3.5-flash-lite", "google/gemini-3.5-flash-lite", "Gemini 3.x", "3.5 Flash-Lite", 1,
-          "flex", "google-vertex", (0.3, 2.5), (0.15, 1.25), G3, role="screen"),
-    Model("gemini-3.8-flash", "google/gemini-3.8-flash", "Gemini 3.x", "3.8 Flash", 2,
-          "flex", "google-ai-studio", (0.75, 3.75), (0.375, 1.875), G3),
-    Model("gemini-4-hydrogen", "google/gemini-4-hydrogen", "Gemini 4", "Hydrogen", 1,
-          "flex", "google-ai-studio", (1.5, 7.5), (0.75, 3.75), G4),
-    Model("gemini-4-neon", "google/gemini-4-neon", "Gemini 4", "Neon", 2,
-          "flex", "google-ai-studio", (3, 15), (1.5, 7.5), G4),
-    Model("gemini-4-carbon", "google/gemini-4-carbon", "Gemini 4", "Carbon", 3,
-          "flex", "google-ai-studio", (4, 20), (2, 10), G3),
-    Model("gemini-4-argon", "google/gemini-4-argon", "Gemini 4", "Argon", 4,
-          "flex", "google-ai-studio", (4, 20), (2, 10), G3, role="frontier", sweep=("low", "high")),
-    # --- others: one point each ------------------------------------------------------------
+          "batch", "openai", (8, 40), (4, 20), A5, role="frontier", sweep=("low", "high"),
+          extra_sweep=("xhigh",)),
+    # --- other vendors: one point each -----------------------------------------------------
     Model("grok-4.7", "x-ai/grok-4.7", "Grok", "Grok 4.7", 4,
-          "batch", "xai", (2, 6), (1.6, 4.8), G4),
+          "batch", "xai", (2, 6), (1.6, 4.8), ("low", "medium", "high", "xhigh")),
     Model("qwen4-max", "qwen/qwen4-max", "Qwen", "Qwen4 Max", 4,
           "sync", None, (1.425, 4.275), (1.425, 4.275), ("low", "high", "xhigh")),
-    Model("glm-5.4", "z-ai/glm-5.4", "GLM", "GLM-5.4", 4,
-          "sync", None, (1.2, 4.0), (1.2, 4.0), ("low", "high", "max")),
-    Model("kimi-k3.1-pro", "moonshotai/kimi-k3.1-pro", "Kimi", "K3.1 Pro", 4,
-          "sync", None, (1.34, 6.7), (1.34, 6.7), ("low", "high", "max"), role="extra"),
     Model("deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash", "DeepSeek", "V4.1 Flash", 2,
-          "flex", "deepinfra", (0.14, 0.42), (0.112, 0.336), ("low", "high", "max"), role="screen"),
-    Model("gemma-4-31b", "google/gemma-4-31b-it", "Gemma", "Gemma 4 31B", 2,
-          "flex", "deepinfra", (0.2, 0.4), (0.16, 0.32), role="screen"),
+          "flex", "deepinfra", (0.14, 0.42), (0.112, 0.336), ("low", "high", "max")),
+    Model("glm-5.4", "z-ai/glm-5.4", "GLM", "GLM-5.4", 4,
+          "sync", None, (1.2, 4.0), (1.2, 4.0), ("low", "high", "max"), role="extra"),
 ]
 
+SCREENERS = [m for m in MODELS if m.screen]
 BY_KEY = {m.key: m for m in MODELS}
 
 

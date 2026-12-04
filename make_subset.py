@@ -1,7 +1,10 @@
 #!/usr/bin/env python
 """Build the difficulty-stratified subsets from the screening runs.
 
-1. Difficulty of a comic = mean loss of the screener models (cheap models run on all comics).
+1. Difficulty of a comic = mean loss of the screener models: small, mid and strong models of two
+   vendors, run on all comics (bench/registry.py, `screen`). The choice of screeners cannot bias
+   the scores (the weights in step 4 correct for any selection); it only decides how much
+   precision the subset buys where it matters.
 2. Strata = panel-count bucket (2 | 3 | 4 | 5-6 | 7-9 | 10+) x difficulty tercile inside the bucket.
 3. Stratum h gets n_h ~ N_h * (base + mean difficulty of h) * bucket factor comics, at least
    --min per stratum: hard strata are sampled up to ~3x more densely than easy ones, because
@@ -13,8 +16,8 @@
 
 Writes subsets/core.json (one point per model) and subsets/frontier.json (a stratified
 sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comics where the
-screeners agree on the same wrong order, which often means the panel cut or its reading
-order is wrong. Check those by eye.
+two strongest screeners (or all but one screener) agree on the same wrong order, which often
+means the panel cut or its reading order is wrong. Check those by eye.
 
   python make_subset.py --k 200 --frontier-k 100
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
@@ -37,17 +40,17 @@ TERCILES = ["easy", "mid", "hard"]
 BUCKET_FACTOR = {"2": 0.5, "3": 0.8, "4": 1.0, "5-6": 1.2, "7-9": 1.5, "10+": 2.0}
 
 
-def screener_losses(keys: list[str]) -> tuple[dict[str, list[float]], dict[str, list[tuple]]]:
-    losses, orders = defaultdict(list), defaultdict(list)
+def screener_losses(keys: list[str]) -> tuple[dict[str, list[float]], dict[str, dict[str, tuple]]]:
+    losses, orders = defaultdict(list), defaultdict(dict)
     for key in keys:
         m = registry.get(key)
-        path = results_path_for(m.key, m.default_effort)
+        path = results_path_for(m.key, m.screen or m.default_effort)
         if not path.exists():
             raise SystemExit(f"no screening results for {key}: {path}")
         for cid, r in final_records(path).items():
             losses[cid].append(r["loss"])
             if not r["failed"]:
-                orders[cid].append(tuple(r["predicted"]))
+                orders[cid][key] = tuple(r["predicted"])
     return losses, orders
 
 
@@ -81,7 +84,7 @@ def main() -> None:
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
     ap.add_argument("--min", type=int, default=4, help="minimum comics per stratum in core")
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--screeners", default=",".join(m.key for m in registry.MODELS if m.role == "screen"))
+    ap.add_argument("--screeners", default=",".join(m.key for m in registry.SCREENERS))
     ap.add_argument("--legacy", action="store_true", help="use the 2024 runs as a difficulty proxy (planning)")
     ap.add_argument("--exclude-suspicious", action="store_true")
     ap.add_argument("--out", default="subsets")
@@ -95,10 +98,16 @@ def main() -> None:
         losses, orders = screener_losses(screeners)
 
     suspicious = []
-    for cid, os_ in orders.items():
-        top, cnt = Counter(os_).most_common(1)[0]
-        if cnt >= max(2, len(screeners) - 1) and list(top) != list(range(comics[cid].n)):
-            suspicious.append({"comic_id": cid, "agreed_order": list(top), "votes": cnt})
+    strong = sorted(screeners, key=lambda k: -registry.get(k).std[1])[:2] if not args.legacy else []
+    for cid, by_model in orders.items():
+        truth = tuple(range(comics[cid].n))
+        top, cnt = Counter(by_model.values()).most_common(1)[0]
+        pair = [by_model.get(k) for k in strong]
+        strong_agree = len(strong) == 2 and pair[0] is not None and pair[0] == pair[1] and pair[0] != truth
+        if strong_agree or (cnt >= max(2, len(screeners) - 1) and top != truth):
+            agreed = pair[0] if strong_agree else top
+            suspicious.append({"comic_id": cid, "agreed_order": list(agreed), "votes": cnt,
+                               "strong_agree": strong_agree})
     bad = {s["comic_id"] for s in suspicious} if args.exclude_suspicious else set()
 
     difficulty = {cid: sum(v) / len(v) for cid, v in losses.items() if v and cid in comics and cid not in bad}

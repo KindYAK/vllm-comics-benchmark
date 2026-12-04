@@ -50,17 +50,25 @@ The 2024 numbers are **not valid** and are kept only in `legacy/`:
 
 ## Plan: difficulty-stratified subset
 
-Running ~30 models on all 1794 comics costs far more than needed to rank them. The plan
-spends about $120:
+17 models (bench/registry.py). A line on the chart is one generation:
+
+| Line | Models |
+|---|---|
+| Claude 4.x | Haiku 4.5, Sonnet 4.6, Opus 4.8 |
+| Claude 5.5 | Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2 |
+| GPT-6 | Luna, Sol |
+| GPT-6.1 | Terra, Sol |
+| GPT-6.2 | Sol, Astra |
+| single points | Grok 4.7, Qwen4 Max, DeepSeek V4.1 Flash; GPT-4o as the 2024 baseline |
 
 | Stage | What | Comics | Est. cost |
 |---|---|---|---|
-| 0 smoke | every model at its default effort, synchronous | 8 | $5 |
-| 1 screening | 5 cheap models (Haiku 5.5, GPT-6 Luna, Gemini 3.5 Flash-Lite, DeepSeek V4.1 Flash, Gemma 4 31B) | all 1794 | $9 |
-| 2 core | one point per model at the default effort, 25 models | 200 | $76 |
-| 3 effort sweep | Sonnet 5.5 (low/high/max), Opus 5.5 (low/high), GPT-6.2 Sol (low/high/xhigh), Gemini 4 Argon (low/high) | 100 | $27 |
-| | **total** (25% reserve: $146) | | **$117** |
-| options | GPT-6 Astra, Fable 5, GPT-5.6 Sol, Kimi K3.1 Pro; Fable 5.2 and GPT-6.2 Astra sweeps; Opus 5.5 max | | +$69 |
+| 0 smoke | every model at its default effort, synchronous | 8 | $4 |
+| 1 screening | Haiku 5.5 and GPT-6 Luna at medium, Sonnet 5.5 and GPT-6.2 Sol at low | all 1794 | $20 |
+| 2 core | one point per model at the default effort | 200 | $47 |
+| 3 effort sweep | Opus 5.5 (low/high/xhigh), Fable 5.2 (low/high), GPT-6.2 Sol (high/xhigh), GPT-6.2 Astra (low/high) | 100 | $41 |
+| | **total** (25% reserve: $140) | | **$112** |
+| options | Claude 5 line (Sonnet 5, Opus 5), GPT-5.6 line (Luna, Terra), GLM-5.4, 4o-mini; Opus 5.5 max, Fable 5.2 / Astra xhigh | | +$59 |
 
 Estimates assume 1.5k reasoning tokens per 4-panel comic at medium effort (0.6k low, 3.5k
 high, 7k xhigh, 12k max), list prices of 2026-12-04 and the cheapest tariff each model has
@@ -68,23 +76,31 @@ high, 7k xhigh, 12k max), list prices of 2026-12-04 and the cheapest tariff each
 results exist; re-run it after the smoke test.
 
 **Default effort.** One point per model is taken at `medium`; models that only offer
-low/high (Qwen4 Max, GLM-5.4, Kimi, DeepSeek) use `high`; models without a reasoning
-control (GPT-4o, Haiku 4.5, Gemma) run as they are.
+low/high (Qwen4 Max, DeepSeek) use `high`; models without a reasoning control (GPT-4o,
+Haiku 4.5) run as they are.
+
+**Screening.** Difficulty is measured by small *and* strong models of two vendors: small ones
+(Haiku 5.5, GPT-6 Luna) separate the easy comics from the rest; strong ones at low effort
+(Sonnet 5.5, GPT-6.2 Sol) find the comics that stay hard near the top, which is where the
+expensive models need to be told apart, and when both agree on the same "wrong" order the
+panel cut is probably broken. The choice of screeners cannot bias any score, because the
+weights below undo the selection; it only decides where the subset buys precision. The
+screening runs are not wasted: they are the screeners' own points (or effort branches),
+measured on every comic.
 
 **Sampling by difficulty** (`make_subset.py`):
 
-1. The screening models run on every comic. Difficulty of a comic = their mean loss.
+1. Difficulty of a comic = mean loss of the screeners.
 2. Strata = panel-count bucket (2 | 3 | 4 | 5–6 | 7–9 | 10+) × difficulty tercile within the bucket.
 3. Stratum *h* gets `n_h ∝ N_h · (0.3 + mean difficulty_h) · bucket factor` comics, at least 4.
-   Hard comics are sampled up to ~3× denser than easy ones: what every cheap model solves says
-   little about strong models. The bucket factor (0.5 for 2 panels … 2.0 for 10+) down-weights
-   2-panel comics, where a coin flip is right half the time and many are cut artifacts, and
-   up-weights long ones, where the loss is graded.
+   Hard comics are sampled up to ~3× denser than easy ones. The bucket factor (0.5 for 2
+   panels … 2.0 for 10+) down-weights 2-panel comics, where a coin flip is right half the time
+   and many are cut artifacts, and up-weights long ones, where the loss is graded.
 4. Each comic is weighted `N_h / n_h`, so the weighted mean over the subset estimates the
    mean over all 1794 comics (stratified estimator with its standard error). Screeners run on
    everything, which also checks that the subset estimate matches the full-set number.
-5. Comics where the screeners agree on the same wrong order go to `subsets/suspicious.json`:
-   usually a bad panel cut or reading order, worth checking by eye.
+5. Comics where the two strong screeners agree on the same wrong order go to
+   `subsets/suspicious.json`: usually a bad panel cut or reading order, worth checking by eye.
 
 The frontier subset (100) is a stratified sub-sample of the core subset, so sweep points
 use the same comics as the default-effort points.
@@ -95,9 +111,9 @@ use the same comics as the default-effort points.
 poetry install
 echo "OPENROUTER_API_KEY=sk-or-..." >> .env
 
-python run.py --model role:screen,role:core --limit 8 --mode nobatch   # 0: smoke test
+python run.py --model role:core --limit 8 --mode nobatch   # 0: smoke test
 python budget.py --subsets subsets                     #    re-estimate with measured tokens
-python run.py --model role:screen                      # 1: screening, all comics
+python run.py --model role:screen                      # 1: screening, all comics, --no-wait ok
 python make_subset.py                                  #    -> subsets/core.json, frontier.json
 python run.py --model role:core --subset subsets/core.json --no-wait     # 2
 python run.py --model role:frontier --effort sweep --subset subsets/frontier.json --no-wait  # 3
@@ -116,7 +132,7 @@ batches may need a balance above the expected cost; `--batch-size` splits them.
 ## Chart
 
 `plot.py` draws cost (list price of 1000 comics, log scale) against quality, in three panels
-with shared axes (Claude, GPT, Gemini + other vendors). A line is one generation (for example
+with shared axes (Claude, GPT, other vendors). A line is one generation (for example
 Claude 5.5: Haiku → Sonnet → Opus → Fable) at the default effort; dotted branches are effort
 sweeps. `python plot.py --demo` renders the layout with fake numbers.
 

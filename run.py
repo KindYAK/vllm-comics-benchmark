@@ -2,8 +2,8 @@
 """Run models on comics through OpenRouter.
 
 Examples:
-  python run.py --model role:screen,role:core --limit 8 --mode nobatch   # smoke test
-  python run.py --model role:screen                           # screeners on all 1794 comics
+  python run.py --model role:core --limit 8 --mode nobatch   # smoke test
+  python run.py --model role:screen                           # screeners on all 1794 comics (screen effort)
   python run.py --model role:core --subset subsets/core.json  # one point per model
   python run.py --model role:frontier --effort sweep --subset subsets/frontier.json
   python run.py --model claude-opus-5.5 --dry-run             # cost estimate only
@@ -73,6 +73,8 @@ def pick_models(spec: str) -> list[registry.Model]:
         part = part.strip()
         if part == "all":
             out += registry.MODELS
+        elif part == "role:screen":
+            out += registry.SCREENERS
         elif part.startswith("role:"):
             role = part[5:]
             # frontier models also need their default-effort point, so role:core includes them
@@ -80,12 +82,16 @@ def pick_models(spec: str) -> list[registry.Model]:
             out += [m for m in registry.MODELS if m.role in roles]
         else:
             out.append(registry.get(part))
-    return out
+    return list({m.key: m for m in out}.values())  # unique, in order
 
 
 def efforts_for(model: registry.Model, spec: str | None) -> list[str | None]:
     if spec in (None, "default"):
         return [model.default_effort]
+    if spec == "screen":
+        if not model.screen:
+            raise SystemExit(f"{model.key} is not a screener")
+        return [model.screen]
     if spec == "sweep":
         return list(model.sweep)
     if spec == "extra-sweep":
@@ -243,7 +249,8 @@ def collect(wait: bool) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", help="model key(s), comma separated, or role:screen|core|frontier|extra, or all")
-    ap.add_argument("--effort", help="default (the model's default), sweep, extra-sweep, or explicit e.g. low,high")
+    ap.add_argument("--effort", help="default (the model's default), screen, sweep, extra-sweep, "
+                                     "or explicit e.g. low,high")
     ap.add_argument("--subset", help="subset json from make_subset.py (default: all comics)")
     ap.add_argument("--limit", type=int, help="only N comics spread over panel counts")
     ap.add_argument("--mode", choices=["sync", "flex", "batch", "nobatch"],
@@ -267,6 +274,8 @@ def main() -> None:
         return
     if not args.model:
         ap.error("--model is required")
+    if args.effort is None and args.model.strip() == "role:screen":
+        args.effort = "screen"
 
     comics = select_comics(load_comics(), args.subset, args.limit)
     measured = calibrate()

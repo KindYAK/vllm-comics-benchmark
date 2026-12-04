@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Cost -> quality chart from results/summary.csv (run aggregate.py first).
 
-Three panels with shared axes: Claude, GPT, Gemini + other vendors. In each panel a line is
+Three panels with shared axes: Claude, GPT, other vendors (+ GPT-4o as the 2024 baseline). In each panel a line is
 one generation, its points the model sizes at the default effort (small -> flagship). Dotted
 branches are effort sweeps of the frontier models. Grey dots are every other model, for
 context; the dashed line is a random order.
@@ -39,9 +39,9 @@ EFFORT_SHORT = {"none": "", "minimal": "min", "low": "low", "medium": "med", "hi
 PANELS = [
     ("Claude", ["Claude 5.5", "Claude 5", "Claude 4.x"]),
     ("GPT", ["GPT-6.2", "GPT-6.1", "GPT-6", "GPT-5.6"]),
-    ("Gemini and others", ["Gemini 4", "Gemini 3.x"]),
+    ("Other vendors and the 2024 baseline", []),
 ]
-OTHERS = {"Grok", "Qwen", "GLM", "Kimi", "DeepSeek", "Gemma", "GPT-4o"}
+OTHERS = {"Grok", "Qwen", "GLM", "DeepSeek", "GPT-4o"}
 
 
 def load(path: Path) -> list[dict]:
@@ -59,11 +59,11 @@ def demo_rows() -> list[dict]:
     rng = random.Random(3)
     rows = []
     gen_q = {"Claude 4.x": 0.55, "Claude 5": 0.63, "Claude 5.5": 0.7, "GPT-5.6": 0.52, "GPT-6": 0.6,
-             "GPT-6.1": 0.64, "GPT-6.2": 0.69, "Gemini 3.x": 0.5, "Gemini 4": 0.66, "GPT-4o": 0.5}
+             "GPT-6.1": 0.64, "GPT-6.2": 0.69, "GPT-4o": 0.45}
     for m in registry.MODELS:
         base = gen_q.get(m.line, 0.55) + 0.05 * m.rank + rng.uniform(-0.03, 0.03)
         cost = (m.std[0] * 1.2 + m.std[1] * 2.0)
-        for e in [m.default_effort] + list(m.sweep):
+        for e in dict.fromkeys([m.default_effort] + list(m.sweep) + ([m.screen] if m.screen else [])):
             mult = {"low": 0.5, "medium": 1, "high": 2, "xhigh": 3.5, "max": 6}.get(e, 0.4)
             q = base + {"low": -0.04, "high": 0.02, "xhigh": 0.03, "max": 0.035}.get(e, 0)
             rows.append({"key": m.key, "line": m.line, "tier": m.tier, "rank": m.rank, "role": m.role,
@@ -145,7 +145,7 @@ def draw(rows: list[dict], out: Path, title: str) -> None:
                         ax.annotate(EFFORT_SHORT.get(r["effort"], r["effort"]), (r["cost_per_1k"], r["quality"]),
                                     xytext=(0, 6), textcoords="offset points", fontsize=7, color=TEXT2,
                                     ha="center")
-        if panel.startswith("Gemini"):  # single-point vendors, direct-labelled
+        if panel.startswith("Other"):  # single-point vendors, direct-labelled
             for r in models:
                 if r["line"] in OTHERS and r is default_point(rows, r["key"]):
                     ax.scatter(r["cost_per_1k"], r["quality"], s=40, color="white", edgecolors=TEXT2,

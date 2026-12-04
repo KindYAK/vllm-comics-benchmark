@@ -71,19 +71,20 @@ def main() -> None:
     stages = {"0 smoke": [], "1 screening": [], "2 core": [], "3 effort sweep": []}
     options = []
     for m in registry.MODELS:
+        d = m.default_effort
         if m.role != "extra":
             # smoke test is synchronous: batch models pay list price there, flex models flex price
             smoke_price = m.paid if m.mode == "flex" else m.std
-            stages["0 smoke"].append((m, m.default_effort, len(smoke),
-                                      cost(m, m.default_effort, smoke, smoke_price)))
-        if m.role == "screen":
-            stages["1 screening"].append((m, m.default_effort, len(comics), cost(m, m.default_effort, comics, m.paid)))
-        elif m.role == "extra":
-            options.append((m, m.default_effort, len(core), cost(m, m.default_effort, core, m.paid)))
-        else:
-            stages["2 core"].append((m, m.default_effort, len(core), cost(m, m.default_effort, core, m.paid)))
+            stages["0 smoke"].append((m, d, len(smoke), cost(m, d, smoke, smoke_price)))
+        if m.screen:
+            stages["1 screening"].append((m, m.screen, len(comics), cost(m, m.screen, comics, m.paid)))
+        if m.role == "extra":
+            options.append((m, d, len(core), cost(m, d, core, m.paid)))
+        elif not (m.screen and m.screen == d):  # a screener at its default effort has its point
+            stages["2 core"].append((m, d, len(core), cost(m, d, core, m.paid)))
         for e in m.sweep:
-            stages["3 effort sweep"].append((m, e, len(front), cost(m, e, front, m.paid)))
+            if e != m.screen and e != d:  # already run on all comics / on core
+                stages["3 effort sweep"].append((m, e, len(front), cost(m, e, front, m.paid)))
         for e in m.extra_sweep:
             options.append((m, e, len(front), cost(m, e, front, m.paid)))
 
