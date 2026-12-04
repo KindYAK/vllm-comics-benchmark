@@ -57,7 +57,9 @@ flowchart LR
    by panel count × difficulty tercile, and hard groups are sampled up to ~3× denser than easy ones,
    since what every small model solves says little about flagships. Each sampled comic carries the
    weight `N_h / n_h`, so the weighted mean is an unbiased estimate of the full-dataset score with a
-   standard error, whatever the screeners were.
+   standard error, whatever the screeners were. Subsets are nested: the sweep subset is part of
+   the core one, and a bigger core contains a smaller one, so any model can be topped up with more
+   comics later without re-running what it already has.
 4. **Cost.** Every answer records its tokens, reasoning tokens and price. The x axis of the chart is
    the list price of 1000 comics, so models are compared at list price even though the run itself
    uses the discounted flex and batch tariffs.

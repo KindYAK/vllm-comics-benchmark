@@ -8,7 +8,7 @@ from bench.data import Comic, load_comics, shown_order
 from bench.metrics import item_loss, stratified_mean
 from bench.prompt import ParseError, build_content, parse_answer
 from bench.results import random_loss
-from make_subset import allocate
+from make_subset import allocate, rank_comics
 
 
 def test_shuffle_is_fixed_per_comic_and_uniform():
@@ -80,6 +80,21 @@ def test_allocate():
     sizes = {"a": 100, "b": 10, "c": 3}
     n = allocate(sizes, {"a": 100, "b": 50, "c": 30}, 60, 4)
     assert sum(n.values()) == 60 and n["c"] == 3 and n["b"] <= 10 and n["a"] > n["b"]
+
+
+def test_subsets_are_nested():
+    members = {"x": [f"x{i}" for i in range(50)], "y": [f"y{i}" for i in range(20)], "z": [f"z{i}" for i in range(5)]}
+    weights = {"x": 30.0, "y": 25.0, "z": 9.0}
+    ranked = rank_comics(members, weights, minimum=4, seed=1)
+    assert sorted(c for _, c in ranked) == sorted(c for v in members.values() for c in v)
+    assert {h for h, _ in ranked[:12]} == {"x", "y", "z"}  # the minimum per stratum comes first
+    sizes = {h: len(v) for h, v in members.items()}
+    prev = allocate(sizes, weights, 12, 4)
+    for k in range(13, 76):
+        cur = allocate(sizes, weights, k, 4)
+        assert all(cur[h] >= prev[h] for h in sizes) and sum(cur.values()) == k
+        prev = cur
+    assert ranked == rank_comics(members, weights, minimum=4, seed=1)  # deterministic
 
 
 def test_registry_defaults():
