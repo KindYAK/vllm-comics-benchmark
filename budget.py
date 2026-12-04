@@ -21,7 +21,7 @@ from bench.data import load_comics
 from bench.estimate import calibrate, comic_cost
 
 ROOT = Path(__file__).resolve().parent
-SMOKE = 8
+SMOKE = 5
 RESERVE = 0.25
 
 

@@ -38,7 +38,7 @@ EFFORT_SHORT = {"none": "", "minimal": "min", "low": "low", "medium": "med", "hi
 # panel -> lines, newest first (newest gets slot 1); a line keeps its color everywhere
 PANELS = [
     ("Claude", ["Claude 5.5", "Claude 5", "Claude 4.x"]),
-    ("GPT", ["GPT-6.2", "GPT-6.1", "GPT-6", "GPT-5.6"]),
+    ("GPT", ["GPT-6.2", "GPT-6", "GPT-5.6"]),
     ("Other vendors and the 2024 baseline", []),
 ]
 OTHERS = {"Grok", "Qwen", "GLM", "DeepSeek", "GPT-4o"}
@@ -59,7 +59,7 @@ def demo_rows() -> list[dict]:
     rng = random.Random(3)
     rows = []
     gen_q = {"Claude 4.x": 0.55, "Claude 5": 0.63, "Claude 5.5": 0.7, "GPT-5.6": 0.52, "GPT-6": 0.6,
-             "GPT-6.1": 0.64, "GPT-6.2": 0.69, "GPT-4o": 0.45}
+             "GPT-6.2": 0.69, "GPT-4o": 0.45}
     for m in registry.MODELS:
         base = gen_q.get(m.line, 0.55) + 0.05 * m.rank + rng.uniform(-0.03, 0.03)
         cost = (m.std[0] * 1.2 + m.std[1] * 2.0)
