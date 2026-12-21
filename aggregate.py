@@ -27,9 +27,9 @@ from bench.results import BUCKETS, final_records, panel_bucket, parse_name, rand
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "summary.csv"
 PAIRED = ROOT / "results" / "paired.csv"
-EFFORT_ORDER = {"none": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4, "max": 5}
+EFFORT_ORDER = ["none", "low", "medium", "high", "xhigh", "max"]
 FIELDS = ["key", "line", "tier", "rank", "role", "effort", "mode", "n", "failed", "loss", "se", "quality",
-          "quality_raw", "exact", "cost_per_1k", "paid_total", "reasoning_tokens", "coverage"] + [f"loss_{b}" for b in BUCKETS]
+          "quality_raw", "chained_to", "exact", "cost_per_1k", "paid_total", "reasoning_tokens", "coverage"] + [f"loss_{b}" for b in BUCKETS]
 
 
 def load_strata():
@@ -97,25 +97,45 @@ def summarise() -> list[dict]:
             row[f"loss_{b}"] = round(sum(vs) / len(vs), 4) if vs else ""
         rows.append(row)
 
-    # sweep points: default point on all comics + paired difference on the sweep subset
+    # sweep points: the default point on all comics + the paired difference on the sweep subset.
+    # A level that ran on fewer comics than its neighbour towards the default (max on the first 200
+    # of the 600) is chained: the neighbour's point + the paired difference to the neighbour on the
+    # comics both answered, so it does not inherit the luck of its smaller sample. Its error adds the
+    # two variances (conservative: the two differences share comics and are negatively correlated).
     by_key = {(r["key"], r["effort"]): r for r in rows}
-    for r in rows:
-        model = registry.BY_KEY.get(r["key"])
-        if model is None:
-            continue
-        d_eff = model.default_effort or "none"
-        base = by_key.get((r["key"], d_eff))
-        if base is None or r is base or base["n"] <= r["n"]:
-            continue
-        ra, rb = finals[(r["key"], r["effort"])], finals[(r["key"], d_eff)]
+
+    def paired_diff(key, e_new, e_ref):
+        ra, rb = finals[(key, e_new)], finals[(key, e_ref)]
         common = sorted(set(ra) & set(rb))
         if len(common) < 10:
-            continue
+            return None
         diffs = [rb[c]["loss"] - ra[c]["loss"] for c in common]
         strata = [stratum_of[c] if stratum_of else "all" for c in common]
         d, se_d, _ = stratified_mean(diffs, strata, sizes if stratum_of else {"all": len(comics)})
-        r["quality"] = round(base["quality"] + d, 4)
-        r["se"] = round(se_d, 4)
+        return d, se_d
+
+    for model in registry.MODELS:
+        d_eff = model.default_effort or "none"
+        base = by_key.get((model.key, d_eff))
+        if base is None:
+            continue
+        ladder = [e for e in EFFORT_ORDER if (model.key, e) in by_key]
+        if d_eff not in ladder:
+            continue
+        i0 = ladder.index(d_eff)
+        for e in sorted(ladder, key=lambda e: abs(ladder.index(e) - i0)):
+            r = by_key[(model.key, e)]
+            if r is base or r["n"] >= base["n"]:
+                continue
+            i = ladder.index(e)
+            nb = by_key[(model.key, ladder[i - 1 if i > i0 else i + 1])]
+            if nb is not base and nb["n"] > r["n"] and (res := paired_diff(model.key, e, nb["effort"])):
+                d, se_d = res
+                r["quality"], r["se"] = round(nb["quality"] + d, 4), round((nb["se"] ** 2 + se_d ** 2) ** 0.5, 4)
+                r["chained_to"] = nb["effort"]
+            elif res := paired_diff(model.key, e, d_eff):
+                d, se_d = res
+                r["quality"], r["se"] = round(base["quality"] + d, 4), round(se_d, 4)
 
     rnd = sum(random_loss(c.n) for c in comics.values()) / len(comics)
     rows.append({"key": "random", "line": "baseline", "tier": "random order", "rank": 0, "role": "baseline",
@@ -154,7 +174,7 @@ def paired(rows: list[dict]) -> list[dict]:
                       key=lambda r: -r["quality"])
     pairs = [(a, b) for a, b in zip(defaults, defaults[1:])]
     for key, rs in by_key.items():
-        rs = sorted(rs, key=lambda r: EFFORT_ORDER.get(r["effort"], 9))
+        rs = sorted(rs, key=lambda r: EFFORT_ORDER.index(r["effort"]) if r["effort"] in EFFORT_ORDER else 9)
         pairs += [(b, a) for a, b in zip(rs, rs[1:])]  # higher effort first
     out = []
     for a, b in pairs:

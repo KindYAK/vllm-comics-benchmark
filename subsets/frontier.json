@@ -1,6 +1,6 @@
 {
  "name": "frontier",
- "k": 200,
+ "k": 600,
  "screeners": [
   "claude-haiku-4.5",
   "claude-sonnet-4.6",
@@ -21,92 +21,92 @@
   "10+|easy": {
    "N": 21,
    "mean_difficulty": 0.209,
-   "n": 5
+   "n": 14
   },
   "10+|hard": {
    "N": 21,
    "mean_difficulty": 0.5455,
-   "n": 8
+   "n": 21
   },
   "10+|mid": {
    "N": 21,
    "mean_difficulty": 0.3505,
-   "n": 6
+   "n": 18
   },
   "2|easy": {
    "N": 184,
    "mean_difficulty": 0.0537,
-   "n": 7
+   "n": 21
   },
   "2|hard": {
    "N": 183,
    "mean_difficulty": 0.9211,
-   "n": 24
+   "n": 74
   },
   "2|mid": {
    "N": 184,
    "mean_difficulty": 0.5226,
-   "n": 17
+   "n": 50
   },
   "3|easy": {
    "N": 88,
    "mean_difficulty": 0.0121,
-   "n": 5
+   "n": 14
   },
   "3|hard": {
    "N": 87,
    "mean_difficulty": 0.3392,
-   "n": 10
+   "n": 29
   },
   "3|mid": {
    "N": 88,
    "mean_difficulty": 0.0973,
-   "n": 6
+   "n": 18
   },
   "4|easy": {
    "N": 172,
    "mean_difficulty": 0.034,
-   "n": 13
+   "n": 38
   },
   "4|hard": {
    "N": 171,
    "mean_difficulty": 0.3271,
-   "n": 23
+   "n": 71
   },
   "4|mid": {
    "N": 171,
    "mean_difficulty": 0.1353,
-   "n": 16
+   "n": 49
   },
   "5-6|easy": {
    "N": 100,
    "mean_difficulty": 0.0834,
-   "n": 10
+   "n": 30
   },
   "5-6|hard": {
    "N": 99,
    "mean_difficulty": 0.3748,
-   "n": 17
+   "n": 53
   },
   "5-6|mid": {
    "N": 100,
    "mean_difficulty": 0.1925,
-   "n": 13
+   "n": 39
   },
   "7-9|easy": {
    "N": 35,
    "mean_difficulty": 0.1584,
-   "n": 5
+   "n": 16
   },
   "7-9|hard": {
    "N": 34,
    "mean_difficulty": 0.4418,
-   "n": 8
+   "n": 25
   },
   "7-9|mid": {
    "N": 35,
    "mean_difficulty": 0.2932,
-   "n": 7
+   "n": 20
   }
  },
  "stratum_of": {
@@ -1907,6 +1907,13 @@
  },
  "items": [
   {
+   "comic_id": "1245-10DayForecast.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.1759,
+   "n": 13,
+   "rank": 235
+  },
+  {
    "comic_id": "1611-BakingSodaandVinegar.jpg",
    "stratum": "10+|easy",
    "difficulty": 0.2272,
@@ -1921,11 +1928,46 @@
    "rank": 24
   },
   {
+   "comic_id": "264-ChoicesPart1.jpeg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2283,
+   "n": 14,
+   "rank": 536
+  },
+  {
+   "comic_id": "495-SecretaryPart2.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.24,
+   "n": 13,
+   "rank": 321
+  },
+  {
+   "comic_id": "497-SecretaryPart4.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2245,
+   "n": 16,
+   "rank": 279
+  },
+  {
    "comic_id": "556-AlternativeEnergyRevolution.jpeg",
    "stratum": "10+|easy",
    "difficulty": 0.2062,
    "n": 13,
    "rank": 149
+  },
+  {
+   "comic_id": "566-MatrixRevisited.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2394,
+   "n": 16,
+   "rank": 408
+  },
+  {
+   "comic_id": "599-Apocalypse.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2163,
+   "n": 12,
+   "rank": 494
   },
   {
    "comic_id": "620-Wings.jpg",
@@ -1942,6 +1984,48 @@
    "rank": 45
   },
   {
+   "comic_id": "792-PasswordReuse.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.1439,
+   "n": 12,
+   "rank": 364
+  },
+  {
+   "comic_id": "852-Localg.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2321,
+   "n": 10,
+   "rank": 450
+  },
+  {
+   "comic_id": "882-Significant.jpg",
+   "stratum": "10+|easy",
+   "difficulty": 0.2532,
+   "n": 24,
+   "rank": 578
+  },
+  {
+   "comic_id": "1028-Communication.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5879,
+   "n": 18,
+   "rank": 400
+  },
+  {
+   "comic_id": "1052-EveryMajorsTerrible.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5968,
+   "n": 28,
+   "rank": 297
+  },
+  {
+   "comic_id": "1094-Interview.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5481,
+   "n": 16,
+   "rank": 373
+  },
+  {
    "comic_id": "1515-BasketballEarth.jpg",
    "stratum": "10+|hard",
    "difficulty": 0.5345,
@@ -1954,6 +2038,34 @@
    "difficulty": 0.5484,
    "n": 30,
    "rank": 141
+  },
+  {
+   "comic_id": "1928-SevenYears.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.6029,
+   "n": 20,
+   "rank": 322
+  },
+  {
+   "comic_id": "2287-PathogenResistance.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.506,
+   "n": 16,
+   "rank": 425
+  },
+  {
+   "comic_id": "2359-EvidenceofAlienLife.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.4741,
+   "n": 10,
+   "rank": 243
+  },
+  {
+   "comic_id": "2813-WhattoDo.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.4634,
+   "n": 16,
+   "rank": 502
   },
   {
    "comic_id": "405-Journal3.jpg",
@@ -1970,11 +2082,25 @@
    "rank": 195
   },
   {
+   "comic_id": "442-xkcdLovestheDiscoveryChannel.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5968,
+   "n": 24,
+   "rank": 477
+  },
+  {
    "comic_id": "445-IAmNotGoodwithBoomerangs.jpg",
    "stratum": "10+|hard",
    "difficulty": 0.6389,
    "n": 16,
    "rank": 116
+  },
+  {
+   "comic_id": "475-FurtherBoomerangDifficulties.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.4639,
+   "n": 16,
+   "rank": 220
   },
   {
    "comic_id": "491-Twitter.jpg",
@@ -1984,11 +2110,25 @@
    "rank": 46
   },
   {
+   "comic_id": "521-2008ChristmasSpecial.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.6259,
+   "n": 32,
+   "rank": 529
+  },
+  {
    "comic_id": "581-TheRacePart5.jpg",
    "stratum": "10+|hard",
    "difficulty": 0.5808,
    "n": 12,
    "rank": 93
+  },
+  {
+   "comic_id": "609-TabExplosion.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5757,
+   "n": 24,
+   "rank": 269
   },
   {
    "comic_id": "68-FiveThirty.jpeg",
@@ -1998,11 +2138,53 @@
    "rank": 168
   },
   {
+   "comic_id": "715-Numbers.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.5086,
+   "n": 10,
+   "rank": 345
+  },
+  {
+   "comic_id": "954-ChinUpBar.jpg",
+   "stratum": "10+|hard",
+   "difficulty": 0.4593,
+   "n": 10,
+   "rank": 452
+  },
+  {
+   "comic_id": "1141-TwoYears.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.453,
+   "n": 11,
+   "rank": 418
+  },
+  {
+   "comic_id": "141-ParodyWeekAchewood.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.4356,
+   "n": 16,
+   "rank": 584
+  },
+  {
+   "comic_id": "1613-TheThreeLawsofRobotics.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.3223,
+   "n": 13,
+   "rank": 353
+  },
+  {
    "comic_id": "1714-VolcanoTypes.jpg",
    "stratum": "10+|mid",
    "difficulty": 0.2744,
    "n": 12,
    "rank": 50
+  },
+  {
+   "comic_id": "2386-TenYears.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.4504,
+   "n": 21,
+   "rank": 486
   },
   {
    "comic_id": "2459-March2020.jpg",
@@ -2012,11 +2194,46 @@
    "rank": 16
   },
   {
+   "comic_id": "2612-Lightsabers.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.3796,
+   "n": 12,
+   "rank": 518
+  },
+  {
+   "comic_id": "2749-Lymphocytes.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.3384,
+   "n": 12,
+   "rank": 317
+  },
+  {
    "comic_id": "2805-GlobalAtmosphericCirculation.jpg",
    "stratum": "10+|mid",
    "difficulty": 0.3089,
    "n": 16,
    "rank": 150
+  },
+  {
+   "comic_id": "377-Journal2.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.2901,
+   "n": 10,
+   "rank": 219
+  },
+  {
+   "comic_id": "417-TheManWhoFellSideways.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.4093,
+   "n": 28,
+   "rank": 285
+  },
+  {
+   "comic_id": "496-SecretaryPart3.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.3582,
+   "n": 15,
+   "rank": 385
   },
   {
    "comic_id": "513-Friends.jpg",
@@ -2033,11 +2250,32 @@
    "rank": 40
   },
   {
+   "comic_id": "614-Woodpecker.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.3513,
+   "n": 17,
+   "rank": 453
+  },
+  {
    "comic_id": "689-FIRSTDesign.jpg",
    "stratum": "10+|mid",
    "difficulty": 0.2749,
    "n": 13,
    "rank": 184
+  },
+  {
+   "comic_id": "842-Mark.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.2877,
+   "n": 10,
+   "rank": 252
+  },
+  {
+   "comic_id": "997-WaitWait.jpg",
+   "stratum": "10+|mid",
+   "difficulty": 0.4415,
+   "n": 20,
+   "rank": 554
   },
   {
    "comic_id": "1061-EST.jpg",
@@ -2061,11 +2299,67 @@
    "rank": 100
   },
   {
+   "comic_id": "1286-Encryptic.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 433
+  },
+  {
    "comic_id": "1305-UndocumentedFeature.jpg",
    "stratum": "2|easy",
    "difficulty": 0.0,
    "n": 2,
    "rank": 36
+  },
+  {
+   "comic_id": "1319-Automation.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 265
+  },
+  {
+   "comic_id": "1418-Horse.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 379
+  },
+  {
+   "comic_id": "1621-Fixion.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 464
+  },
+  {
+   "comic_id": "1627-Woosh.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 210
+  },
+  {
+   "comic_id": "1804-VideoContent.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 324
+  },
+  {
+   "comic_id": "1863-Screenshots.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 575
+  },
+  {
+   "comic_id": "2099-MissalofSilos.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 522
   },
   {
    "comic_id": "2121-LightPollution.jpg",
@@ -2075,11 +2369,53 @@
    "rank": 157
   },
   {
+   "comic_id": "2610-AssigningNumbers.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.1111,
+   "n": 2,
+   "rank": 352
+  },
+  {
+   "comic_id": "2647-CapriSuns.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.1111,
+   "n": 2,
+   "rank": 238
+  },
+  {
    "comic_id": "2971-CelestialEvent.jpg",
    "stratum": "2|easy",
    "difficulty": 0.1111,
    "n": 2,
    "rank": 13
+  },
+  {
+   "comic_id": "35-Sheep.jpeg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 295
+  },
+  {
+   "comic_id": "476-OneSided.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 548
+  },
+  {
+   "comic_id": "490-MorningRoutine.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.0,
+   "n": 2,
+   "rank": 410
+  },
+  {
+   "comic_id": "545-NeutralitySchmeutrality.jpg",
+   "stratum": "2|easy",
+   "difficulty": 0.2222,
+   "n": 2,
+   "rank": 493
   },
   {
    "comic_id": "98-FallApart.jpeg",
@@ -2103,6 +2439,13 @@
    "rank": 54
   },
   {
+   "comic_id": "1231-HabitableZone.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 315
+  },
+  {
    "comic_id": "1292-PivsTau.jpg",
    "stratum": "2|hard",
    "difficulty": 1.0,
@@ -2124,11 +2467,39 @@
    "rank": 82
   },
   {
+   "comic_id": "1538-Lyrics.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 462
+  },
+  {
+   "comic_id": "1564-EverySevenSeconds.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 356
+  },
+  {
+   "comic_id": "1656-ItBegins.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 259
+  },
+  {
    "comic_id": "1696-AIResearch.jpg",
    "stratum": "2|hard",
    "difficulty": 0.8889,
    "n": 2,
    "rank": 193
+  },
+  {
+   "comic_id": "1788-Barge.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 397
   },
   {
    "comic_id": "1855-Telephoto.jpg",
@@ -2138,11 +2509,67 @@
    "rank": 160
   },
   {
+   "comic_id": "1866-RussellsTeapot.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 530
+  },
+  {
+   "comic_id": "1983-Clutter.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 241
+  },
+  {
+   "comic_id": "2023-YAxis.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 480
+  },
+  {
+   "comic_id": "2031-PieCharts.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 382
+  },
+  {
    "comic_id": "2041-Frontiers.jpg",
    "stratum": "2|hard",
    "difficulty": 0.8889,
    "n": 2,
    "rank": 21
+  },
+  {
+   "comic_id": "2043-BoathousesandHouseboats.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 438
+  },
+  {
+   "comic_id": "2056-HorrorMovies.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 325
+  },
+  {
+   "comic_id": "2080-CohortandAgeEffects.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 599
+  },
+  {
+   "comic_id": "2168-ReadingintheOriginal.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 445
   },
   {
    "comic_id": "2171-ShadowBiosphere.jpg",
@@ -2152,11 +2579,25 @@
    "rank": 102
   },
   {
+   "comic_id": "2179-NWSWarnings.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 420
+  },
+  {
    "comic_id": "2192-Review.jpg",
    "stratum": "2|hard",
    "difficulty": 1.0,
    "n": 2,
    "rank": 120
+  },
+  {
+   "comic_id": "2204-Ksp2.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 389
   },
   {
    "comic_id": "2229-ReyandKylo.jpg",
@@ -2180,11 +2621,25 @@
    "rank": 10
   },
   {
+   "comic_id": "2271-GrandpaJasonandGrandpaChad.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 555
+  },
+  {
    "comic_id": "2403-WrappingPaper.jpg",
    "stratum": "2|hard",
    "difficulty": 0.8889,
    "n": 2,
    "rank": 111
+  },
+  {
+   "comic_id": "2414-SolarSystemCompressionArtifacts.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 592
   },
   {
    "comic_id": "2435-GeothmeticMeandian.jpg",
@@ -2194,11 +2649,67 @@
    "rank": 125
   },
   {
+   "comic_id": "2447-HammerIncident.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 273
+  },
+  {
+   "comic_id": "2488-BoardGameArgumentLegacy.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 569
+  },
+  {
+   "comic_id": "2519-SlopedBorder.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 340
+  },
+  {
+   "comic_id": "2540-TTSLTSWBD.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 347
+  },
+  {
+   "comic_id": "2566-DecorativeConstants.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 264
+  },
+  {
+   "comic_id": "2598-GraphicDesigners.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 431
+  },
+  {
    "comic_id": "2615-WelcomeBack.jpg",
    "stratum": "2|hard",
    "difficulty": 0.8889,
    "n": 2,
    "rank": 64
+  },
+  {
+   "comic_id": "2624-VoyagerWires.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 291
+  },
+  {
+   "comic_id": "2630-ShuttleSkeleton.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 495
   },
   {
    "comic_id": "2637-RomanNumerals.jpg",
@@ -2208,6 +2719,20 @@
    "rank": 61
   },
   {
+   "comic_id": "2643-CosmologistGift.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 583
+  },
+  {
+   "comic_id": "2659-UnreliableConnection.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 299
+  },
+  {
    "comic_id": "2674-EverydayCarry.jpg",
    "stratum": "2|hard",
    "difficulty": 1.0,
@@ -2215,11 +2740,102 @@
    "rank": 175
   },
   {
+   "comic_id": "2679-QuantifiedSelf.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 414
+  },
+  {
+   "comic_id": "2683-FanTheories.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 372
+  },
+  {
+   "comic_id": "2690-CoolS.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 469
+  },
+  {
+   "comic_id": "2706-Bendy.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 537
+  },
+  {
+   "comic_id": "2713-DataPoint.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 232
+  },
+  {
+   "comic_id": "2728-LaneChangeHighway.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 225
+  },
+  {
+   "comic_id": "2747-PresentsforBiologists.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 504
+  },
+  {
+   "comic_id": "2773-PlanetaryScientist.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 332
+  },
+  {
+   "comic_id": "2778-Cuisine.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 456
+  },
+  {
+   "comic_id": "2781-TheSixPlatonicSolids.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 251
+  },
+  {
+   "comic_id": "2788-MusicalScales.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 217
+  },
+  {
+   "comic_id": "2791-BookshelfSorting.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 577
+  },
+  {
    "comic_id": "2795-GlassToppedTable.jpg",
    "stratum": "2|hard",
    "difficulty": 0.7778,
    "n": 2,
    "rank": 56
+  },
+  {
+   "comic_id": "2811-FreeFallin.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 511
   },
   {
    "comic_id": "2825-AutumnandFall.jpg",
@@ -2236,11 +2852,32 @@
    "rank": 136
   },
   {
+   "comic_id": "2851-MessierObjects.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 489
+  },
+  {
    "comic_id": "2882-NetRotations.jpg",
    "stratum": "2|hard",
    "difficulty": 0.7778,
    "n": 2,
    "rank": 143
+  },
+  {
+   "comic_id": "2885-Spelling.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 283
+  },
+  {
+   "comic_id": "2907-Schwa.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 521
   },
   {
    "comic_id": "2928-SoftwareTestingDay.jpg",
@@ -2250,6 +2887,34 @@
    "rank": 0
   },
   {
+   "comic_id": "2930-GoogleSolarCycle.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 206
+  },
+  {
+   "comic_id": "2952-RoutineMaintenance.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 366
+  },
+  {
+   "comic_id": "2956-NumberLineBranch.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 559
+  },
+  {
+   "comic_id": "2967-Matter.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 544
+  },
+  {
    "comic_id": "719-BrainWorms.jpg",
    "stratum": "2|hard",
    "difficulty": 1.0,
@@ -2257,11 +2922,88 @@
    "rank": 97
   },
   {
+   "comic_id": "790-Control.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 305
+  },
+  {
+   "comic_id": "807-Connected.jpg",
+   "stratum": "2|hard",
+   "difficulty": 0.8889,
+   "n": 2,
+   "rank": 406
+  },
+  {
+   "comic_id": "884-RogersSt.jpg",
+   "stratum": "2|hard",
+   "difficulty": 1.0,
+   "n": 2,
+   "rank": 202
+  },
+  {
+   "comic_id": "1051-Visited.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.6667,
+   "n": 2,
+   "rank": 357
+  },
+  {
+   "comic_id": "1087-CirithUngol.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.3333,
+   "n": 2,
+   "rank": 333
+  },
+  {
+   "comic_id": "1109-Refrigerator.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 391
+  },
+  {
+   "comic_id": "1233-Relativity.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 383
+  },
+  {
    "comic_id": "1260-LD50.jpg",
    "stratum": "2|mid",
    "difficulty": 0.3333,
    "n": 2,
    "rank": 3
+  },
+  {
+   "comic_id": "1267-Mess.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 442
+  },
+  {
+   "comic_id": "1340-UniqueDate.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 248
+  },
+  {
+   "comic_id": "1460-SMFW.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 454
+  },
+  {
+   "comic_id": "1514-PermaCal.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 296
   },
   {
    "comic_id": "1774-AdjectiveFoods.jpg",
@@ -2285,6 +3027,34 @@
    "rank": 59
   },
   {
+   "comic_id": "1827-SurvivorshipBias.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 343
+  },
+  {
+   "comic_id": "1849-Decades.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.6667,
+   "n": 2,
+   "rank": 551
+  },
+  {
+   "comic_id": "1852-ElectionMap.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.2222,
+   "n": 2,
+   "rank": 223
+  },
+  {
+   "comic_id": "187-TheFamiliar.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 491
+  },
+  {
    "comic_id": "1892-USBCables.jpg",
    "stratum": "2|mid",
    "difficulty": 0.6667,
@@ -2292,11 +3062,39 @@
    "rank": 199
   },
   {
+   "comic_id": "2047-Beverages.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 320
+  },
+  {
    "comic_id": "2098-MagneticPole.jpg",
    "stratum": "2|mid",
    "difficulty": 0.3333,
    "n": 2,
    "rank": 114
+  },
+  {
+   "comic_id": "2176-HowHackingWorks.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.6667,
+   "n": 2,
+   "rank": 478
+  },
+  {
+   "comic_id": "2182-WhenImBackataKeyboard.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.2222,
+   "n": 2,
+   "rank": 501
+  },
+  {
+   "comic_id": "2197-GameShow.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 236
   },
   {
    "comic_id": "2199-CrypticWifiNetworks.jpg",
@@ -2313,11 +3111,67 @@
    "rank": 103
   },
   {
+   "comic_id": "2296-SourdoughStarter.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 212
+  },
+  {
+   "comic_id": "2311-ConfidenceInterval.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 560
+  },
+  {
+   "comic_id": "2323-ModelingStudy.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 586
+  },
+  {
    "comic_id": "2335-PhotoDeposit.jpg",
    "stratum": "2|mid",
    "difficulty": 0.3333,
    "n": 2,
    "rank": 94
+  },
+  {
+   "comic_id": "2336-CampfireHabitableZone.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 573
+  },
+  {
+   "comic_id": "2339-PodsvsBubbles.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 403
+  },
+  {
+   "comic_id": "2428-MarsLandingVideo.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.2222,
+   "n": 2,
+   "rank": 466
+  },
+  {
+   "comic_id": "2510-ModernTools.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.3333,
+   "n": 2,
+   "rank": 369
+  },
+  {
+   "comic_id": "2574-Autoresponder.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.6667,
+   "n": 2,
+   "rank": 307
   },
   {
    "comic_id": "2623-Goofs.jpg",
@@ -2327,11 +3181,32 @@
    "rank": 151
   },
   {
+   "comic_id": "2668-ArtemisQuote.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.3333,
+   "n": 2,
+   "rank": 596
+  },
+  {
    "comic_id": "2693-WirecutterRecommendation.jpg",
    "stratum": "2|mid",
    "difficulty": 0.4444,
    "n": 2,
    "rank": 174
+  },
+  {
+   "comic_id": "2697-Y2Kand2038.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 513
+  },
+  {
+   "comic_id": "2723-OutdatedPeriodicTable.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.2222,
+   "n": 2,
+   "rank": 527
   },
   {
    "comic_id": "2755-EffectSize.jpg",
@@ -2341,6 +3216,13 @@
    "rank": 83
   },
   {
+   "comic_id": "2856-MaterialsScientists.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.6667,
+   "n": 2,
+   "rank": 430
+  },
+  {
    "comic_id": "2874-Iceland.jpg",
    "stratum": "2|mid",
    "difficulty": 0.6667,
@@ -2348,11 +3230,39 @@
    "rank": 29
   },
   {
+   "comic_id": "2958-Hatchery.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.5556,
+   "n": 2,
+   "rank": 272
+  },
+  {
+   "comic_id": "607-2038.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 538
+  },
+  {
    "comic_id": "638-TheSearch.jpg",
    "stratum": "2|mid",
    "difficulty": 0.4444,
    "n": 2,
    "rank": 163
+  },
+  {
+   "comic_id": "710-CollatzConjecture.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.4444,
+   "n": 2,
+   "rank": 260
+  },
+  {
+   "comic_id": "736-Cemetery.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.7778,
+   "n": 2,
+   "rank": 417
   },
   {
    "comic_id": "791-Leaving.jpg",
@@ -2369,6 +3279,13 @@
    "rank": 186
   },
   {
+   "comic_id": "979-WisdomoftheAncients.jpg",
+   "stratum": "2|mid",
+   "difficulty": 0.3333,
+   "n": 2,
+   "rank": 284
+  },
+  {
    "comic_id": "985-PercentagePoints.jpg",
    "stratum": "2|mid",
    "difficulty": 0.5556,
@@ -2383,6 +3300,13 @@
    "rank": 22
   },
   {
+   "comic_id": "1045-Constraints.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 354
+  },
+  {
    "comic_id": "1534-Beer.jpg",
    "stratum": "3|easy",
    "difficulty": 0.0,
@@ -2390,11 +3314,67 @@
    "rank": 187
   },
   {
+   "comic_id": "1622-Henge.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 561
+  },
+  {
+   "comic_id": "1703-Juno.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 435
+  },
+  {
+   "comic_id": "180-Canada.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 270
+  },
+  {
+   "comic_id": "2425-mRNAVaccine.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 229
+  },
+  {
+   "comic_id": "2569-HypothesisGeneration.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 394
+  },
+  {
+   "comic_id": "263-Certainty.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 479
+  },
+  {
    "comic_id": "552-Correlation.jpg",
    "stratum": "3|easy",
    "difficulty": 0.0463,
    "n": 3,
    "rank": 144
+  },
+  {
+   "comic_id": "705-DevotiontoDuty.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0463,
+   "n": 3,
+   "rank": 312
+  },
+  {
+   "comic_id": "800-BeautifulDream.jpg",
+   "stratum": "3|easy",
+   "difficulty": 0.0,
+   "n": 3,
+   "rank": 523
   },
   {
    "comic_id": "808-TheEconomicArgument.jpg",
@@ -2411,11 +3391,46 @@
    "rank": 52
   },
   {
+   "comic_id": "1127-Congress.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.463,
+   "n": 3,
+   "rank": 237
+  },
+  {
    "comic_id": "1154-Resolution.jpg",
    "stratum": "3|hard",
    "difficulty": 0.287,
    "n": 3,
    "rank": 41
+  },
+  {
+   "comic_id": "1369-TMI.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.4352,
+   "n": 3,
+   "rank": 525
+  },
+  {
+   "comic_id": "1371-Brightness.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.8426,
+   "n": 3,
+   "rank": 276
+  },
+  {
+   "comic_id": "1399-Chaos.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.2778,
+   "n": 3,
+   "rank": 482
+  },
+  {
+   "comic_id": "1477-StarWars.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.2407,
+   "n": 3,
+   "rank": 318
   },
   {
    "comic_id": "1560-Bubblegum.jpg",
@@ -2425,11 +3440,46 @@
    "rank": 96
   },
   {
+   "comic_id": "1910-SkySpotters.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.4815,
+   "n": 3,
+   "rank": 505
+  },
+  {
+   "comic_id": "2253-StarWarsVoyager1.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.2315,
+   "n": 3,
+   "rank": 381
+  },
+  {
    "comic_id": "226-Swingset.jpg",
    "stratum": "3|hard",
    "difficulty": 0.3333,
    "n": 3,
    "rank": 135
+  },
+  {
+   "comic_id": "2275-CoronavirusName.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.2222,
+   "n": 3,
+   "rank": 463
+  },
+  {
+   "comic_id": "2362-VolcanoDinosaur.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.2315,
+   "n": 3,
+   "rank": 545
+  },
+  {
+   "comic_id": "2383-ElectoralPrecedent2020.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.3889,
+   "n": 3,
+   "rank": 339
   },
   {
    "comic_id": "2442-MaskOpinions.jpg",
@@ -2439,11 +3489,32 @@
    "rank": 79
   },
   {
+   "comic_id": "245-FloorTiles.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.3241,
+   "n": 3,
+   "rank": 360
+  },
+  {
+   "comic_id": "265-ChoicesPart2.jpeg",
+   "stratum": "3|hard",
+   "difficulty": 0.3704,
+   "n": 3,
+   "rank": 258
+  },
+  {
    "comic_id": "2707-AstronomyNumbers.jpg",
    "stratum": "3|hard",
    "difficulty": 0.2685,
    "n": 3,
    "rank": 172
+  },
+  {
+   "comic_id": "279-PickupLines.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.3148,
+   "n": 3,
+   "rank": 585
   },
   {
    "comic_id": "2826-Gold.jpg",
@@ -2474,11 +3545,60 @@
    "rank": 31
   },
   {
+   "comic_id": "333-GettingOutofHand.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.3333,
+   "n": 3,
+   "rank": 444
+  },
+  {
+   "comic_id": "352-FarAway.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.5,
+   "n": 3,
+   "rank": 402
+  },
+  {
+   "comic_id": "767-Temper.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.7222,
+   "n": 3,
+   "rank": 419
+  },
+  {
+   "comic_id": "780-Sample.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.4167,
+   "n": 3,
+   "rank": 565
+  },
+  {
+   "comic_id": "782-Desecration.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.1944,
+   "n": 3,
+   "rank": 298
+  },
+  {
    "comic_id": "900-Religions.jpg",
    "stratum": "3|hard",
    "difficulty": 0.7315,
    "n": 3,
    "rank": 8
+  },
+  {
+   "comic_id": "959-Caroling.jpg",
+   "stratum": "3|hard",
+   "difficulty": 0.3704,
+   "n": 3,
+   "rank": 216
+  },
+  {
+   "comic_id": "1121-Identity.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0926,
+   "n": 3,
+   "rank": 342
   },
   {
    "comic_id": "1165-Amazon.jpg",
@@ -2488,11 +3608,25 @@
    "rank": 179
   },
   {
+   "comic_id": "167-Nihilism.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.1111,
+   "n": 3,
+   "rank": 244
+  },
+  {
    "comic_id": "176-BeforeSunrise.jpg",
    "stratum": "3|mid",
    "difficulty": 0.0926,
    "n": 3,
    "rank": 49
+  },
+  {
+   "comic_id": "1899-Ears.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0463,
+   "n": 3,
+   "rank": 310
   },
   {
    "comic_id": "1953-TheHistoryofUnicode.jpg",
@@ -2502,11 +3636,60 @@
    "rank": 15
   },
   {
+   "comic_id": "2018-WallArt.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0926,
+   "n": 3,
+   "rank": 571
+  },
+  {
    "comic_id": "2054-DataPipeline.jpg",
    "stratum": "3|mid",
    "difficulty": 0.0463,
    "n": 3,
    "rank": 146
+  },
+  {
+   "comic_id": "2138-WannaSeetheCode.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.1111,
+   "n": 3,
+   "rank": 475
+  },
+  {
+   "comic_id": "2280-2010and2020.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.1389,
+   "n": 3,
+   "rank": 539
+  },
+  {
+   "comic_id": "2297-UseorDiscardBy.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0463,
+   "n": 3,
+   "rank": 443
+  },
+  {
+   "comic_id": "2334-SlideTrombone.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0463,
+   "n": 3,
+   "rank": 213
+  },
+  {
+   "comic_id": "2652-ProxyVariable.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0926,
+   "n": 3,
+   "rank": 277
+  },
+  {
+   "comic_id": "2849-UndertheStars.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0463,
+   "n": 3,
+   "rank": 411
   },
   {
    "comic_id": "2876-RangeSafety.jpg",
@@ -2516,6 +3699,13 @@
    "rank": 113
   },
   {
+   "comic_id": "725-Literally.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.1852,
+   "n": 3,
+   "rank": 506
+  },
+  {
    "comic_id": "838-Incident.jpg",
    "stratum": "3|mid",
    "difficulty": 0.1111,
@@ -2523,11 +3713,67 @@
    "rank": 38
   },
   {
+   "comic_id": "929-Speculation.jpg",
+   "stratum": "3|mid",
+   "difficulty": 0.0648,
+   "n": 3,
+   "rank": 377
+  },
+  {
+   "comic_id": "1036-Reviews.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 455
+  },
+  {
+   "comic_id": "106-WrightBrothers.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 374
+  },
+  {
+   "comic_id": "1084-ServerProblem.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0648,
+   "n": 4,
+   "rank": 358
+  },
+  {
    "comic_id": "1099-Tuesdays.jpg",
    "stratum": "4|easy",
    "difficulty": 0.0,
    "n": 4,
    "rank": 26
+  },
+  {
+   "comic_id": "1313-RegexGolf.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0278,
+   "n": 4,
+   "rank": 487
+  },
+  {
+   "comic_id": "1380-ManualforCivilization.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0556,
+   "n": 4,
+   "rank": 328
+  },
+  {
+   "comic_id": "1430-Proteins.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0,
+   "n": 4,
+   "rank": 407
+  },
+  {
+   "comic_id": "1635-Birdsong.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0417,
+   "n": 4,
+   "rank": 533
   },
   {
    "comic_id": "1708-Dehydration.jpg",
@@ -2544,11 +3790,32 @@
    "rank": 198
   },
   {
+   "comic_id": "1903-BunTrend.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0463,
+   "n": 4,
+   "rank": 280
+  },
+  {
    "comic_id": "2134-TooMuchTalking.jpg",
    "stratum": "4|easy",
    "difficulty": 0.0278,
    "n": 4,
    "rank": 90
+  },
+  {
+   "comic_id": "2202-EarthLikeExoplanet.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0,
+   "n": 4,
+   "rank": 595
+  },
+  {
+   "comic_id": "2292-Thermometer.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 468
   },
   {
    "comic_id": "2310-GreatAttractor.jpg",
@@ -2558,11 +3825,32 @@
    "rank": 137
   },
   {
+   "comic_id": "2312-MBMBaM.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 549
+  },
+  {
    "comic_id": "2375-WorstLadder.jpg",
    "stratum": "4|easy",
    "difficulty": 0.0,
    "n": 4,
    "rank": 6
+  },
+  {
+   "comic_id": "2391-LifeBeforethePandemic.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0556,
+   "n": 4,
+   "rank": 564
+  },
+  {
+   "comic_id": "2494-FlawedData.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0278,
+   "n": 4,
+   "rank": 580
   },
   {
    "comic_id": "2698-BadDate.jpg",
@@ -2572,11 +3860,53 @@
    "rank": 78
   },
   {
+   "comic_id": "270-Merlin.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0556,
+   "n": 4,
+   "rank": 231
+  },
+  {
+   "comic_id": "2890-RelationshipAdvice.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0463,
+   "n": 4,
+   "rank": 294
+  },
+  {
    "comic_id": "2919-SittinginaTree.jpg",
    "stratum": "4|easy",
    "difficulty": 0.0,
    "n": 4,
    "rank": 152
+  },
+  {
+   "comic_id": "357-Flies.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0278,
+   "n": 4,
+   "rank": 214
+  },
+  {
+   "comic_id": "360-WritersStrike.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0741,
+   "n": 4,
+   "rank": 262
+  },
+  {
+   "comic_id": "364-ResponsibleBehavior.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 437
+  },
+  {
+   "comic_id": "392-MakingRules.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0463,
+   "n": 4,
+   "rank": 341
   },
   {
    "comic_id": "408-Overqualified.jpg",
@@ -2586,11 +3916,53 @@
    "rank": 121
   },
   {
+   "comic_id": "449-ThingsFallApart.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0648,
+   "n": 4,
+   "rank": 309
+  },
+  {
+   "comic_id": "570-NewCar.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0556,
+   "n": 4,
+   "rank": 516
+  },
+  {
+   "comic_id": "625-Collections.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 390
+  },
+  {
+   "comic_id": "629-Skins.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.037,
+   "n": 4,
+   "rank": 500
+  },
+  {
    "comic_id": "691-MicroSD.jpg",
    "stratum": "4|easy",
    "difficulty": 0.0,
    "n": 4,
    "rank": 69
+  },
+  {
+   "comic_id": "693-ChildrensFantasy.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0741,
+   "n": 4,
+   "rank": 246
+  },
+  {
+   "comic_id": "768-1996.jpg",
+   "stratum": "4|easy",
+   "difficulty": 0.0741,
+   "n": 4,
+   "rank": 421
   },
   {
    "comic_id": "829-ArsenicBasedLife.jpg",
@@ -2621,6 +3993,27 @@
    "rank": 85
   },
   {
+   "comic_id": "1082-Geology.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3241,
+   "n": 4,
+   "rank": 448
+  },
+  {
+   "comic_id": "1136-BrokenMirror.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.5,
+   "n": 4,
+   "rank": 268
+  },
+  {
+   "comic_id": "1143-Location.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.213,
+   "n": 4,
+   "rank": 208
+  },
+  {
    "comic_id": "116-City.jpeg",
    "stratum": "4|hard",
    "difficulty": 0.3241,
@@ -2628,11 +4021,60 @@
    "rank": 123
   },
   {
+   "comic_id": "1168-tar.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3148,
+   "n": 4,
+   "rank": 242
+  },
+  {
    "comic_id": "1176-ThoseNotPresent.jpg",
    "stratum": "4|hard",
    "difficulty": 0.213,
    "n": 4,
    "rank": 1
+  },
+  {
+   "comic_id": "1198-Geologist.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.287,
+   "n": 4,
+   "rank": 336
+  },
+  {
+   "comic_id": "1222-Pastime.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3519,
+   "n": 4,
+   "rank": 380
+  },
+  {
+   "comic_id": "1251-AntiGlass.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2593,
+   "n": 4,
+   "rank": 287
+  },
+  {
+   "comic_id": "1284-ImprovedKeyboard.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.4074,
+   "n": 4,
+   "rank": 253
+  },
+  {
+   "comic_id": "1327-MobileMarketing.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2963,
+   "n": 4,
+   "rank": 405
+  },
+  {
+   "comic_id": "1385-ThrowingRocks.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.4537,
+   "n": 4,
+   "rank": 481
   },
   {
    "comic_id": "1432-TheSakeofArgument.jpg",
@@ -2649,11 +4091,53 @@
    "rank": 55
   },
   {
+   "comic_id": "1559-Driving.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3241,
+   "n": 4,
+   "rank": 344
+  },
+  {
    "comic_id": "1596-LaunchStatusCheck.jpg",
    "stratum": "4|hard",
    "difficulty": 0.2593,
    "n": 4,
    "rank": 192
+  },
+  {
+   "comic_id": "1610-FireAnts.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2685,
+   "n": 4,
+   "rank": 218
+  },
+  {
+   "comic_id": "1639-ToTaste.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3056,
+   "n": 4,
+   "rank": 201
+  },
+  {
+   "comic_id": "1718-Backups.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3241,
+   "n": 4,
+   "rank": 355
+  },
+  {
+   "comic_id": "1805-UnpublishedDiscoveries.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2778,
+   "n": 4,
+   "rank": 388
+  },
+  {
+   "comic_id": "1826-Birdwatching.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2963,
+   "n": 4,
+   "rank": 598
   },
   {
    "comic_id": "1935-2018.jpg",
@@ -2663,11 +4147,25 @@
    "rank": 148
   },
   {
+   "comic_id": "1978-CongressionalTestimony.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3796,
+   "n": 4,
+   "rank": 540
+  },
+  {
    "comic_id": "1981-RickrollingAnniversary.jpg",
    "stratum": "4|hard",
    "difficulty": 0.537,
    "n": 4,
    "rank": 72
+  },
+  {
+   "comic_id": "2019-AnAppleforaDollar.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.287,
+   "n": 4,
+   "rank": 591
   },
   {
    "comic_id": "207-WhatxkcdMeans.jpg",
@@ -2677,6 +4175,55 @@
    "rank": 92
   },
   {
+   "comic_id": "219-BlanketFort.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2778,
+   "n": 4,
+   "rank": 492
+  },
+  {
+   "comic_id": "2431-LeapYear2021.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.463,
+   "n": 4,
+   "rank": 473
+  },
+  {
+   "comic_id": "2438-Siri.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3056,
+   "n": 4,
+   "rank": 415
+  },
+  {
+   "comic_id": "247-FactoringtheTime.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3981,
+   "n": 4,
+   "rank": 439
+  },
+  {
+   "comic_id": "2548-AwfulPeople.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3333,
+   "n": 4,
+   "rank": 432
+  },
+  {
+   "comic_id": "2621-MainlyKnownFor.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3056,
+   "n": 4,
+   "rank": 508
+  },
+  {
+   "comic_id": "2663-TetherballConfigurations.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.213,
+   "n": 4,
+   "rank": 574
+  },
+  {
    "comic_id": "2806-AntiVaxxers.jpg",
    "stratum": "4|hard",
    "difficulty": 0.3241,
@@ -2684,11 +4231,32 @@
    "rank": 11
   },
   {
+   "comic_id": "283-Projection.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2037,
+   "n": 4,
+   "rank": 532
+  },
+  {
    "comic_id": "2926-DopplerEffect.jpg",
    "stratum": "4|hard",
    "difficulty": 0.213,
    "n": 4,
    "rank": 166
+  },
+  {
+   "comic_id": "2933-ElementaryPhysicsPaths.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.25,
+   "n": 4,
+   "rank": 552
+  },
+  {
+   "comic_id": "2936-ExponentialGrowth.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.25,
+   "n": 4,
+   "rank": 331
   },
   {
    "comic_id": "2964-OlympicSports.jpg",
@@ -2703,6 +4271,41 @@
    "difficulty": 0.3519,
    "n": 4,
    "rank": 68
+  },
+  {
+   "comic_id": "319-EngineeringHubris.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.5093,
+   "n": 4,
+   "rank": 275
+  },
+  {
+   "comic_id": "340-Fight.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.287,
+   "n": 4,
+   "rank": 371
+  },
+  {
+   "comic_id": "348-ClosetoYou.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2037,
+   "n": 4,
+   "rank": 526
+  },
+  {
+   "comic_id": "398-TapThatAss.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.4167,
+   "n": 4,
+   "rank": 582
+  },
+  {
+   "comic_id": "428-Starwatching.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2685,
+   "n": 4,
+   "rank": 362
   },
   {
    "comic_id": "434-xkcdGoestotheAirport.jpg",
@@ -2733,6 +4336,20 @@
    "rank": 132
   },
   {
+   "comic_id": "515-NoOneMustKnow.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3796,
+   "n": 4,
+   "rank": 515
+  },
+  {
+   "comic_id": "601-GameTheory.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2315,
+   "n": 4,
+   "rank": 304
+  },
+  {
    "comic_id": "608-Form.jpg",
    "stratum": "4|hard",
    "difficulty": 0.2778,
@@ -2740,11 +4357,39 @@
    "rank": 173
   },
   {
+   "comic_id": "615-Avoidance.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2407,
+   "n": 4,
+   "rank": 226
+  },
+  {
+   "comic_id": "657-MovieNarrativeCharts.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2315,
+   "n": 4,
+   "rank": 458
+  },
+  {
+   "comic_id": "717-Furtive.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.5741,
+   "n": 4,
+   "rank": 319
+  },
+  {
    "comic_id": "73-Zeppelin.jpeg",
    "stratum": "4|hard",
    "difficulty": 0.2593,
    "n": 4,
    "rank": 159
+  },
+  {
+   "comic_id": "746-Birth.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.4167,
+   "n": 4,
+   "rank": 465
   },
   {
    "comic_id": "762-Analogies.jpg",
@@ -2761,6 +4406,34 @@
    "rank": 80
   },
   {
+   "comic_id": "788-TheCarriage.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3796,
+   "n": 4,
+   "rank": 311
+  },
+  {
+   "comic_id": "802-OnlineCommunities2.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3426,
+   "n": 4,
+   "rank": 396
+  },
+  {
+   "comic_id": "814-Diode.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2222,
+   "n": 4,
+   "rank": 567
+  },
+  {
+   "comic_id": "849-ComplexConjugate.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.213,
+   "n": 4,
+   "rank": 234
+  },
+  {
    "comic_id": "858-Milk.jpg",
    "stratum": "4|hard",
    "difficulty": 0.2037,
@@ -2768,11 +4441,53 @@
    "rank": 139
   },
   {
+   "comic_id": "872-FairyTales.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3704,
+   "n": 4,
+   "rank": 499
+  },
+  {
+   "comic_id": "881-Probability.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.5185,
+   "n": 4,
+   "rank": 261
+  },
+  {
+   "comic_id": "940-Oversight.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.3241,
+   "n": 4,
+   "rank": 557
+  },
+  {
    "comic_id": "948-ai.jpg",
    "stratum": "4|hard",
    "difficulty": 0.2037,
    "n": 4,
    "rank": 23
+  },
+  {
+   "comic_id": "970-TheImportantField.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.2222,
+   "n": 4,
+   "rank": 422
+  },
+  {
+   "comic_id": "971-AlternativeLiterature.jpg",
+   "stratum": "4|hard",
+   "difficulty": 0.25,
+   "n": 4,
+   "rank": 293
+  },
+  {
+   "comic_id": "1150-Instagram.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1389,
+   "n": 4,
+   "rank": 524
   },
   {
    "comic_id": "1158-RubberSheet.jpg",
@@ -2803,11 +4518,109 @@
    "rank": 67
   },
   {
+   "comic_id": "1185-IneffectiveSorts.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 300
+  },
+  {
    "comic_id": "1239-SocialMedia.jpg",
    "stratum": "4|mid",
    "difficulty": 0.1296,
    "n": 4,
    "rank": 178
+  },
+  {
+   "comic_id": "1353-Heartbleed.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 376
+  },
+  {
+   "comic_id": "1370-President.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.0741,
+   "n": 4,
+   "rank": 203
+  },
+  {
+   "comic_id": "1400-DBCooper.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1852,
+   "n": 4,
+   "rank": 510
+  },
+  {
+   "comic_id": "1440-Geese.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 239
+  },
+  {
+   "comic_id": "1518-TypicalMorningRoutine.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.0926,
+   "n": 4,
+   "rank": 338
+  },
+  {
+   "comic_id": "1640-SuperBowlContext.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1019,
+   "n": 4,
+   "rank": 350
+  },
+  {
+   "comic_id": "1716-TimeTravelThesis.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 290
+  },
+  {
+   "comic_id": "1719-Superzoom.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1389,
+   "n": 4,
+   "rank": 274
+  },
+  {
+   "comic_id": "1748-FutureArchaeology.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1852,
+   "n": 4,
+   "rank": 581
+  },
+  {
+   "comic_id": "1765-BabyPost.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1574,
+   "n": 4,
+   "rank": 449
+  },
+  {
+   "comic_id": "1879-EclipseBirds.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.0926,
+   "n": 4,
+   "rank": 460
+  },
+  {
+   "comic_id": "1881-DroneTraining.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1389,
+   "n": 4,
+   "rank": 363
+  },
+  {
+   "comic_id": "1898-October2017.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1574,
+   "n": 4,
+   "rank": 215
   },
   {
    "comic_id": "1905-CastIronPan.jpg",
@@ -2824,11 +4637,53 @@
    "rank": 60
   },
   {
+   "comic_id": "2013-Rock.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1389,
+   "n": 4,
+   "rank": 594
+  },
+  {
+   "comic_id": "2061-TectonicsGame.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1481,
+   "n": 4,
+   "rank": 558
+  },
+  {
    "comic_id": "2149-AlternateHistories.jpg",
    "stratum": "4|mid",
    "difficulty": 0.1667,
    "n": 4,
    "rank": 19
+  },
+  {
+   "comic_id": "2165-Millennials.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1574,
+   "n": 4,
+   "rank": 254
+  },
+  {
+   "comic_id": "2298-CoronavirusGenome.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1852,
+   "n": 4,
+   "rank": 413
+  },
+  {
+   "comic_id": "2299-CoronavirusGenome2.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 472
+  },
+  {
+   "comic_id": "2370-Prediction.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1481,
+   "n": 4,
+   "rank": 570
   },
   {
    "comic_id": "2396-WonderWoman1984.jpg",
@@ -2845,6 +4700,27 @@
    "rank": 4
   },
   {
+   "comic_id": "2577-SeaChase.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.0926,
+   "n": 4,
+   "rank": 327
+  },
+  {
+   "comic_id": "2597-SalaryNegotiation.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1574,
+   "n": 4,
+   "rank": 547
+  },
+  {
+   "comic_id": "2820-Inspiration.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1667,
+   "n": 4,
+   "rank": 434
+  },
+  {
    "comic_id": "2900-CallMyCell.jpg",
    "stratum": "4|mid",
    "difficulty": 0.0926,
@@ -2852,11 +4728,46 @@
    "rank": 84
   },
   {
+   "comic_id": "324-Tapping.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1944,
+   "n": 4,
+   "rank": 313
+  },
+  {
+   "comic_id": "459-HolyGhost.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1204,
+   "n": 4,
+   "rank": 424
+  },
+  {
    "comic_id": "474-TurnOn.jpg",
    "stratum": "4|mid",
    "difficulty": 0.1111,
    "n": 4,
    "rank": 140
+  },
+  {
+   "comic_id": "549-WestleysaDick.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1759,
+   "n": 4,
+   "rank": 485
+  },
+  {
+   "comic_id": "600-AndroidBoyfriend.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.0833,
+   "n": 4,
+   "rank": 401
+  },
+  {
+   "comic_id": "606-CuttingEdge.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1759,
+   "n": 4,
+   "rank": 535
   },
   {
    "comic_id": "616-Lease.jpg",
@@ -2873,6 +4784,13 @@
    "rank": 118
   },
   {
+   "comic_id": "633-BlockbusterMining.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1759,
+   "n": 4,
+   "rank": 227
+  },
+  {
    "comic_id": "644-Surgery.jpg",
    "stratum": "4|mid",
    "difficulty": 0.1019,
@@ -2880,11 +4798,32 @@
    "rank": 30
   },
   {
+   "comic_id": "728-iPad.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1574,
+   "n": 4,
+   "rank": 386
+  },
+  {
    "comic_id": "76-Familiar.jpeg",
    "stratum": "4|mid",
    "difficulty": 0.1852,
    "n": 4,
    "rank": 165
+  },
+  {
+   "comic_id": "784-FallingAsleep.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1481,
+   "n": 4,
+   "rank": 498
+  },
+  {
+   "comic_id": "879-Lamp.jpg",
+   "stratum": "4|mid",
+   "difficulty": 0.1111,
+   "n": 4,
+   "rank": 263
   },
   {
    "comic_id": "1134-LogicBoat.jpg",
@@ -2901,6 +4840,20 @@
    "rank": 75
   },
   {
+   "comic_id": "1463-Altitude.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1028,
+   "n": 5,
+   "rank": 528
+  },
+  {
+   "comic_id": "1554-SpiceGirls.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1194,
+   "n": 5,
+   "rank": 330
+  },
+  {
    "comic_id": "1601-Isolation.jpg",
    "stratum": "5-6|easy",
    "difficulty": 0.0259,
@@ -2908,11 +4861,46 @@
    "rank": 7
   },
   {
+   "comic_id": "169-WordsthatEndinGRY.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.063,
+   "n": 6,
+   "rank": 228
+  },
+  {
    "comic_id": "1743-Coffee.jpg",
    "stratum": "5-6|easy",
    "difficulty": 0.0741,
    "n": 6,
    "rank": 110
+  },
+  {
+   "comic_id": "1779-2017.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1074,
+   "n": 6,
+   "rank": 446
+  },
+  {
+   "comic_id": "1798-BoxPlot.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0556,
+   "n": 5,
+   "rank": 306
+  },
+  {
+   "comic_id": "2234-HowToDeliverChristmasPresents.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0,
+   "n": 5,
+   "rank": 566
+  },
+  {
+   "comic_id": "2249-ILovethe20s.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0593,
+   "n": 6,
+   "rank": 368
   },
   {
    "comic_id": "2270-PickingBadStocks.jpg",
@@ -2929,11 +4917,53 @@
    "rank": 28
   },
   {
+   "comic_id": "2349-RabbitIntroduction.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1139,
+   "n": 5,
+   "rank": 267
+  },
+  {
+   "comic_id": "2446-SpikeProteins.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0889,
+   "n": 5,
+   "rank": 467
+  },
+  {
+   "comic_id": "2670-Interruption.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.075,
+   "n": 5,
+   "rank": 546
+  },
+  {
    "comic_id": "286-AllYourBase.jpg",
    "stratum": "5-6|easy",
    "difficulty": 0.0944,
    "n": 5,
    "rank": 147
+  },
+  {
+   "comic_id": "335-Mattress.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1111,
+   "n": 5,
+   "rank": 205
+  },
+  {
+   "comic_id": "397-Unscientific.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0833,
+   "n": 5,
+   "rank": 387
+  },
+  {
+   "comic_id": "456-Cautionary.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1083,
+   "n": 5,
+   "rank": 488
   },
   {
    "comic_id": "592-Drama.jpg",
@@ -2943,6 +4973,13 @@
    "rank": 170
   },
   {
+   "comic_id": "618-Asteroid.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1417,
+   "n": 5,
+   "rank": 289
+  },
+  {
    "comic_id": "628-Psychic.jpg",
    "stratum": "5-6|easy",
    "difficulty": 0.0889,
@@ -2950,11 +4987,74 @@
    "rank": 189
   },
   {
+   "comic_id": "685-GSpot.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0806,
+   "n": 5,
+   "rank": 409
+  },
+  {
+   "comic_id": "701-ScienceValentine.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0972,
+   "n": 5,
+   "rank": 428
+  },
+  {
+   "comic_id": "714-PornForWomen.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1444,
+   "n": 6,
+   "rank": 587
+  },
+  {
+   "comic_id": "748-WorstCaseScenario.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.1111,
+   "n": 6,
+   "rank": 507
+  },
+  {
+   "comic_id": "860-NeverDoThis.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0875,
+   "n": 6,
+   "rank": 346
+  },
+  {
+   "comic_id": "883-PainRating.jpg",
+   "stratum": "5-6|easy",
+   "difficulty": 0.0667,
+   "n": 6,
+   "rank": 249
+  },
+  {
    "comic_id": "915-Connoisseur.jpg",
    "stratum": "5-6|easy",
    "difficulty": 0.0444,
    "n": 5,
    "rank": 39
+  },
+  {
+   "comic_id": "1021-BusinessPlan.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2926,
+   "n": 6,
+   "rank": 200
+  },
+  {
+   "comic_id": "1058-OldTimers.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3111,
+   "n": 5,
+   "rank": 245
+  },
+  {
+   "comic_id": "1104-Feathers.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3528,
+   "n": 5,
+   "rank": 509
   },
   {
    "comic_id": "1106-ADD.jpg",
@@ -2971,11 +5071,46 @@
    "rank": 63
   },
   {
+   "comic_id": "117-Pong.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4852,
+   "n": 6,
+   "rank": 461
+  },
+  {
    "comic_id": "1199-Silence.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.325,
    "n": 5,
    "rank": 71
+  },
+  {
+   "comic_id": "1269-PrivacyOpinions.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3074,
+   "n": 6,
+   "rank": 562
+  },
+  {
+   "comic_id": "1302-YearinReview.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3148,
+   "n": 6,
+   "rank": 392
+  },
+  {
+   "comic_id": "1441-Turnabout.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4037,
+   "n": 6,
+   "rank": 257
+  },
+  {
+   "comic_id": "1551-Pluto.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2667,
+   "n": 5,
+   "rank": 266
   },
   {
    "comic_id": "1580-TravelGhost.jpg",
@@ -2999,6 +5134,20 @@
    "rank": 164
   },
   {
+   "comic_id": "1682-Bun.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4,
+   "n": 6,
+   "rank": 335
+  },
+  {
+   "comic_id": "1705-PokemonGo.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3556,
+   "n": 5,
+   "rank": 211
+  },
+  {
    "comic_id": "1731-Wrong.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.3556,
@@ -3011,6 +5160,34 @@
    "difficulty": 0.2963,
    "n": 6,
    "rank": 27
+  },
+  {
+   "comic_id": "1830-ISSSolarTransit2.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.5296,
+   "n": 6,
+   "rank": 303
+  },
+  {
+   "comic_id": "2177-Gastroenterology.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.425,
+   "n": 5,
+   "rank": 451
+  },
+  {
+   "comic_id": "2309-X.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4,
+   "n": 5,
+   "rank": 474
+  },
+  {
+   "comic_id": "232-ChessEnlightenment.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2639,
+   "n": 5,
+   "rank": 416
   },
   {
    "comic_id": "2324-OldDays2.jpg",
@@ -3034,11 +5211,46 @@
    "rank": 108
   },
   {
+   "comic_id": "2423-ProjectOrion.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4389,
+   "n": 5,
+   "rank": 597
+  },
+  {
    "comic_id": "2444-Ingenuity.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.3,
    "n": 5,
    "rank": 81
+  },
+  {
+   "comic_id": "2658-CoffeeCupHoles.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2472,
+   "n": 5,
+   "rank": 404
+  },
+  {
+   "comic_id": "2746-LaunchWindow.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3833,
+   "n": 5,
+   "rank": 556
+  },
+  {
+   "comic_id": "2850-DoctorsOffice.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.45,
+   "n": 5,
+   "rank": 484
+  },
+  {
+   "comic_id": "2949-NetworkConfiguration.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3111,
+   "n": 5,
+   "rank": 531
   },
   {
    "comic_id": "31-BarrelPart5.jpeg",
@@ -3048,11 +5260,102 @@
    "rank": 88
   },
   {
+   "comic_id": "350-Network.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3,
+   "n": 5,
+   "rank": 348
+  },
+  {
+   "comic_id": "358-LoudParty.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.475,
+   "n": 5,
+   "rank": 384
+  },
+  {
+   "comic_id": "410-MathPaper.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2528,
+   "n": 5,
+   "rank": 292
+  },
+  {
+   "comic_id": "412-Startled.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3333,
+   "n": 5,
+   "rank": 440
+  },
+  {
+   "comic_id": "424-SecurityHoles.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3259,
+   "n": 6,
+   "rank": 282
+  },
+  {
    "comic_id": "427-BadTiming.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.3917,
    "n": 5,
    "rank": 129
+  },
+  {
+   "comic_id": "461-GoogleMaps.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4056,
+   "n": 5,
+   "rank": 497
+  },
+  {
+   "comic_id": "489-GoingWest.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2944,
+   "n": 5,
+   "rank": 588
+  },
+  {
+   "comic_id": "562-Parking.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3472,
+   "n": 5,
+   "rank": 576
+  },
+  {
+   "comic_id": "595-AndroidGirlfriend.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.363,
+   "n": 6,
+   "rank": 370
+  },
+  {
+   "comic_id": "642-Creepy.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3963,
+   "n": 6,
+   "rank": 429
+  },
+  {
+   "comic_id": "708-SexDice.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3528,
+   "n": 5,
+   "rank": 326
+  },
+  {
+   "comic_id": "752-Phobia.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.2861,
+   "n": 5,
+   "rank": 314
+  },
+  {
+   "comic_id": "781-AheadStop.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.5148,
+   "n": 6,
+   "rank": 222
   },
   {
    "comic_id": "811-Starlight.jpg",
@@ -3062,6 +5365,20 @@
    "rank": 2
   },
   {
+   "comic_id": "889-Turtles.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.4444,
+   "n": 6,
+   "rank": 541
+  },
+  {
+   "comic_id": "902-DarmokandJalad.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3194,
+   "n": 5,
+   "rank": 359
+  },
+  {
    "comic_id": "910-Permanence.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.2639,
@@ -3069,11 +5386,32 @@
    "rank": 176
   },
   {
+   "comic_id": "964-DormPoster.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.3296,
+   "n": 6,
+   "rank": 519
+  },
+  {
+   "comic_id": "976-Sail.jpg",
+   "stratum": "5-6|hard",
+   "difficulty": 0.5,
+   "n": 6,
+   "rank": 233
+  },
+  {
    "comic_id": "992-Mnemonics.jpg",
    "stratum": "5-6|hard",
    "difficulty": 0.4963,
    "n": 6,
    "rank": 155
+  },
+  {
+   "comic_id": "1013-WakeUpSheeple.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2111,
+   "n": 5,
+   "rank": 550
   },
   {
    "comic_id": "1063-KillHitler.jpg",
@@ -3090,6 +5428,20 @@
    "rank": 65
   },
   {
+   "comic_id": "152-HamsterBall.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.225,
+   "n": 5,
+   "rank": 301
+  },
+  {
+   "comic_id": "1578-Squirrelphone.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1528,
+   "n": 5,
+   "rank": 563
+  },
+  {
    "comic_id": "1651-RoboticGarage.jpg",
    "stratum": "5-6|mid",
    "difficulty": 0.237,
@@ -3104,11 +5456,46 @@
    "rank": 25
   },
   {
+   "comic_id": "1717-PyramidHoney.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2,
+   "n": 6,
+   "rank": 490
+  },
+  {
+   "comic_id": "1736-ManhattanProject.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1833,
+   "n": 5,
+   "rank": 426
+  },
+  {
+   "comic_id": "1747-SpiderPaleontology.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1667,
+   "n": 6,
+   "rank": 365
+  },
+  {
+   "comic_id": "1831-HeretoHelp.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.175,
+   "n": 5,
+   "rank": 593
+  },
+  {
    "comic_id": "1848-GlacialErratic.jpg",
    "stratum": "5-6|mid",
    "difficulty": 0.1944,
    "n": 5,
    "rank": 145
+  },
+  {
+   "comic_id": "1926-BadCode.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1528,
+   "n": 5,
+   "rank": 288
   },
   {
    "comic_id": "211-HamsterBallHeist.jpg",
@@ -3118,11 +5505,32 @@
    "rank": 117
   },
   {
+   "comic_id": "2238-FluShot.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1778,
+   "n": 5,
+   "rank": 517
+  },
+  {
+   "comic_id": "2239-DataError.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1778,
+   "n": 5,
+   "rank": 224
+  },
+  {
    "comic_id": "2306-CommonCold.jpg",
    "stratum": "5-6|mid",
    "difficulty": 0.2139,
    "n": 5,
    "rank": 162
+  },
+  {
+   "comic_id": "2314-Carcinization.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.175,
+   "n": 5,
+   "rank": 256
   },
   {
    "comic_id": "2504-FissileRaspberryIsotopes.jpg",
@@ -3132,11 +5540,67 @@
    "rank": 77
   },
   {
+   "comic_id": "2549-EdgeCake.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2083,
+   "n": 5,
+   "rank": 441
+  },
+  {
    "comic_id": "258-ConspiracyTheories.jpg",
    "stratum": "5-6|mid",
    "difficulty": 0.1944,
    "n": 5,
    "rank": 5
+  },
+  {
+   "comic_id": "2581-HealthStats.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2194,
+   "n": 5,
+   "rank": 471
+  },
+  {
+   "comic_id": "267-ChoicesPart4.jpeg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1852,
+   "n": 6,
+   "rank": 207
+  },
+  {
+   "comic_id": "2966-ExamNumbers.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1704,
+   "n": 6,
+   "rank": 349
+  },
+  {
+   "comic_id": "341-1337Part1.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1833,
+   "n": 5,
+   "rank": 378
+  },
+  {
+   "comic_id": "343-1337Part3.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1889,
+   "n": 5,
+   "rank": 579
+  },
+  {
+   "comic_id": "420-Jealousy.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2361,
+   "n": 5,
+   "rank": 271
+  },
+  {
+   "comic_id": "455-Hats.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1556,
+   "n": 5,
+   "rank": 412
   },
   {
    "comic_id": "554-NotEnoughWork.jpg",
@@ -3160,6 +5624,55 @@
    "rank": 177
   },
   {
+   "comic_id": "666-SilentHammer.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2074,
+   "n": 6,
+   "rank": 459
+  },
+  {
+   "comic_id": "706-Freedom.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1639,
+   "n": 5,
+   "rank": 393
+  },
+  {
+   "comic_id": "716-TimeMachine.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2278,
+   "n": 5,
+   "rank": 316
+  },
+  {
+   "comic_id": "760-Moria.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1528,
+   "n": 5,
+   "rank": 534
+  },
+  {
+   "comic_id": "877-Beauty.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.2028,
+   "n": 5,
+   "rank": 240
+  },
+  {
+   "comic_id": "896-MarieCurie.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.1481,
+   "n": 6,
+   "rank": 334
+  },
+  {
+   "comic_id": "975-OccultingTelescope.jpg",
+   "stratum": "5-6|mid",
+   "difficulty": 0.163,
+   "n": 6,
+   "rank": 503
+  },
+  {
    "comic_id": "980-Money.jpg",
    "stratum": "5-6|mid",
    "difficulty": 0.2472,
@@ -3181,11 +5694,46 @@
    "rank": 171
   },
   {
+   "comic_id": "1377-Fish.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.2004,
+   "n": 8,
+   "rank": 553
+  },
+  {
    "comic_id": "1769-NeverSeenStarWars.jpg",
    "stratum": "7-9|easy",
    "difficulty": 0.1435,
    "n": 9,
    "rank": 134
+  },
+  {
+   "comic_id": "2144-AdjustingaChair.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.2315,
+   "n": 7,
+   "rank": 512
+  },
+  {
+   "comic_id": "2188-EScooters.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.2202,
+   "n": 8,
+   "rank": 589
+  },
+  {
+   "comic_id": "2633-AstronomerHotline.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.1997,
+   "n": 7,
+   "rank": 209
+  },
+  {
+   "comic_id": "2875-2024.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.0556,
+   "n": 7,
+   "rank": 323
   },
   {
    "comic_id": "378-RealProgrammers.jpg",
@@ -3195,11 +5743,53 @@
    "rank": 20
   },
   {
+   "comic_id": "433-Journal5.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.1984,
+   "n": 8,
+   "rank": 399
+  },
+  {
    "comic_id": "464-RBA.jpg",
    "stratum": "7-9|easy",
    "difficulty": 0.148,
    "n": 7,
    "rank": 51
+  },
+  {
+   "comic_id": "471-AversionFads.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.1614,
+   "n": 7,
+   "rank": 361
+  },
+  {
+   "comic_id": "520-Cuttlefish.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.129,
+   "n": 8,
+   "rank": 247
+  },
+  {
+   "comic_id": "524-Party.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.1204,
+   "n": 7,
+   "rank": 286
+  },
+  {
+   "comic_id": "855-1999.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.1138,
+   "n": 7,
+   "rank": 476
+  },
+  {
+   "comic_id": "941-DepthPerception.jpg",
+   "stratum": "7-9|easy",
+   "difficulty": 0.2183,
+   "n": 7,
+   "rank": 436
   },
   {
    "comic_id": "1081-ArgumentVictory.jpg",
@@ -3209,6 +5799,27 @@
    "rank": 32
   },
   {
+   "comic_id": "1131-Math.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.3915,
+   "n": 7,
+   "rank": 568
+  },
+  {
+   "comic_id": "1310-GoldbachConjectures.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.4306,
+   "n": 8,
+   "rank": 230
+  },
+  {
+   "comic_id": "1498-TerryPratchett.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.375,
+   "n": 9,
+   "rank": 255
+  },
+  {
    "comic_id": "1521-SwordintheStone.jpg",
    "stratum": "7-9|hard",
    "difficulty": 0.4061,
@@ -3216,11 +5827,25 @@
    "rank": 158
   },
   {
+   "comic_id": "1522-Astronomy.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.4987,
+   "n": 7,
+   "rank": 590
+  },
+  {
    "comic_id": "1590-TheSource.jpg",
    "stratum": "7-9|hard",
    "difficulty": 0.3512,
    "n": 8,
    "rank": 109
+  },
+  {
+   "comic_id": "16-MontyPythonEnough.jpeg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.422,
+   "n": 7,
+   "rank": 470
   },
   {
    "comic_id": "1828-ISSSolarTransit.jpg",
@@ -3237,11 +5862,74 @@
    "rank": 133
   },
   {
+   "comic_id": "2175-FlagInterpretation.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.3671,
+   "n": 8,
+   "rank": 375
+  },
+  {
+   "comic_id": "2551-Debunking.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.4233,
+   "n": 7,
+   "rank": 496
+  },
+  {
+   "comic_id": "284-TapeMeasure.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.4259,
+   "n": 9,
+   "rank": 329
+  },
+  {
+   "comic_id": "2843-ProfessionalOaths.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.5794,
+   "n": 8,
+   "rank": 423
+  },
+  {
    "comic_id": "2866-Snow.jpg",
    "stratum": "7-9|hard",
    "difficulty": 0.3743,
    "n": 7,
    "rank": 9
+  },
+  {
+   "comic_id": "375-PodBayDoors.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.3876,
+   "n": 7,
+   "rank": 302
+  },
+  {
+   "comic_id": "469-Improvised.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.6713,
+   "n": 9,
+   "rank": 398
+  },
+  {
+   "comic_id": "487-NumericalSexPositions.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.3704,
+   "n": 7,
+   "rank": 351
+  },
+  {
+   "comic_id": "534-GeneticAlgorithms.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.4352,
+   "n": 9,
+   "rank": 278
+  },
+  {
+   "comic_id": "579-TheRacePart3.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.375,
+   "n": 9,
+   "rank": 543
   },
   {
    "comic_id": "65-Banter.jpeg",
@@ -3251,11 +5939,32 @@
    "rank": 86
   },
   {
+   "comic_id": "677-Asshole.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.5291,
+   "n": 7,
+   "rank": 520
+  },
+  {
+   "comic_id": "7-GirlsleepingSketch11thgradeSpanishclass.jpeg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.369,
+   "n": 7,
+   "rank": 447
+  },
+  {
    "comic_id": "824-GuestWeekBillAmendFoxTrot.jpg",
    "stratum": "7-9|hard",
    "difficulty": 0.4921,
    "n": 7,
    "rank": 180
+  },
+  {
+   "comic_id": "993-BrandIdentity.jpg",
+   "stratum": "7-9|hard",
+   "difficulty": 0.625,
+   "n": 8,
+   "rank": 204
   },
   {
    "comic_id": "1016-ValentineDilemma.jpg",
@@ -3272,11 +5981,67 @@
    "rank": 14
   },
   {
+   "comic_id": "1668-Singularity.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.2996,
+   "n": 8,
+   "rank": 221
+  },
+  {
+   "comic_id": "2153-EffectsofHighAltitude.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.2877,
+   "n": 8,
+   "rank": 308
+  },
+  {
+   "comic_id": "2164-Glacier.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3056,
+   "n": 7,
+   "rank": 281
+  },
+  {
+   "comic_id": "230-Hamiltonian.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3234,
+   "n": 8,
+   "rank": 542
+  },
+  {
+   "comic_id": "266-ChoicesPart3.jpeg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3155,
+   "n": 8,
+   "rank": 250
+  },
+  {
+   "comic_id": "304-NighttimeStories.jpeg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.246,
+   "n": 8,
+   "rank": 337
+  },
+  {
+   "comic_id": "344-1337Part4.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.2662,
+   "n": 9,
+   "rank": 483
+  },
+  {
    "comic_id": "345-1337Part5.jpg",
    "stratum": "7-9|mid",
    "difficulty": 0.336,
    "n": 7,
    "rank": 48
+  },
+  {
+   "comic_id": "356-NerdSniping.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.2923,
+   "n": 7,
+   "rank": 457
   },
   {
    "comic_id": "429-Fantasy.jpg",
@@ -3286,11 +6051,32 @@
    "rank": 131
   },
   {
+   "comic_id": "517-MarshmallowGun.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3449,
+   "n": 9,
+   "rank": 367
+  },
+  {
+   "comic_id": "530-ImAnIdiot.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3313,
+   "n": 8,
+   "rank": 427
+  },
+  {
    "comic_id": "578-TheRacePart2.jpg",
    "stratum": "7-9|mid",
    "difficulty": 0.2361,
    "n": 8,
    "rank": 104
+  },
+  {
+   "comic_id": "665-Prudence.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3115,
+   "n": 8,
+   "rank": 514
   },
   {
    "comic_id": "669-Experiment.jpg",
@@ -3305,6 +6091,20 @@
    "difficulty": 0.2341,
    "n": 8,
    "rank": 161
+  },
+  {
+   "comic_id": "803-Airfoil.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.2738,
+   "n": 8,
+   "rank": 395
+  },
+  {
+   "comic_id": "942-Juggling.jpg",
+   "stratum": "7-9|mid",
+   "difficulty": 0.3373,
+   "n": 8,
+   "rank": 572
   }
  ]
 }
