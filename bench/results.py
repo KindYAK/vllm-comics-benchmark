@@ -14,6 +14,20 @@ from .metrics import item_loss
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "results" / "raw"
 MAX_ATTEMPTS = 3
+# Output cap (thinking + answer) that is never raised. A truncated answer is retried with a doubled
+# cap up to this ceiling; an answer cut off at the ceiling is final: at max effort some models think
+# past 64k tokens even on 5-panel comics, and a retry would most likely burn the same budget again.
+TOKEN_CEILING = 64000
+
+
+def is_final(recs: list[dict]) -> bool:
+    """A comic is done: answered, failed MAX_ATTEMPTS times, or cut off at the token ceiling."""
+    if not recs:
+        return False
+    if any(not r["failed"] for r in recs) or len(recs) >= MAX_ATTEMPTS:
+        return True
+    last = recs[-1]
+    return last.get("fail_reason") == "truncated" and (last.get("max_tokens") or 0) >= TOKEN_CEILING
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -23,9 +37,10 @@ def read_jsonl(path: Path) -> list[dict]:
 def final_records(path: Path) -> dict[str, dict]:
     """comic_id -> final record.
 
-    A comic counts once it has an answer or has failed MAX_ATTEMPTS times. A comic that
-    keeps failing is scored as if the model kept the shown order, which, with a uniformly
-    random shuffle, is worth exactly a random guess. Costs of all attempts are summed.
+    A comic counts once it is final (is_final): it has an answer, has failed MAX_ATTEMPTS times
+    or was cut off at the token ceiling. A comic without an answer is scored as if the model kept
+    the shown order, which, with a uniformly random shuffle, is worth exactly a random guess.
+    Costs of all attempts are summed.
     """
     by = defaultdict(list)
     for r in read_jsonl(path):
@@ -35,7 +50,7 @@ def final_records(path: Path) -> dict[str, dict]:
         ok = [r for r in recs if not r["failed"]]
         if ok:
             rec = dict(ok[-1])
-        elif len(recs) >= MAX_ATTEMPTS:
+        elif is_final(recs):
             rec = dict(recs[-1])
             rec["predicted"] = rec["shown"]
             rec["loss"] = item_loss(rec["shown"])

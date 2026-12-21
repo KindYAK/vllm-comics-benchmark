@@ -168,3 +168,15 @@ def test_aggregate_keeps_only_the_planned_sample():
     assert planned_comics(registry.get("claude-opus-5.5"), "medium", core, front) == core
     assert planned_comics(registry.get("claude-opus-5.5"), "max", core, front) == front
     assert planned_comics(registry.get("claude-haiku-4.5"), None, core, front) == core
+
+
+def test_truncation_at_the_ceiling_is_final():
+    from bench.results import TOKEN_CEILING, is_final
+    from run import next_max_tokens
+    cut = {"failed": True, "fail_reason": "truncated", "max_tokens": 6000}
+    assert not is_final([cut]) and next_max_tokens("low", [cut]) == 12000
+    at_ceiling = dict(cut, max_tokens=TOKEN_CEILING)
+    assert is_final([at_ceiling])
+    assert next_max_tokens("xhigh", [dict(cut, max_tokens=40000)]) == TOKEN_CEILING
+    parse = {"failed": True, "fail_reason": "parse: x", "max_tokens": TOKEN_CEILING}
+    assert not is_final([parse]) and is_final([parse] * 3)

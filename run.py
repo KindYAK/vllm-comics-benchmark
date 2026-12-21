@@ -32,7 +32,7 @@ from bench.client import (API, MAX_TOKENS, build_body, headers, image_refs_inlin
                           make_record, post_chat)
 from bench.data import Comic, load_comics, load_panel_urls, shown_order
 from bench.estimate import calibrate, comic_cost
-from bench.results import MAX_ATTEMPTS, RAW, read_jsonl, result_files, results_path_for
+from bench.results import TOKEN_CEILING, is_final, read_jsonl, result_files, results_path_for
 
 ROOT = Path(__file__).resolve().parent
 log = logging.getLogger("bench")
@@ -58,13 +58,13 @@ def append(path: Path, rec: dict) -> None:
 
 
 def is_done(recs: list[dict]) -> bool:
-    return any(not r["failed"] for r in recs) or len(recs) >= MAX_ATTEMPTS
+    return is_final(recs)
 
 
 def next_max_tokens(effort: str | None, recs: list[dict]) -> int:
     cap = MAX_TOKENS[effort]
     if recs and recs[-1].get("fail_reason") == "truncated":
-        cap = min(128000, (recs[-1].get("max_tokens") or cap) * 2)
+        cap = min(TOKEN_CEILING, (recs[-1].get("max_tokens") or cap) * 2)
     return cap
 
 
