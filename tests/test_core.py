@@ -69,8 +69,10 @@ def test_request_bodies():
 
 
 def test_stratified_mean():
-    m, se, cov = stratified_mean([1, 0, 1, 0], ["a", "a", "b", "b"], {"a": 2, "b": 2})
-    assert m == 0.5 and se == 0 and cov == 1
+    m, se, cov = stratified_mean([1, 0, 1, 0], ["a", "a", "b", "b"], {"a": 2, "b": 2}, fpc=True)
+    assert m == 0.5 and se == 0 and cov == 1  # the whole dataset: no error against it
+    _, se, _ = stratified_mean([1, 0, 1, 0], ["a", "a", "b", "b"], {"a": 2, "b": 2})
+    assert se == pytest.approx(0.125 ** 0.5)  # but comics like these would still vary
     # half of stratum b sampled; b is 3x bigger than a, so it carries 3/4 of the weight
     m, se, _ = stratified_mean([0.0, 1.0, 1.0], ["a", "b", "b"], {"a": 1, "b": 3})
     assert m == pytest.approx(0.75) and se == 0

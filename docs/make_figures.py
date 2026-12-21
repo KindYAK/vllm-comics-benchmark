@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import sys
 from collections import Counter
@@ -27,9 +28,9 @@ OUT = ROOT / "docs" / "img"
 # reference palette (dataviz skill): slots 1-2 per mode, text inks, surfaces
 THEMES = {
     "light": {"bg": "#ffffff", "text": "#191919", "text2": "#666666", "grid": "#e6e6e6",
-              "s1": "#257de0", "s2": "#f47230", "muted": "#9c9c9c"},
+              "s1": "#257de0", "s2": "#f47230", "s3": "#00b894", "muted": "#9c9c9c"},
     "dark": {"bg": "#0d1117", "text": "#efefef", "text2": "#9c9c9c", "grid": "#30363d",
-             "s1": "#338ced", "s2": "#e76624", "muted": "#6e7681"},
+             "s1": "#338ced", "s2": "#e76624", "s3": "#00a888", "muted": "#6e7681"},
 }
 HERO_COMIC = "571-CantSleep.jpg"
 HERO_SHUFFLE = [2, 0, 3, 1]  # illustrative; the benchmark's own shuffle of this comic moves only two panels
@@ -139,13 +140,150 @@ def dataset(t, mode):
     plt.close(fig)
 
 
+SUMMARY = ROOT / "results" / "summary.csv"
+GENERATIONS = [("Claude 5.5", "s1"), ("Claude 5", "s2"), ("Claude 4.x", "s3")]  # newest first = slot 1
+# label offsets (points) for the default-effort points, placed by hand so none collide
+LABEL = {"Haiku 5.5": (8, -4, "left"), "Sonnet 5.5": (-8, 4, "right"), "Opus 5.5": (-8, 8, "right"),
+         "Fable 5.2": (8, -3, "left"), "Sonnet 5": (8, -8, "left"), "Opus 5": (0, 9, "center"),
+         "Haiku 4.5": (8, -3, "left"), "Sonnet 4.6": (6, -13, "left"), "Opus 4.8": (8, -3, "left")}
+SWEEP = ["claude-haiku-5.5", "claude-sonnet-5.5", "claude-opus-5.5", "claude-fable-5.2"]
+EFFORTS = ["low", "medium", "high", "xhigh", "max"]
+
+
+def read_summary():
+    with SUMMARY.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for k in ("quality", "se", "cost_per_1k"):
+            r[k] = float(r[k] or 0)
+        for k in ("n", "failed", "rank"):
+            r[k] = int(r[k] or 0)
+    return rows
+
+
+def default_rows(rows):
+    from bench import registry
+    out = []
+    for r in rows:
+        m = registry.BY_KEY.get(r["key"])
+        if m and m.role != "extra" and (m.default_effort or "none") == r["effort"]:
+            out.append(r)
+    return out
+
+
+def axes_style(ax, t):
+    ax.grid(True, which="major", color=t["grid"], linewidth=0.8)
+    ax.set_axisbelow(True)
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+
+
+def results_lines(t, mode, rows):
+    from matplotlib.ticker import FuncFormatter
+    style(t)
+    fig, ax = plt.subplots(figsize=(10, 6.4))
+    pts = default_rows(rows)
+    rnd = next(r for r in rows if r["key"] == "random")
+    for line, slot in GENERATIONS:
+        ps = sorted((r for r in pts if r["line"] == line), key=lambda r: r["rank"])
+        xs, ys = [r["cost_per_1k"] for r in ps], [r["quality"] for r in ps]
+        ax.plot(xs, ys, color=t[slot], linewidth=2, zorder=3, label=line, solid_capstyle="round")
+        ax.errorbar(xs, ys, yerr=[2 * r["se"] for r in ps], fmt="none", ecolor=t[slot], elinewidth=1.2,
+                    capsize=0, zorder=3)
+        ax.scatter(xs, ys, s=60, color=t[slot], edgecolors=t["bg"], linewidths=2, zorder=4)
+        for r in ps:
+            dx, dy, ha = LABEL.get(r["tier"], (8, 0, "left"))
+            ax.annotate(r["tier"], (r["cost_per_1k"], r["quality"]), xytext=(dx, dy), textcoords="offset points",
+                        ha=ha, va="center", fontsize=10, color=t["text"])
+    ax.axhline(rnd["quality"], color=t["muted"], linestyle=(0, (4, 3)), linewidth=1.2, zorder=1)
+    ax.annotate("random order", (0.32, rnd["quality"]), xytext=(0, 5), textcoords="offset points",
+                fontsize=10, color=t["text2"])
+    ax.set_xscale("log")
+    ax.set_xlim(0.3, 45)
+    ax.set_ylim(0.45, 0.9)
+    from matplotlib.ticker import LogLocator, NullFormatter
+    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlabel("cost of 1000 comics at list price (log scale)")
+    ax.set_ylabel("quality = 1 − loss")
+    axes_style(ax, t)
+    leg = ax.legend(loc="upper left", frameon=False, fontsize=10, labelcolor=t["text"])
+    for h in leg.legend_handles:
+        h.set_linewidth(3)
+    ax.set_title("Every Claude model on all 1794 comics, reasoning effort medium", loc="left", fontsize=13,
+                 fontweight="bold", color=t["text"], pad=12)
+    fig.text(0.01, 0.01, "Bars: ±2 standard errors. Fable 5.2 belongs to the 5.5 generation. Haiku 4.5 has no effort"
+             " setting and runs without thinking.",
+             fontsize=9, color=t["text2"])
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(OUT / f"results-lines-{mode}.png", dpi=130, facecolor=t["bg"])
+    plt.close(fig)
+
+
+def money(v):
+    return f"${v:.2f}" if v < 1 else f"${v:.1f}" if v < 10 else f"${v:.0f}"
+
+
+def tick_label(r):
+    label = f"{r['effort']}\n{money(r['cost_per_1k'])}"
+    if r["effort"] == "max" and r["failed"]:  # at max, failures are answers cut off at the 64k ceiling
+        label += f"\n{r['failed'] / r['n']:.0%} cut at 64k"
+    return label
+
+
+def results_sweep(t, mode, rows):
+    style(t)
+    fig, axes = plt.subplots(1, 4, figsize=(14, 4.8))
+    panels = []
+    for key in SWEEP:
+        rs = {r["effort"]: r for r in rows if r["key"] == key}
+        panels.append([rs[e] for e in EFFORTS if e in rs])
+    # one quality span for every panel, wide enough for all ±2 SE bars, so slopes compare
+    span = max(max(r["quality"] + 2 * r["se"] for r in ps) - min(r["quality"] - 2 * r["se"] for r in ps)
+               for ps in panels) + 0.01
+    for ax, ps in zip(axes, panels):
+        xs = list(range(len(ps)))
+        ys = [r["quality"] for r in ps]
+        ax.plot(xs, ys, color=t["s1"], linewidth=2, zorder=3)
+        ax.errorbar(xs, ys, yerr=[2 * r["se"] for r in ps], fmt="none", ecolor=t["s1"], elinewidth=1.2,
+                    capsize=3, zorder=3)
+        for x, r in zip(xs, ps):
+            filled = r["n"] > 1000  # answered on all comics, not estimated from the sweep subset
+            ax.scatter(x, r["quality"], s=55, zorder=4, linewidths=2,
+                       color=t["s1"] if filled else t["bg"], edgecolors=t["s1"])
+        lo = min(r["quality"] - 2 * r["se"] for r in ps)
+        hi = max(r["quality"] + 2 * r["se"] for r in ps)
+        mid = (lo + hi) / 2
+        ax.set_ylim(mid - span / 2, mid + span / 2)
+        ax.set_xlim(-0.4, len(ps) - 0.6)
+        ax.set_xticks(xs)
+        ax.set_xticklabels([tick_label(r) for r in ps], fontsize=9, va="top")
+        axes_style(ax, t)
+        ax.grid(False, axis="x")
+        ax.set_title(ps[0]["tier"], loc="left", fontsize=12, fontweight="bold", color=t["text"])
+    axes[0].set_ylabel("quality = 1 − loss")
+    fig.supxlabel(f"reasoning effort, with the cost of 1000 comics at list price · every panel spans {span:.2f}"
+                  " in quality · bars: ±2 standard errors (of the difference to medium, for the hollow points)",
+                  fontsize=9.5, color=t["text2"])
+    fig.suptitle("Reasoning effort, low to max (filled: all 1794 comics; hollow: estimated from the"
+                 " 200-comic sweep subset)", x=0.01, ha="left", fontsize=13, fontweight="bold", color=t["text"])
+    fig.tight_layout()
+    fig.savefig(OUT / f"results-sweep-{mode}.png", dpi=130, facecolor=t["bg"])
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    rows = read_summary() if SUMMARY.exists() else None
     for mode, t in THEMES.items():
         style(t)
         hero(t, mode)
         legacy_bug(t, mode)
         dataset(t, mode)
+        if rows:
+            results_lines(t, mode, rows)
+            results_sweep(t, mode, rows)
     print(f"wrote {sorted(p.name for p in OUT.glob('*.png'))}")
 
 

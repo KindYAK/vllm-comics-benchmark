@@ -12,7 +12,7 @@
 [![code license](https://img.shields.io/badge/code-CC%20BY%204.0-00b894)](LICENSE)
 [![data](https://img.shields.io/badge/comics-xkcd%20CC%20BY--NC%202.5-9c9c9c)](https://xkcd.com/license.html)
 
-[How it works](#how-it-works) · [v2](#v2-why-the-2024-numbers-are-void) · [Related work](#related-work) ·
+[Results](#results) · [How it works](#how-it-works) · [v2](#v2-why-the-2024-numbers-are-void) · [Related work](#related-work) ·
 [Quickstart](#quickstart) · [Citation](#citation)
 
 </div>
@@ -27,6 +27,77 @@ panels, find the setup and the punchline, and turn that into a story. In the com
 counter overflowing from 32,767 to −32,768 *is* the joke, and it also fixes the order. Panel
 ordering is cheap to score automatically, hard to game, and graded rather than pass/fail, which
 makes it a good probe of narrative understanding across model sizes and reasoning budgets.
+
+## Results
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-lines-dark.png">
+  <img alt="Quality against cost of 1000 comics, one line per Claude generation. Fable 5.2 at 0.86 is far above every other model; Opus 5, Opus 5.5, Opus 4.8 and Sonnet 4.6 cluster between 0.72 and 0.75; Haiku 5.5 reaches 0.65 for 50 cents, Haiku 4.5 0.58 for 2 dollars" src="docs/img/results-lines-light.png">
+</picture>
+
+Every model answered all 1794 comics at reasoning effort `medium` (Haiku 4.5 has no effort setting
+and runs without thinking).
+
+| Model | Generation | Quality ± SE | Exact order | $ per 1000 comics |
+|---|---|---|---|---|
+| Fable 5.2 | Claude 5.5 | **0.863** ± 0.006 | 75% | $21.7 |
+| Opus 5 | Claude 5 | 0.748 ± 0.005 | 56% | $15.0 |
+| Opus 5.5 | Claude 5.5 | 0.734 ± 0.005 | 59% | $12.3 |
+| Opus 4.8 | Claude 4.x | 0.730 ± 0.005 | 51% | $19.3 |
+| Sonnet 4.6 | Claude 4.x | 0.721 ± 0.005 | 47% | $12.0 |
+| Sonnet 5.5 | Claude 5.5 | 0.702 ± 0.005 | 48% | $4.65 |
+| Sonnet 5 | Claude 5 | 0.684 ± 0.005 | 44% | $5.04 |
+| Haiku 5.5 | Claude 5.5 | 0.648 ± 0.006 | 38% | $0.51 |
+| Haiku 4.5 | Claude 4.x | 0.577 ± 0.006 | 27% | $2.11 |
+| random order | | 0.474 | | |
+
+*Exact order* is the share of comics put back exactly right. Cost is the list price of the tokens
+the answers used. The standard error treats the comics as a sample of comics like them; two models
+compared on the same comics are measured more tightly, and [`results/paired.csv`](results/paired.csv)
+gives those paired differences.
+
+- **Fable 5.2 is in a league of its own.** It beats the next model, Opus 5, by 0.116 ± 0.007 on the
+  same comics and puts three comics in four back in exactly the right order.
+- **Below it, three generations of Opus and Sonnet bunch up between 0.68 and 0.75.** Opus 5.5 does
+  not beat Opus 5 (−0.014 ± 0.006) and is level with Opus 4.8, though it is cheaper than both.
+  Sonnet 4.6 still beats Sonnet 5.5 (+0.019 ± 0.007), at 2.6× the price.
+- **The smallest model gained the most.** Haiku 5.5 beats Haiku 4.5 by 0.071 ± 0.008 at a quarter
+  of the price; Sonnet 5.5 beats Sonnet 5 by 0.018 ± 0.007.
+- At most 3 of 1794 answers per model failed (refusals, content filtering, answers that are not a
+  permutation); they count as random guesses.
+
+### Reasoning effort
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-sweep-dark.png">
+  <img alt="Quality at efforts low, medium, high, xhigh and max for Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2. Every model gains from medium to high; above high the changes are within the error bars, and max costs 3 to 12 times xhigh" src="docs/img/results-sweep-light.png">
+</picture>
+
+The four Claude 5.5 models also ran at every effort level on 200 comics weighted towards hard ones.
+Each point there is the model's all-comics score at `medium` plus its paired difference to
+`medium` on those 200 comics, so the luck of the subset cancels out.
+
+| Model | low | medium | high | xhigh | max |
+|---|---|---|---|---|---|
+| Haiku 5.5 | 0.639 · $0.40 | 0.648 · $0.51 | 0.658 · $0.58 | 0.666 · $0.94 | **0.673** · $11.1 |
+| Sonnet 5.5 | 0.700 · $4.57 | 0.702 · $4.65 | 0.722 · $4.85 | **0.733** · $8.86 | 0.706 · $99.6 |
+| Opus 5.5 | 0.747 · $9.82 | 0.734 · $12.3 | 0.761 · $13.1 | 0.757 · $16.0 | **0.768** · $79.1 |
+| Fable 5.2 | 0.874 · $19.6 | 0.863 · $21.7 | 0.892 · $26.9 | **0.908** · $34.0 | 0.894 · $101 |
+
+Quality · list price of 1000 comics; bold is the best level of each model.
+
+- **`high` is worth it.** It adds 0.01–0.03 over `medium` for every model (beyond doubt for Opus
+  and Fable, +0.027 ± 0.012 and +0.029 ± 0.012) and costs 4–24% more.
+- **Above `high`, nothing is clearly better.** `xhigh` is best for Sonnet and Fable and `max` for
+  Haiku and Opus, but no step above `high` is larger than two standard errors.
+- **`max` is a bad deal here.** It costs 3–12× as much as `xhigh`, and long reasoning runs into the
+  64k-token output cap: 23% of Haiku's and 14% of Sonnet's answers are cut off and count as random
+  guesses, which is why Sonnet scores lower at `max` than at `xhigh`.
+- **`low` is about as good as `medium`**: Opus 5.5 and Fable 5.2 even score slightly higher at `low`,
+  within the noise.
+- **Best buys:** Fable 5.2 beats every other model at every effort, even at `low`; its sweet spot is
+  `high` (0.892 for $27 per 1000 comics). At the cheap end, Haiku 5.5 at `medium` scores 0.648 for
+  $0.51.
 
 ## How it works
 
@@ -50,15 +121,16 @@ flowchart LR
    `(n − LCS)/(n − 1)` and the adjacent swaps needed to fix it, divided by `n(n − 1)/2`.
    0 is perfect, 1 is reversed, a random order scores **0.526** on this dataset. Charts show
    `quality = 1 − loss`.
-3. **All comics, then a difficulty-weighted subset.** Every model answers all 1794 comics at its
-   default effort. The reasoning-effort sweep costs up to 50× more per comic at `max`, so it runs on
+3. **All comics, then a difficulty-weighted subset.** Every model answers all 1794 comics at effort
+   `medium`. The reasoning-effort sweep costs up to 50× more per comic at `max`, so it runs on
    a subset: the models' mean loss is a comic's difficulty, comics are grouped by panel count ×
    difficulty tercile, and hard groups are sampled up to ~3× denser than easy ones, since what every
-   small model solves says little about effort. Each sampled comic carries the weight `N_h / n_h`,
+   model solves says little about effort. Each sampled comic carries the weight `N_h / n_h`,
    so the weighted mean is an unbiased estimate of the full-dataset score with a standard error,
-   whatever comics were picked. Subsets are nested: the sweep subset is part of
-   the core one, and a bigger core contains a smaller one, so any model can be topped up with more
-   comics later without re-running what it already has.
+   whatever comics were picked. A sweep point is the `medium` score on all comics plus the weighted
+   paired difference to `medium` on the subset. Subsets are nested: a bigger subset contains a
+   smaller one, so any model can be topped up with more comics later without re-running what it
+   already has.
 4. **Cost.** Every answer records its tokens, reasoning tokens and price. The x axis of the chart is
    the list price of 1000 comics, so models are compared at list price even though the run itself
    uses the discounted batch tariff.
@@ -123,19 +195,21 @@ ant auth login        # Claude API sign-in (https://platform.claude.com), or set
 # OpenRouter models (role:extra) also need OPENROUTER_API_KEY in .env
 
 python run.py --model role:core --limit 5 --dry-run                  # what it would cost
-python run.py --model role:core --limit 5 --budget 175               # 0 · smoke test (batch)
-python run.py --model role:sweep --effort sweep --limit 5 --budget 175
-python run.py --model role:screen --budget 175                       # 1 · screening, all comics
-python make_subset.py                                                #     -> subsets/core.json, frontier.json
-python run.py --model role:core --subset subsets/core.json --no-wait --budget 175                    # 2
-python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait --budget 175  # 3
-python run.py --collect                                              # wait for batches
-python aggregate.py && python plot.py                                # summary.csv, chart
+python run.py --model role:core --limit 5 --budget 200               # 0 · smoke test (batch)
+python run.py --model role:sweep --effort sweep --limit 5 --budget 200
+python run.py --model role:core --no-wait --budget 200               # 1 · every model, all comics
+python run.py --model role:screen --no-wait --budget 200             #     screeners at their own effort
+python run.py --collect                                              #     wait for batches
+python make_subset.py                                                # 2 · difficulty -> subsets/frontier.json
+python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait --budget 200
+python run.py --collect                                              # 3 · the effort sweep
+python aggregate.py && python docs/make_figures.py                   # summary.csv, paired.csv, figures
 ```
 
-`--dry-run` prints what would run and its estimated cost without sending anything. `--budget 175`
-refuses a call when the money already spent (all result files), the batches still running and this
-call's estimate would together pass $175; `--max-cost 10` caps a single call. Estimates use measured
+Re-running a command resumes it and retries failed comics. `--dry-run` prints what would run and
+its estimated cost without sending anything. `--budget 200` refuses a call when the money already
+spent (all result files), the batches still running and this call's estimate would together pass
+$200; `--max-cost 10` caps a single call. Estimates use measured
 token counts once a (model, effort) has 5 answers. After the smoke test, check in `results/raw/` that answers parse and that `reasoning_tokens` change with the
 effort. The panel images (`data/xkcd/<comic>/panel_k.jpg`) are not in the main branch; the
 [`panels`](https://github.com/KindYAK/vllm-comics-benchmark/tree/panels) branch has them under hashed
@@ -156,7 +230,8 @@ names, mapped in [`data/panel_urls.json`](data/panel_urls.json).
 | [`bench/estimate.py`](bench/estimate.py) | token and cost estimates, calibrated from results |
 | [`run.py`](run.py) | run models: resume, cost guard, batches |
 | [`make_subset.py`](make_subset.py) | difficulty-stratified subsets and suspicious comics |
-| [`aggregate.py`](aggregate.py) · [`plot.py`](plot.py) | summary table and the cost-vs-quality chart |
+| [`aggregate.py`](aggregate.py) · [`plot.py`](plot.py) | summary table, paired differences, a quick chart |
+| [`results/`](results) | every answer (`raw/`), [`summary.csv`](results/summary.csv), [`paired.csv`](results/paired.csv) |
 | [`publish_panels.py`](publish_panels.py) | stage panels under hashed names for the `panels` branch |
 | [`docs/make_figures.py`](docs/make_figures.py) | the figures of this page |
 | [`legacy/`](legacy) | the 2024 code and results |

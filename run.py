@@ -3,12 +3,12 @@
 
 Examples:
   python run.py --model role:core --limit 5 --mode nobatch   # smoke test, synchronous
-  python run.py --model role:screen                           # screeners on all 1794 comics (screen effort)
-  python run.py --model role:core --subset subsets/core.json  # one point per model
+  python run.py --model role:core                             # every model on all 1794 comics, effort medium
+  python run.py --model role:screen                           # screeners on all comics (screen effort)
   python run.py --model role:sweep --effort sweep --subset subsets/frontier.json
   python run.py --model claude-opus-5.5 --dry-run             # cost estimate only
   python run.py --collect                                     # read finished batches
-  python run.py --model role:core --budget 175               # refuse if all runs together would pass $175
+  python run.py --model role:core --budget 200               # refuse if all runs together would pass $200
 
 Results go to results/raw/<model>__<effort>.jsonl, one line per attempt. Re-running the
 same command resumes: comics that already have an answer (or 3 failed attempts) are skipped.

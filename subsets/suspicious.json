@@ -1,0 +1,2417 @@
+[
+ {
+  "comic_id": "2660-GenZ.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1656-ItBegins.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1626-JudgmentDay.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1706-GeneticTesting.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1910-SkySpotters.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1825-7Eleven.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1831-HeretoHelp.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 3,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1818-RayleighScattering.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3,
+   4,
+   5
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1866-RussellsTeapot.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1900-JetLag.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1834-LunchOrder.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1913-A.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1923-Felsius.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1855-Telephoto.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1931-VirtualAssistant.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1788-Barge.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1849-Decades.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1697-IntervocalicFortition.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1580-TravelGhost.jpg",
+  "agreed_order": [
+   0,
+   2,
+   4,
+   1,
+   3,
+   5
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1778-InterestTimescales.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1718-Backups.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1,
+   3
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1696-AIResearch.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1865-WifivsCellular.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1690-TimeTrackingSoftware.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1461-Payloads.jpg",
+  "agreed_order": [
+   1,
+   2,
+   3,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1511-SpiceGirl.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1303-ProfileInfo.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1266-HaltingProblem.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1472-Geography.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1538-Lyrics.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1567-KitchenTips.jpg",
+  "agreed_order": [
+   0,
+   1,
+   4,
+   2,
+   3
+  ],
+  "votes": 3,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1394-Supermn.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1392-DominantPlayers.jpg",
+  "agreed_order": [
+   1,
+   2,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1355-AirplaneMessage.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1548-90sKid.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1564-EverySevenSeconds.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1309-InfiniteScrolling.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1340-UniqueDate.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1466-PhoneChecking.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1473-LocationSharing.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1307-BuzzfeedChristmas.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1387-ClumsyForeshadowing.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1278-Giraffes.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1265-Juicer.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1251-AntiGlass.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1366-Train.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1271-Highlighting.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1486-Vacuum.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1292-PivsTau.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "983-Privacy.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1225-IceSheets.jpg",
+  "agreed_order": [
+   0,
+   2,
+   3,
+   1,
+   4
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1166-Argument.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1085-ContextBot.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1187-AspectRatio.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "980-Money.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1129-CellNumber.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1155-KolmogorovDirections.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1210-ImSoRandom.jpg",
+  "agreed_order": [
+   3,
+   0,
+   1,
+   2
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1021-BusinessPlan.jpg",
+  "agreed_order": [
+   4,
+   0,
+   1,
+   2,
+   3,
+   5
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1096-ClinicallyStudiedIngredient.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1049-Bookshelf.jpg",
+  "agreed_order": [
+   0,
+   3,
+   1,
+   2
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "937-TornadoGuard.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "945-ImSorry.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1023-LateNightPBS.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4,
+   5
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1198-Geologist.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1138-Heatmap.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1083-WritingStyles.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1103-Nine.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1164-HomeAlone.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1231-HabitableZone.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2266-LeapSmearing.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2112-NightShift.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2043-BoathousesandHouseboats.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1975-RightClick.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2098-MagneticPole.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2269-PhylogeneticTree.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2137-TextEntry.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2123-MetaCollecting.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2083-LaptopIssues.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2206-MavisBeacon.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2183-IconSwap.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2044-SandboxingCycle.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2071-IndirectDetection.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2056-HorrorMovies.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1936-DesertGolfing.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "votes": 3,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2204-Ksp2.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2031-PieCharts.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1959-TheSimpsons.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2176-HowHackingWorks.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1941-DyingGift.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2227-TransitofMercury.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2184-UnpopularOpinions.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2190-SerenaVersustheDrones.jpg",
+  "agreed_order": [
+   1,
+   3,
+   2,
+   4,
+   0
+  ],
+  "votes": 3,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2012-ThoroughAnalysis.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2232-HotelRoomParty.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2179-NWSWarnings.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2252-ParentheticalNames.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2110-ErrorBars.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2192-Review.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2236-IsitChristmas.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1977-Paperwork.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2041-Frontiers.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2011-NewtonsTrajectories.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2023-YAxis.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2171-ShadowBiosphere.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2160-KenBurnsTheory.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2254-JPEG2000.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "1960-CodeGolf.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2036-Edgelord.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1989-IMHO.jpg",
+  "agreed_order": [
+   0,
+   1,
+   2,
+   3,
+   5,
+   4,
+   6
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2250-OKokayok.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2214-ChemistryNobel.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2080-CohortandAgeEffects.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2265-TaxAI.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2229-ReyandKylo.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "1983-Clutter.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2215-FacultyStudentRatio.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2040-SiblinginLaw.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2092-ConsensusNewYear.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "921-DeliveryNotification.jpg",
+  "agreed_order": [
+   7,
+   0,
+   2,
+   3,
+   4,
+   1,
+   5,
+   6
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "807-Connected.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "885-Recycling.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "786-Exoplanets.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "733-Eagle.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "771-PeriodSpeech.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "794-InsideJoke.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "845-ModernHistory.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "721-Flatland.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "777-PoreStrips.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "726-SeatSelection.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "767-Temper.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "780-Sample.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "882-Significant.jpg",
+  "agreed_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   23,
+   22
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "797-debianmain.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "802-OnlineCommunities2.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "884-RogersSt.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "734-Outbreak.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "790-Control.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "876-Trapped.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3,
+   4
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "738-Incision.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "745-Dyslexics.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "719-BrainWorms.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "464-RBA.jpg",
+  "agreed_order": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   5
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "434-xkcdGoestotheAirport.jpg",
+  "agreed_order": [
+   0,
+   3,
+   1,
+   2
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "443-KnowYourVines.jpg",
+  "agreed_order": [
+   2,
+   0,
+   1,
+   3
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "507-Experimentation.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "593-VoynichManuscript.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3,
+   4,
+   5
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "587-CrimeScene.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "424-SecurityHoles.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   4,
+   2,
+   5
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "477-Typewriter.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "615-Avoidance.jpg",
+  "agreed_order": [
+   0,
+   3,
+   1,
+   2
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "480-Spore.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "601-GameTheory.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "509-InducedCurrent.jpg",
+  "agreed_order": [
+   0,
+   3,
+   1,
+   2,
+   4,
+   5,
+   6
+  ],
+  "votes": 3,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "484-FlashGames.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2542-DaylightCalendar.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2406-ViralVectorImmunity.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2566-DecorativeConstants.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2403-WrappingPaper.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2615-WelcomeBack.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2540-TTSLTSWBD.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2504-FissileRaspberryIsotopes.jpg",
+  "agreed_order": [
+   0,
+   1,
+   3,
+   2,
+   4
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2576-ControlGroup.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2488-BoardGameArgumentLegacy.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2461-90sKidSpaceProgram.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2454-FullyVaccinated.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2580-RestandFluids.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2441-IMDbVaccines.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2437-PostVaccineParty.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2624-VoyagerWires.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2499-AbandonmentFunction.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2405-FlashGatsby.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2519-SlopedBorder.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2467-WikipediaCaltrops.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2414-SolarSystemCompressionArtifacts.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2538-Snack.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2374-10000Hours.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2462-NASAAward.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2301-TurtleSandwichStandardModel.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2364-ParityConservation.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2416-TrashCompactorParty.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2632-GreatestScientist.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2447-HammerIncident.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2630-ShuttleSkeleton.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2537-PainbowAward.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2851-MessierObjects.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2884-LogAlignment.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2959-BeamofLight.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2938-LocalGroup.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2762-DiffractionSpikes.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2952-RoutineMaintenance.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2747-PresentsforBiologists.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2816-TypesofSolarEclipse.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2822-gmailcom.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2691-Encryption.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2885-Spelling.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2674-EverydayCarry.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2781-TheSixPlatonicSolids.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2716-GameNightOrdering.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2889-GreenhouseEffect.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2706-Bendy.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2819-Pronunciation.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2843-ProfessionalOaths.jpg",
+  "agreed_order": [
+   0,
+   5,
+   3,
+   2,
+   4,
+   1,
+   7,
+   6
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2824-AbstractPickup.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2864-CompactGraphs.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2679-QuantifiedSelf.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2846-DaylightSavingChoice.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2832-UrbanPlanningOpinionProgression.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1,
+   3
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2778-Cuisine.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2715-Pando.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2683-FanTheories.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2909-MoonLandingMissionProfiles.jpg",
+  "agreed_order": [
+   2,
+   1,
+   0,
+   3
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2956-NumberLineBranch.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2928-SoftwareTestingDay.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2738-Omniknot.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2791-BookshelfSorting.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2967-Matter.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2830-HauntedHouse.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2788-MusicalScales.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2743-HandDryers.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2763-LinguisticsGossip.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2787-Iceberg.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2852-Parameterball.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2902-IceCore.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2744-Fanservice.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2651-AirGap.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2680-BatteryLife.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2854-DateLine.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2847-Dendrochronology.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2737-WeatherStation.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2713-DataPoint.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2643-CosmologistGift.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2872-HydrothermalVents.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2907-Schwa.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2825-AutumnandFall.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2811-FreeFallin.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2654-Chemtrails.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "2953-AlienTheories.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2688-BubbleUniverses.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2740-SquarePacking.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "2861-XValue.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 9,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "195-MapoftheInternet.jpeg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "92-Sunrise.jpeg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "289-Alone.jpg",
+  "agreed_order": [
+   1,
+   0,
+   2,
+   3
+  ],
+  "votes": 5,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "100-FamilyCircus.jpeg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "232-ChessEnlightenment.jpg",
+  "agreed_order": [
+   0,
+   3,
+   1,
+   2,
+   4
+  ],
+  "votes": 4,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "400-ImportantLifeLesson.jpg",
+  "agreed_order": [
+   1,
+   0
+  ],
+  "votes": 7,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "173-MovieSeating.jpg",
+  "agreed_order": [
+   0,
+   2,
+   1
+  ],
+  "votes": 6,
+  "strong_agree": true
+ },
+ {
+  "comic_id": "265-ChoicesPart2.jpeg",
+  "agreed_order": [
+   0,
+   2,
+   1
+  ],
+  "votes": 8,
+  "strong_agree": false
+ },
+ {
+  "comic_id": "340-Fight.jpg",
+  "agreed_order": [
+   0,
+   2,
+   3,
+   1
+  ],
+  "votes": 7,
+  "strong_agree": true
+ }
+]
