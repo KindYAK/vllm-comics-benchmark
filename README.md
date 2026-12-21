@@ -33,12 +33,10 @@ makes it a good probe of narrative understanding across model sizes and reasonin
 ```mermaid
 flowchart LR
     A["1794 xkcd comics<br/>cut into panels"] --> B["fixed random shuffle<br/>per comic"]
-    B --> C["screening on all comics<br/>small and strong models"]
-    C --> D["difficulty strata<br/>panel count × tercile"]
-    D --> E["core subset<br/>every model, default effort"]
-    D --> F["frontier subset<br/>reasoning-effort sweep"]
-    C --> G["weighted scores =<br/>full-dataset estimates"]
-    E --> G
+    B --> E["all comics<br/>every model, default effort"]
+    E --> D["difficulty strata<br/>panel count × tercile"]
+    D --> F["sweep subset<br/>every reasoning effort"]
+    E --> G["full-dataset scores<br/>and weighted estimates"]
     F --> G
     G --> H["cost vs quality chart<br/>one line per generation"]
 ```
@@ -52,12 +50,13 @@ flowchart LR
    `(n − LCS)/(n − 1)` and the adjacent swaps needed to fix it, divided by `n(n − 1)/2`.
    0 is perfect, 1 is reversed, a random order scores **0.526** on this dataset. Charts show
    `quality = 1 − loss`.
-3. **Difficulty-weighted subset.** Running every model on every comic is wasteful. Cheap and strong
-   screening models run on all comics; their mean loss is a comic's difficulty. Comics are grouped
-   by panel count × difficulty tercile, and hard groups are sampled up to ~3× denser than easy ones,
-   since what every small model solves says little about flagships. Each sampled comic carries the
-   weight `N_h / n_h`, so the weighted mean is an unbiased estimate of the full-dataset score with a
-   standard error, whatever the screeners were. Subsets are nested: the sweep subset is part of
+3. **All comics, then a difficulty-weighted subset.** Every model answers all 1794 comics at its
+   default effort. The reasoning-effort sweep costs up to 50× more per comic at `max`, so it runs on
+   a subset: the models' mean loss is a comic's difficulty, comics are grouped by panel count ×
+   difficulty tercile, and hard groups are sampled up to ~3× denser than easy ones, since what every
+   small model solves says little about effort. Each sampled comic carries the weight `N_h / n_h`,
+   so the weighted mean is an unbiased estimate of the full-dataset score with a standard error,
+   whatever comics were picked. Subsets are nested: the sweep subset is part of
    the core one, and a bigger core contains a smaller one, so any model can be topped up with more
    comics later without re-running what it already has.
 4. **Cost.** Every answer records its tokens, reasoning tokens and price. The x axis of the chart is

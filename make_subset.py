@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """Build the difficulty-stratified subsets from the screening runs.
 
-1. Difficulty of a comic = mean loss of the screener models, run on all comics
-   (bench/registry.py, `screen`). The choice of screeners cannot bias the scores (the weights
+1. Difficulty of a comic = mean loss of the screener models on it (by default every model of the
+   plan, which all answer every comic at their default effort; --screeners to choose). The choice of screeners cannot bias the scores (the weights
    in step 4 correct for any selection); it only decides how much precision the subset buys
    where it matters.
 2. Strata = panel-count bucket (2 | 3 | 4 | 5-6 | 7-9 | 10+) x difficulty tercile inside the bucket.
@@ -20,11 +20,12 @@
    To top up a model later, rebuild with a bigger --k (same screening results and options)
    and run it on the new core.json: run.py skips the comics it already has.
 
-Writes subsets/core.json (one point per model) and subsets/frontier.json (a stratified
-sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comics where the
+Writes subsets/core.json (one point per model; by default every comic) and subsets/frontier.json
+(a stratified sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comics where the
 two strongest screeners (or all but one screener) agree on the same wrong order, which often
 means the panel cut or its reading order is wrong. Check those by eye.
 
+  python make_subset.py                       # core = all comics, frontier = 200 (the current plan)
   python make_subset.py --k 350 --frontier-k 120
   python make_subset.py --k 600 --out subsets/k600  # a top-up: contains the 350 above
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
@@ -109,18 +110,20 @@ def rank_comics(members: dict[str, list[str]], weights: dict[str, float], minimu
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--k", type=int, default=350, help="size of the core subset")
-    ap.add_argument("--frontier-k", type=int, default=120, help="size of the frontier subset (part of core)")
+    ap.add_argument("--k", type=int, default=None, help="size of the core subset (default: all comics)")
+    ap.add_argument("--frontier-k", type=int, default=200, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
     ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of "
                     "at least 18 x min comics has that many per stratum)")
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--screeners", default=",".join(m.key for m in registry.SCREENERS))
+    # every model in the plan answers all comics at its default effort, so all of them define difficulty
+    ap.add_argument("--screeners", default=",".join(m.key for m in registry.MODELS if m.role != "extra"),
+                    help="models whose losses define difficulty (each needs results on all comics)")
     ap.add_argument("--legacy", action="store_true", help="use the 2024 runs as a difficulty proxy (planning)")
     ap.add_argument("--exclude-suspicious", action="store_true")
     ap.add_argument("--out", default="subsets")
     args = ap.parse_args()
-    if args.frontier_k > args.k:
+    if args.k is not None and args.frontier_k > args.k:
         raise SystemExit("--frontier-k must not exceed --k: the frontier subset is part of core")
 
     comics = {c.comic_id: c for c in load_comics()}
@@ -165,7 +168,7 @@ def main() -> None:
         members[h].append(cid)
     ranked = rank_comics(members, weight, args.min, args.seed)
     core, front = defaultdict(list), defaultdict(list)
-    for i, (h, cid) in enumerate(ranked[:args.k]):
+    for i, (h, cid) in enumerate(ranked[:args.k or len(ranked)]):
         core[h].append(cid)
         if i < args.frontier_k:
             front[h].append(cid)
