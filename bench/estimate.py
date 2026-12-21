@@ -36,10 +36,20 @@ def _sizes(path: str) -> tuple[int, int]:
         return im.size
 
 
-def image_tokens(vendor: str, w: int, h: int) -> int:
+# Claude: 28x28-pixel patches; Claude 4.7 and later read images at high resolution
+# (https://platform.claude.com/docs/en/build-with-claude/vision, 2026-12-21)
+CLAUDE_STANDARD_RES = {"claude-haiku-4.5", "claude-sonnet-4.6"}
+
+
+def claude_image_tokens(w: int, h: int, high_res: bool = True) -> int:
+    edge, cap = (2576, 4784) if high_res else (1568, 1568)
+    s = min(1.0, edge / max(w, h), math.sqrt(cap * 784 / (w * h)))
+    return math.ceil(w * s / 28) * math.ceil(h * s / 28)
+
+
+def image_tokens(vendor: str, w: int, h: int, high_res: bool = True) -> int:
     if vendor == "anthropic":
-        s = min(1.0, 1568 / max(w, h))
-        return math.ceil(w * s * h * s / 750)
+        return claude_image_tokens(w, h, high_res)
     if vendor == "google":
         return 258 if max(w, h) <= 384 else 258 * math.ceil(w / 768) * math.ceil(h / 768)
     # OpenAI-style tiles; used for everyone else too
@@ -51,7 +61,8 @@ def image_tokens(vendor: str, w: int, h: int) -> int:
 
 def input_tokens(model: Model, comic: Comic) -> int:
     v = vendor_of(model)
-    return PROMPT_TOKENS + sum(image_tokens(v, *_sizes(str(p))) for p in comic.panels)
+    hi = model.key not in CLAUDE_STANDARD_RES
+    return PROMPT_TOKENS + sum(image_tokens(v, *_sizes(str(p)), high_res=hi) for p in comic.panels)
 
 
 def output_tokens(effort: str | None, n: int, measured: dict | None = None, key=None) -> float:
@@ -61,7 +72,7 @@ def output_tokens(effort: str | None, n: int, measured: dict | None = None, key=
     return visible_tokens(n) + REASONING[effort] * scale
 
 
-def calibrate(raw_dir: Path = ROOT / "results" / "raw", min_records: int = 20) -> dict:
+def calibrate(raw_dir: Path = ROOT / "results" / "raw", min_records: int = 5) -> dict:
     """Mean completion tokens of a 4-panel-equivalent comic per (model, effort), from results."""
     out = {}
     if not raw_dir.exists():

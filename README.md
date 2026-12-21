@@ -4,11 +4,11 @@
 
 **Can a vision LLM put shuffled comic panels back in order?**
 
-1794 xkcd comics · 7305 panels · any vision LLM through OpenRouter · quality vs cost and reasoning effort
+1794 xkcd comics · 7305 panels · Claude 4.x, 5 and 5.5 · quality vs cost and reasoning effort
 
 [![python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![comics](https://img.shields.io/badge/comics-1794-257de0)](#how-it-works)
-[![runs via](https://img.shields.io/badge/runs%20via-OpenRouter-6566F1)](https://openrouter.ai/docs/batch-quickstart)
+[![runs via](https://img.shields.io/badge/runs%20via-Claude%20API%20%C2%B7%20OpenRouter-6566F1)](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 [![code license](https://img.shields.io/badge/code-CC%20BY%204.0-00b894)](LICENSE)
 [![data](https://img.shields.io/badge/comics-xkcd%20CC%20BY--NC%202.5-9c9c9c)](https://xkcd.com/license.html)
 
@@ -62,7 +62,7 @@ flowchart LR
    comics later without re-running what it already has.
 4. **Cost.** Every answer records its tokens, reasoning tokens and price. The x axis of the chart is
    the list price of 1000 comics, so models are compared at list price even though the run itself
-   uses the discounted flex and batch tariffs.
+   uses the discounted batch tariff.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/dataset-dark.png">
@@ -86,11 +86,11 @@ random (0.57 overall). The 2024 code and results stay in [`legacy/`](legacy) for
 
 - labels every image `Panel k:` and parses the answer strictly as a permutation, with retries and a
   doubled token cap for truncated answers; a comic that fails 3 times counts as a random guess;
-- runs any model through OpenRouter in `sync`, `flex` or `batch` mode from one request body, and
-  resumes interrupted runs;
+- runs Claude models on the Claude API (Message Batches, images inline) and any other model through
+  OpenRouter (`sync`, `flex` or `batch`), resumes interrupted runs and keeps a budget across runs;
 - serves panels from the [`panels`](https://github.com/KindYAK/vllm-comics-benchmark/tree/panels)
-  branch under content-hash names, because the Batch API takes images only by URL and a name must
-  not reveal the panel position.
+  branch under content-hash names, because OpenRouter's Batch API takes images only by URL and a
+  name must not reveal the panel position.
 
 ## Related work
 
@@ -120,21 +120,24 @@ took off in 2025.
 ```bash
 git clone https://github.com/KindYAK/vllm-comics-benchmark.git && cd vllm-comics-benchmark
 poetry install
-echo "OPENROUTER_API_KEY=sk-or-..." >> .env
+ant auth login        # Claude API sign-in (https://platform.claude.com), or set ANTHROPIC_API_KEY
+# OpenRouter models (role:extra) also need OPENROUTER_API_KEY in .env
 
-python run.py --model role:core --limit 5 --mode nobatch --dry-run   # what it would cost
-python run.py --model role:core --limit 5 --mode nobatch             # 0 · smoke test
-python run.py --model role:screen                                    # 1 · screening, all comics
+python run.py --model role:core --limit 5 --dry-run                  # what it would cost
+python run.py --model role:core --limit 5 --budget 175               # 0 · smoke test (batch)
+python run.py --model role:sweep --effort sweep --limit 5 --budget 175
+python run.py --model role:screen --budget 175                       # 1 · screening, all comics
 python make_subset.py                                                #     -> subsets/core.json, frontier.json
-python run.py --model role:core --subset subsets/core.json --no-wait                       # 2
-python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait     # 3
+python run.py --model role:core --subset subsets/core.json --no-wait --budget 175                    # 2
+python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait --budget 175  # 3
 python run.py --collect                                              # wait for batches
 python aggregate.py && python plot.py                                # summary.csv, chart
 ```
 
-`--dry-run` prints what would run and its estimated cost without sending anything; `--max-cost 10`
-refuses a call whose estimate is higher and stops a synchronous run once it has spent that much. After the
-smoke test, check in `results/raw/` that answers parse and that `reasoning_tokens` change with the
+`--dry-run` prints what would run and its estimated cost without sending anything. `--budget 175`
+refuses a call when the money already spent (all result files), the batches still running and this
+call's estimate would together pass $175; `--max-cost 10` caps a single call. Estimates use measured
+token counts once a (model, effort) has 5 answers. After the smoke test, check in `results/raw/` that answers parse and that `reasoning_tokens` change with the
 effort. The panel images (`data/xkcd/<comic>/panel_k.jpg`) are not in the main branch; the
 [`panels`](https://github.com/KindYAK/vllm-comics-benchmark/tree/panels) branch has them under hashed
 names, mapped in [`data/panel_urls.json`](data/panel_urls.json).
@@ -146,8 +149,9 @@ names, mapped in [`data/panel_urls.json`](data/panel_urls.json).
 |---|---|
 | [`bench/data.py`](bench/data.py) | comics, panels, the per-comic shuffle |
 | [`bench/prompt.py`](bench/prompt.py) | prompt and answer parsing |
+| [`bench/anthropic_api.py`](bench/anthropic_api.py) | Claude API: request parameters, streamed calls, Message Batches |
 | [`bench/client.py`](bench/client.py) | OpenRouter request body, sync and flex calls, result records |
-| [`bench/batch.py`](bench/batch.py) | Batch API: submit, poll, results |
+| [`bench/batch.py`](bench/batch.py) | OpenRouter Batch API: submit, poll, results |
 | [`bench/registry.py`](bench/registry.py) | models, lines, tiers, tariffs, prices, efforts, roles |
 | [`bench/metrics.py`](bench/metrics.py) | loss and the stratified estimator |
 | [`bench/estimate.py`](bench/estimate.py) | token and cost estimates, calibrated from results |
