@@ -5,7 +5,12 @@ Scores are full-dataset estimates: comics are weighted by their stratum (subsets
 so a model run on the 350-comic subset and a screener run on all 1794 comics are on the same
 scale. Each (model, effort) counts only the comics of its own sample: all comics for a screening
 run, subsets/core.json for the default effort, subsets/frontier.json for the other efforts.
-Answers outside that sample (the smoke test, ad-hoc runs) are not a random draw and are left out. quality = 1 - loss. cost_per_1k is the list-price cost of 1000 comics drawn like the
+Answers outside that sample (the smoke test, ad-hoc runs) are not a random draw and are left out.
+
+Sweep points (efforts other than the default) are difference estimates: the model's default point
+on all comics plus the paired difference (this effort - default effort) on the sweep subset. Both
+efforts answer the same comics, so the subset's own luck cancels out; quality_raw keeps the plain
+subset estimate. quality = 1 - loss. cost_per_1k is the list-price cost of 1000 comics drawn like the
 full dataset (retries included), the x axis of the chart.
 """
 from __future__ import annotations
@@ -21,8 +26,10 @@ from bench.results import BUCKETS, final_records, panel_bucket, parse_name, rand
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "summary.csv"
+PAIRED = ROOT / "results" / "paired.csv"
+EFFORT_ORDER = {"none": 0, "low": 1, "medium": 2, "high": 3, "xhigh": 4, "max": 5}
 FIELDS = ["key", "line", "tier", "rank", "role", "effort", "mode", "n", "failed", "loss", "se", "quality",
-          "exact", "cost_per_1k", "paid_total", "reasoning_tokens", "coverage"] + [f"loss_{b}" for b in BUCKETS]
+          "quality_raw", "exact", "cost_per_1k", "paid_total", "reasoning_tokens", "coverage"] + [f"loss_{b}" for b in BUCKETS]
 
 
 def load_strata():
@@ -51,13 +58,14 @@ def summarise() -> list[dict]:
     comics = {c.comic_id: c for c in load_comics()}
     stratum_of, sizes = load_strata()
     core, frontier = subset_ids("core"), subset_ids("frontier")
-    rows = []
+    rows, finals = [], {}
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
         allowed = planned_comics(model, effort, core, frontier)
         recs = [r for cid, r in final_records(path).items()
                 if cid in comics and (allowed is None or cid in allowed)]
+        finals[(key, effort or "none")] = {r["comic_id"]: r for r in recs}
         if not recs:
             continue
         if stratum_of:
@@ -79,7 +87,8 @@ def summarise() -> list[dict]:
             "key": key, "line": model.line if model else "?", "tier": model.tier if model else key,
             "rank": model.rank if model else 0, "role": model.role if model else "?", "effort": effort or "none",
             "mode": recs[-1]["mode"], "n": len(recs), "failed": sum(r["failed"] for r in recs),
-            "loss": round(loss, 4), "se": round(se, 4), "quality": round(1 - loss, 4), "exact": round(exact, 4),
+            "loss": round(loss, 4), "se": round(se, 4), "quality": round(1 - loss, 4),
+            "quality_raw": round(1 - loss, 4), "exact": round(exact, 4),
             "cost_per_1k": round(cost * 1000, 3), "paid_total": round(sum(r["cost_paid_total"] for r in recs), 4),
             "reasoning_tokens": round(reasoning), "coverage": round(coverage, 3),
         }
@@ -88,15 +97,77 @@ def summarise() -> list[dict]:
             row[f"loss_{b}"] = round(sum(vs) / len(vs), 4) if vs else ""
         rows.append(row)
 
+    # sweep points: default point on all comics + paired difference on the sweep subset
+    by_key = {(r["key"], r["effort"]): r for r in rows}
+    for r in rows:
+        model = registry.BY_KEY.get(r["key"])
+        if model is None:
+            continue
+        d_eff = model.default_effort or "none"
+        base = by_key.get((r["key"], d_eff))
+        if base is None or r is base or base["n"] <= r["n"]:
+            continue
+        ra, rb = finals[(r["key"], r["effort"])], finals[(r["key"], d_eff)]
+        common = sorted(set(ra) & set(rb))
+        if len(common) < 10:
+            continue
+        diffs = [rb[c]["loss"] - ra[c]["loss"] for c in common]
+        strata = [stratum_of[c] if stratum_of else "all" for c in common]
+        d, se_d, _ = stratified_mean(diffs, strata, sizes if stratum_of else {"all": len(comics)})
+        r["quality"] = round(base["quality"] + d, 4)
+        r["se"] = round(se_d, 4)
+
     rnd = sum(random_loss(c.n) for c in comics.values()) / len(comics)
     rows.append({"key": "random", "line": "baseline", "tier": "random order", "rank": 0, "role": "baseline",
                  "effort": "none", "mode": "", "n": len(comics), "failed": 0, "loss": round(rnd, 4), "se": 0,
-                 "quality": round(1 - rnd, 4), "exact": "", "cost_per_1k": 0, "paid_total": 0,
+                 "quality": round(1 - rnd, 4), "quality_raw": round(1 - rnd, 4), "exact": "", "cost_per_1k": 0, "paid_total": 0,
                  "reasoning_tokens": 0, "coverage": 1,
                  **{f"loss_{b}": round(sum(random_loss(c.n) for c in comics.values() if panel_bucket(c.n) == b)
                                        / max(1, sum(panel_bucket(c.n) == b for c in comics.values())), 4)
                     for b in BUCKETS}})
     return rows
+
+
+def paired(rows: list[dict]) -> list[dict]:
+    """Quality differences on the comics both runs answered, with a standard error.
+
+    Two kinds of pairs: neighbours in the ranking of the default-effort points, and neighbouring
+    effort levels of one model (on the sweep subset). Comics are shared, so the error is far
+    smaller than the two separate errors would suggest.
+    """
+    stratum_of, sizes = load_strata()
+    comics = {c.comic_id for c in load_comics()}
+    core, frontier = subset_ids("core"), subset_ids("frontier")
+    finals = {}
+    for path in result_files():
+        key, effort = parse_name(path)
+        model = registry.BY_KEY.get(key)
+        allowed = planned_comics(model, effort, core, frontier)
+        finals[(key, effort or "none")] = {cid: r for cid, r in final_records(path).items()
+                                           if cid in comics and (allowed is None or cid in allowed)}
+    points = [r for r in rows if r["key"] != "random"]
+    by_key = {}
+    for r in points:
+        by_key.setdefault(r["key"], []).append(r)
+    defaults = sorted((r for r in points if r["n"] > 50 and (registry.BY_KEY.get(r["key"]) is None or
+                       (r["effort"] if r["effort"] != "none" else None) == registry.BY_KEY[r["key"]].default_effort)),
+                      key=lambda r: -r["quality"])
+    pairs = [(a, b) for a, b in zip(defaults, defaults[1:])]
+    for key, rs in by_key.items():
+        rs = sorted(rs, key=lambda r: EFFORT_ORDER.get(r["effort"], 9))
+        pairs += [(b, a) for a, b in zip(rs, rs[1:])]  # higher effort first
+    out = []
+    for a, b in pairs:
+        ra, rb = finals[(a["key"], a["effort"])], finals[(b["key"], b["effort"])]
+        common = sorted(set(ra) & set(rb))
+        if len(common) < 10:
+            continue
+        diffs = [rb[c]["loss"] - ra[c]["loss"] for c in common]  # = quality(a) - quality(b)
+        strata = [stratum_of[c] if stratum_of else "all" for c in common]
+        d, se, _ = stratified_mean(diffs, strata, sizes if stratum_of else {"all": len(comics)})
+        out.append({"a": f"{a['key']} {a['effort']}", "b": f"{b['key']} {b['effort']}", "n": len(common),
+                    "diff": round(d, 4), "se": round(se, 4), "z": round(d / se, 1) if se else ""})
+    return out
 
 
 def main() -> None:
@@ -114,6 +185,15 @@ def main() -> None:
               f"{r['exact'] if r['exact'] == '' else round(r['exact'], 3):>6} {r['cost_per_1k']:8.2f} "
               f"{r['paid_total']:7.2f}")
     print(f"\nwrote {OUT}")
+    pairs = paired(rows)
+    with PAIRED.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["a", "b", "n", "diff", "se", "z"])
+        w.writeheader()
+        w.writerows(pairs)
+    print("\npaired differences, quality(a) - quality(b) on the same comics:")
+    for p in pairs:
+        print(f"  {p['a']:30} - {p['b']:30} n={p['n']:5}  {p['diff']:+.3f} ± {p['se']:.3f}  z={p['z']}")
+    print(f"wrote {PAIRED}")
 
 
 if __name__ == "__main__":

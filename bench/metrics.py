@@ -84,12 +84,17 @@ def item_loss(predicted_true_order):
     return combined_normalized_loss(list(range(n)), list(predicted_true_order))
 
 
-def stratified_mean(values, strata, stratum_sizes):
+def stratified_mean(values, strata, stratum_sizes, fpc: bool = False):
     """Full-dataset estimate of a mean from a stratified sample, with its standard error.
 
     values[i] belongs to stratum strata[i]; stratum_sizes[h] is N_h, the number of comics
     stratum h has in the full dataset. Strata of the full dataset that have no sampled
     item are dropped and their weight is spread over the others (reported as coverage).
+
+    The standard error treats the comics as a sample of comics like them (no finite-population
+    correction), so a model run on all 1794 comics still gets one: it says how much the score
+    would move on another set of such comics. fpc=True gives the error against this dataset
+    only (zero on the full dataset).
     """
     import math
     from collections import defaultdict
@@ -107,6 +112,6 @@ def stratified_mean(values, strata, stratum_sizes):
         mean += w * m
         if n_h > 1:
             s2 = sum((v - m) ** 2 for v in vs) / (n_h - 1)
-            var += w * w * s2 / n_h * max(0.0, 1 - n_h / N_h)
+            var += w * w * s2 / n_h * (max(0.0, 1 - n_h / N_h) if fpc else 1.0)
     coverage = total / sum(stratum_sizes.values())
     return mean, math.sqrt(var), coverage
