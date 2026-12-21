@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 """Build the difficulty-stratified subsets from the screening runs.
 
-1. Difficulty of a comic = mean loss of the screener models: small, mid and strong models of two
-   vendors, run on all comics (bench/registry.py, `screen`). The choice of screeners cannot bias
-   the scores (the weights in step 4 correct for any selection); it only decides how much
-   precision the subset buys where it matters.
+1. Difficulty of a comic = mean loss of the screener models, run on all comics
+   (bench/registry.py, `screen`). The choice of screeners cannot bias the scores (the weights
+   in step 4 correct for any selection); it only decides how much precision the subset buys
+   where it matters.
 2. Strata = panel-count bucket (2 | 3 | 4 | 5-6 | 7-9 | 10+) x difficulty tercile inside the bucket.
 3. Stratum h gets n_h ~ N_h * (base + mean difficulty of h) * bucket factor comics, at least
    --min per stratum: hard strata are sampled up to ~3x more densely than easy ones, because
@@ -25,8 +25,8 @@ sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comic
 two strongest screeners (or all but one screener) agree on the same wrong order, which often
 means the panel cut or its reading order is wrong. Check those by eye.
 
-  python make_subset.py --k 180 --frontier-k 100
-  python make_subset.py --k 360 --out subsets/k360  # a top-up: contains the 180 above
+  python make_subset.py --k 350 --frontier-k 120
+  python make_subset.py --k 600 --out subsets/k600  # a top-up: contains the 350 above
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
 """
 from __future__ import annotations
@@ -109,8 +109,8 @@ def rank_comics(members: dict[str, list[str]], weights: dict[str, float], minimu
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--k", type=int, default=180, help="size of the core subset")
-    ap.add_argument("--frontier-k", type=int, default=100, help="size of the frontier subset (part of core)")
+    ap.add_argument("--k", type=int, default=350, help="size of the core subset")
+    ap.add_argument("--frontier-k", type=int, default=120, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
     ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of "
                     "at least 18 x min comics has that many per stratum)")

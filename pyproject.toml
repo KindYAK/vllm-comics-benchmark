@@ -13,6 +13,7 @@ pillow = "^10.4.0"
 python-dotenv = "^1.0.1"
 numpy = ">=1.26"
 matplotlib = ">=3.8"
+anthropic = ">=1.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.0"

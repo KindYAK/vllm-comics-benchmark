@@ -1,4 +1,5 @@
-"""OpenRouter requests: one request body for sync, flex and batch, and turning a response into a result record."""
+"""OpenRouter requests (one request body for sync, flex and batch), and turning a response into a
+result record; Claude API responses arrive here converted by anthropic_api.as_response."""
 from __future__ import annotations
 
 import asyncio
@@ -74,7 +75,8 @@ def make_record(model: Model, effort: str | None, mode: str, comic: Comic, resp:
     shown = shown_order(comic.comic_id, comic.n)
     rec = {
         "comic_id": comic.comic_id, "n": comic.n, "shown": shown,
-        "model": model.key, "model_id": model.id, "effort": effort, "mode": mode,
+        "model": model.key, "model_id": model.api_id or model.id, "api": model.api,
+        "effort": effort, "mode": mode,
         "attempt": attempt, "max_tokens": max_tokens, "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "failed": True, "fail_reason": error, "answer": None, "predicted": None,
         "loss": None, "exact": None, "text": None, "finish_reason": None, "provider": None,
@@ -99,7 +101,8 @@ def make_record(model: Model, effort: str | None, mode: str, comic: Comic, resp:
     try:
         answer = parse_answer(rec["text"], comic.n)
     except ParseError as e:
-        reason = "truncated" if rec["finish_reason"] == "length" else f"parse: {e}"
+        fr = rec["finish_reason"]
+        reason = "truncated" if fr == "length" else "refusal" if fr == "refusal" else f"parse: {e}"
         rec["fail_reason"] = reason
         return rec
     predicted = [shown[a - 1] for a in answer]

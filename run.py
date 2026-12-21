@@ -1,13 +1,14 @@
 #!/usr/bin/env python
-"""Run models on comics through OpenRouter.
+"""Run models on comics: Claude models on the Claude API, the rest through OpenRouter.
 
 Examples:
-  python run.py --model role:core --limit 8 --mode nobatch   # smoke test
+  python run.py --model role:core --limit 5 --mode nobatch   # smoke test, synchronous
   python run.py --model role:screen                           # screeners on all 1794 comics (screen effort)
   python run.py --model role:core --subset subsets/core.json  # one point per model
   python run.py --model role:sweep --effort sweep --subset subsets/frontier.json
   python run.py --model claude-opus-5.5 --dry-run             # cost estimate only
   python run.py --collect                                     # read finished batches
+  python run.py --model role:core --budget 175               # refuse if all runs together would pass $175
 
 Results go to results/raw/<model>__<effort>.jsonl, one line per attempt. Re-running the
 same command resumes: comics that already have an answer (or 3 failed attempts) are skipped.
@@ -26,12 +27,12 @@ from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 
-from bench import batch, registry
+from bench import anthropic_api, batch, registry
 from bench.client import (API, MAX_TOKENS, build_body, headers, image_refs_inline, image_refs_urls,
                           make_record, post_chat)
 from bench.data import Comic, load_comics, load_panel_urls, shown_order
 from bench.estimate import calibrate, comic_cost
-from bench.results import MAX_ATTEMPTS, RAW, results_path_for
+from bench.results import MAX_ATTEMPTS, RAW, read_jsonl, result_files, results_path_for
 
 ROOT = Path(__file__).resolve().parent
 log = logging.getLogger("bench")
@@ -126,6 +127,13 @@ def pending_ids(key: str, effort: str | None) -> set[str]:
     return ids
 
 
+def committed() -> tuple[float, float]:
+    """Money already spent (all result files) and estimated for batches not collected yet."""
+    spent = sum(r.get("cost_paid") or 0.0 for f in result_files() for r in read_jsonl(f))
+    pending = sum(s.get("est") or 0.0 for _, s in batch.pending_states())
+    return spent, pending
+
+
 def balance() -> float | None:
     try:
         r = httpx.get(f"{API}/credits", headers=headers(), timeout=30)
@@ -152,10 +160,13 @@ async def run_sync(model, effort, mode, todo, records, path, args, ledger: dict)
             recs = records.get(comic.comic_id, [])
             cap = next_max_tokens(effort, recs)
             shown = shown_order(comic.comic_id, comic.n)
-            m = model if mode == model.mode else _with_mode(model, mode)
-            body = build_body(m, effort, comic, image_refs_inline(comic, shown), max_tokens=cap)
             try:
-                resp = await post_chat(http, body)
+                if ac is not None:
+                    resp = await anthropic_api.acall(ac, anthropic_api.build_params(model, effort, comic, cap))
+                else:
+                    m = model if mode == model.mode else _with_mode(model, mode)
+                    body = build_body(m, effort, comic, image_refs_inline(comic, shown), max_tokens=cap)
+                    resp = await post_chat(http, body)
                 rec = make_record(model, effort, mode, comic, resp, attempt=len(recs) + 1, max_tokens=cap)
             except RuntimeError as e:
                 rec = make_record(model, effort, mode, comic, None, error=str(e)[:300],
@@ -171,8 +182,13 @@ async def run_sync(model, effort, mode, todo, records, path, args, ledger: dict)
                 log.warning("max cost $%.2f reached, stopping", args.max_cost)
                 stop.set()
 
-    async with httpx.AsyncClient(timeout=httpx.Timeout(900, connect=30)) as http:
-        await asyncio.gather(*(one(http, c) for c in todo))
+    ac = anthropic_api.new_async_client() if model.api == "anthropic" else None
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(900, connect=30)) as http:
+            await asyncio.gather(*(one(http, c) for c in todo))
+    finally:
+        if ac is not None:
+            await ac.close()
     return spent
 
 
@@ -183,47 +199,85 @@ def _with_mode(model, mode):
 # ---------------------------------------------------------------- batch
 
 def submit_batches(model, effort, todo, records, args, measured) -> list[str]:
-    urls = load_panel_urls()
-    ids = []
-    for start in range(0, len(todo), args.batch_size):
-        chunk = todo[start:start + args.batch_size]
-        reqs, meta = [], {}
-        for comic in chunk:
-            recs = records.get(comic.comic_id, [])
-            cap = next_max_tokens(effort, recs)
+    """Submit in batches of at most --batch-size requests (and, on the Claude API, ~120 MB)."""
+    claude = model.api == "anthropic"
+    urls = None if claude else load_panel_urls()
+    ids: list[str] = []
+    chunk: list[tuple[str, dict]] = []
+    meta: dict = {}
+    size, est = 0, 0.0
+
+    def flush():
+        nonlocal chunk, meta, size, est
+        if not chunk:
+            return
+        b = anthropic_api.submit(chunk) if claude else batch.submit(model, chunk)
+        state = {"batch_id": b["id"], "api": model.api, "model": model.key, "model_id": model.api_id or model.id,
+                 "effort": effort, "custom_ids": meta, "status": b.get("status"), "collected": False,
+                 "est": round(est, 4)}
+        batch.save_state(state)
+        ids.append(b["id"])
+        log.info("submitted %s: %s %s, %d requests, est $%.2f", b["id"], model.key, effort, len(chunk), est)
+        chunk, meta, size, est = [], {}, 0, 0.0
+
+    for comic in todo:
+        recs = records.get(comic.comic_id, [])
+        cap = next_max_tokens(effort, recs)
+        if claude:
+            body = anthropic_api.build_params(model, effort, comic, cap)
+        else:
             shown = shown_order(comic.comic_id, comic.n)
             body = build_body(model, effort, comic, image_refs_urls(comic, shown, urls),
                               max_tokens=cap, for_batch=True)
-            cid = str(comic.number)
-            reqs.append((cid, body))
-            meta[cid] = [comic.comic_id, len(recs) + 1, cap]
-        b = batch.submit(model, reqs)
-        state = {"batch_id": b["id"], "model": model.key, "model_id": model.id, "effort": effort,
-                 "custom_ids": meta, "status": b.get("status"), "collected": False}
-        batch.save_state(state)
-        ids.append(b["id"])
-        log.info("submitted %s: %s, %d requests", b["id"], model.key, len(reqs))
+        nbytes = len(json.dumps(body))
+        if chunk and (len(chunk) >= args.batch_size or size + nbytes > anthropic_api.MAX_BATCH_BYTES):
+            flush()
+        cid = str(comic.number)
+        chunk.append((cid, body))
+        meta[cid] = [comic.comic_id, len(recs) + 1, cap]
+        size += nbytes
+        est += comic_cost(model, effort, comic, model.paid, measured)
+    flush()
     return ids
 
 
 def collect(wait: bool) -> None:
     comics = {c.comic_id: c for c in load_comics()}
     for path, s in batch.pending_states():
-        b = batch.wait(s["batch_id"], log=log.info) if wait else batch.get(s["batch_id"])
-        if b["status"] not in batch.FINAL:
+        claude = s.get("api") == "anthropic"
+        api = anthropic_api if claude else batch
+        b = api.wait(s["batch_id"], log=log.info) if wait else api.get(s["batch_id"])
+        if b["status"] not in api.FINAL:
             log.info("%s (%s %s) still %s", s["batch_id"], s["model"], s["effort"], b["status"])
             continue
         model = registry.get(s["model"])
-        rows = batch.results(s["batch_id"]) if b["status"] in ("completed", "cancelled") else []
+        if claude:
+            rows = api.results(s["batch_id"])
+        else:
+            rows = batch.results(s["batch_id"]) if b["status"] in ("completed", "cancelled") else []
         seen = set()
         out = results_path(s["model"], s["effort"])
-        n_ok = 0
+        n_ok, spent = 0, 0.0
         for row in rows:
             cid = row["custom_id"]
             if cid not in s["custom_ids"]:
                 continue
             seen.add(cid)
             comic_id, attempt, cap = s["custom_ids"][cid]
+            if claude:
+                res = row.get("result") or {}
+                if res.get("type") == "succeeded":
+                    rec = make_record(model, s["effort"], "batch", comics[comic_id],
+                                      anthropic_api.as_response(res["message"]), attempt=attempt, max_tokens=cap)
+                else:
+                    err = res.get("error") or {}
+                    rec = make_record(model, s["effort"], "batch", comics[comic_id], None,
+                                      error=f"batch {res.get('type')}: {json.dumps(err)[:300]}",
+                                      attempt=attempt, max_tokens=cap)
+                n_ok += not rec["failed"]
+                spent += rec["cost_paid"]
+                append(out, rec)
+                continue
             resp = row.get("response") or {}
             if row.get("error") or resp.get("status_code") != 200:
                 err = row.get("error") or {"status_code": resp.get("status_code")}
@@ -239,7 +293,7 @@ def collect(wait: bool) -> None:
                 append(out, make_record(model, s["effort"], "batch", comics[comic_id], None,
                                         error=f"batch {b['status']}: no result", attempt=attempt,
                                         max_tokens=cap))
-        cost = (b.get("usage") or {}).get("cost")
+        cost = round(spent, 4) if claude else (b.get("usage") or {}).get("cost")
         log.info("collected %s: %s %s, %d/%d ok, batch cost %s", s["batch_id"], s["model"], s["effort"],
                  n_ok, len(s["custom_ids"]), cost)
         s.update(collected=True, status=b["status"], cost=cost)
@@ -260,6 +314,9 @@ def main() -> None:
                     help="override the model's mode; nobatch runs batch models synchronously (smoke tests)")
     ap.add_argument("--max-cost", type=float, default=None,
                     help="refuse/stop when estimated (batch) or spent (sync) cost of this call exceeds it")
+    ap.add_argument("--budget", type=float, default=None,
+                    help="refuse if money spent by all runs so far + uncollected batches + this call's "
+                         "estimate would exceed it (USD)")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--batch-size", type=int, default=200)
     ap.add_argument("--dry-run", action="store_true", help="print the plan and cost estimate, send nothing")
@@ -301,13 +358,20 @@ def main() -> None:
     for model, effort, mode, todo, *_rest, est in plan:
         print(f"{model.key:24} {str(effort):7} {mode:6} {len(todo):5} {est:8.2f}")
     print(f"{'total':45} {total:8.2f}")
+    spent, pending = committed()
+    print(f"spent so far ${spent:.2f}, uncollected batches ~${pending:.2f}, this call ~${total:.2f}"
+          f" -> ${spent + pending + total:.2f}")
     if args.dry_run:
         return
-    bal = balance()
-    if bal is not None:
-        print(f"OpenRouter balance: ${bal:.2f}")
+    if any(m.api == "openrouter" for m, *_ in plan):
+        bal = balance()
+        if bal is not None:
+            print(f"OpenRouter balance: ${bal:.2f}")
     if args.max_cost is not None and total > args.max_cost:
         raise SystemExit(f"estimated ${total:.2f} is above --max-cost ${args.max_cost:.2f}")
+    if args.budget is not None and spent + pending + total > args.budget:
+        raise SystemExit(f"spent ${spent:.2f} + pending ~${pending:.2f} + this call ~${total:.2f}"
+                         f" is above --budget ${args.budget:.2f}")
 
     submitted = False
     ledger = {"spent": 0.0}

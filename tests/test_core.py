@@ -2,7 +2,7 @@ from collections import Counter
 
 import pytest
 
-from bench import registry
+from bench import anthropic_api, registry
 from bench.client import build_body, make_record
 from bench.data import Comic, load_comics, shown_order
 from bench.metrics import item_loss, stratified_mean
@@ -110,3 +110,61 @@ def test_registry_defaults():
 def test_dataset_present():
     comics = load_comics()
     assert len(comics) == 1794 and sum(c.n for c in comics) == 7305
+
+
+def test_claude_params():
+    comic = next(c for c in load_comics() if c.n == 3)
+    shown = shown_order(comic.comic_id, comic.n)
+    p = anthropic_api.build_params(registry.get("claude-opus-4.8"), "medium", comic, 10000)
+    assert p["model"] == "claude-opus-4-8" and p["max_tokens"] == 10000
+    # Opus 4.8 runs without thinking unless it is asked for
+    assert p["thinking"] == {"type": "adaptive"} and p["output_config"] == {"effort": "medium"}
+    assert "temperature" not in p and "fallbacks" not in p
+    blocks = p["messages"][0]["content"]
+    texts = [b["text"] for b in blocks if b["type"] == "text"]
+    assert texts == [c["text"] for c in build_content(["u"] * comic.n) if c["type"] == "text"]
+    images = [b for b in blocks if b["type"] == "image"]
+    assert len(images) == comic.n and images[0]["source"]["media_type"] == "image/jpeg"
+    assert images[0] == anthropic_api.image_block(comic.panels[shown[0]])  # shown order, not true order
+    haiku = anthropic_api.build_params(registry.get("claude-haiku-4.5"), None, comic, 4000)
+    assert "thinking" not in haiku and "output_config" not in haiku and haiku["model"] == "claude-haiku-4-5"
+
+
+def test_claude_response_to_record():
+    comic = Comic("736-Cemetery.jpg", 736, tuple(f"p{i}" for i in range(4)))
+    shown = shown_order(comic.comic_id, 4)
+    answer = ", ".join(str(shown.index(t) + 1) for t in range(4))
+    msg = {"content": [{"type": "thinking", "thinking": ""},
+                       {"type": "text", "text": f"Panel 1 ...\nThe correct order of the panels is: {answer}"}],
+           "stop_reason": "end_turn",
+           "usage": {"input_tokens": 2000, "output_tokens": 3000, "cache_read_input_tokens": 0,
+                     "output_tokens_details": {"thinking_tokens": 2500}, "service_tier": "batch"}}
+    opus = registry.get("claude-opus-5.5")
+    rec = make_record(opus, "medium", "batch", comic, anthropic_api.as_response(msg))
+    assert not rec["failed"] and rec["loss"] == 0 and rec["reasoning_tokens"] == 2500
+    assert rec["cost_paid"] == pytest.approx((2000 * 2 + 3000 * 10) / 1e6)   # batch: half price
+    assert rec["cost_std"] == pytest.approx((2000 * 4 + 3000 * 20) / 1e6)
+    assert rec["model_id"] == "claude-opus-5-5" and rec["api"] == "anthropic"
+    cut = dict(msg, stop_reason="max_tokens", content=[{"type": "text", "text": "Panel 1 shows"}])
+    assert make_record(opus, "medium", "batch", comic, anthropic_api.as_response(cut))["fail_reason"] == "truncated"
+    refused = dict(msg, stop_reason="refusal", content=[], stop_details={"type": "refusal", "category": None})
+    assert make_record(opus, "medium", "batch", comic, anthropic_api.as_response(refused))["fail_reason"] == "refusal"
+
+
+def test_plan_is_claude_only():
+    plan = [m for m in registry.MODELS if m.role != "extra"]
+    assert {m.api for m in plan} == {"anthropic"} and len(plan) == 9
+    assert all(m.api_id and m.paid == (m.std[0] / 2, m.std[1] / 2) for m in plan)
+    assert {m.key for m in registry.SCREENERS} == {"claude-haiku-5.5", "claude-sonnet-5.5"}
+    assert {m.key for m in registry.MODELS if m.sweep} == {
+        "claude-haiku-5.5", "claude-sonnet-5.5", "claude-opus-5.5", "claude-fable-5.2"}
+
+
+def test_aggregate_keeps_only_the_planned_sample():
+    from aggregate import planned_comics
+    core, front = {"a", "b", "c"}, {"a"}
+    assert planned_comics(registry.get("claude-haiku-5.5"), "medium", core, front) is None  # screener: all
+    assert planned_comics(registry.get("claude-sonnet-5.5"), "low", core, front) is None
+    assert planned_comics(registry.get("claude-opus-5.5"), "medium", core, front) == core
+    assert planned_comics(registry.get("claude-opus-5.5"), "max", core, front) == front
+    assert planned_comics(registry.get("claude-haiku-4.5"), None, core, front) == core

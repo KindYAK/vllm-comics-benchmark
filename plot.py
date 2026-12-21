@@ -96,8 +96,13 @@ def draw(rows: list[dict], out: Path, title: str) -> None:
     ylo = min(ys + ([rnd["quality"]] if rnd else [])) - 0.04
     ylim = (max(0, ylo), min(1.0, max(ys) + 0.05))
 
-    fig, axes = plt.subplots(1, 3, figsize=(16, 6.2), sharex=True, sharey=True)
-    for ax, (panel, lines) in zip(axes, PANELS):
+    # only the panels that have results (a Claude-only run draws one panel)
+    panels = [(p, lines) for p, lines in PANELS
+              if any(r["line"] in lines or (not lines and r["line"] in OTHERS) for r in models)]
+    fig, axes = plt.subplots(1, len(panels), figsize=(5.4 * len(panels) + 0.6, 6.2), sharex=True, sharey=True,
+                             squeeze=False)
+    axes = axes[0]
+    for ax, (panel, lines) in zip(axes, panels):
         ax.set_xscale("log")
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
         ax.grid(True, which="major", color=GRID, linewidth=0.8)

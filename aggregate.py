@@ -2,8 +2,10 @@
 """Summarise all result files into results/summary.csv and print a table.
 
 Scores are full-dataset estimates: comics are weighted by their stratum (subsets/core.json),
-so a model run on the 300-comic subset and a screener run on all 1794 comics are on the same
-scale. quality = 1 - loss. cost_per_1k is the list-price cost of 1000 comics drawn like the
+so a model run on the 350-comic subset and a screener run on all 1794 comics are on the same
+scale. Each (model, effort) counts only the comics of its own sample: all comics for a screening
+run, subsets/core.json for the default effort, subsets/frontier.json for the other efforts.
+Answers outside that sample (the smoke test, ad-hoc runs) are not a random draw and are left out. quality = 1 - loss. cost_per_1k is the list-price cost of 1000 comics drawn like the
 full dataset (retries included), the x axis of the chart.
 """
 from __future__ import annotations
@@ -31,14 +33,31 @@ def load_strata():
     return doc["stratum_of"], {h: v["N"] for h, v in doc["strata"].items()}
 
 
+def subset_ids(name: str) -> set[str] | None:
+    path = ROOT / "subsets" / f"{name}.json"
+    if not path.exists():
+        return None
+    return {it["comic_id"] for it in json.loads(path.read_text(encoding="utf-8"))["items"]}
+
+
+def planned_comics(model, effort, core, frontier) -> set[str] | None:
+    """The sample this (model, effort) belongs to; None = all comics."""
+    if model is None or (model.screen and model.screen == effort):
+        return None
+    return core if effort == model.default_effort else frontier
+
+
 def summarise() -> list[dict]:
     comics = {c.comic_id: c for c in load_comics()}
     stratum_of, sizes = load_strata()
+    core, frontier = subset_ids("core"), subset_ids("frontier")
     rows = []
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
-        recs = [r for cid, r in final_records(path).items() if cid in comics]
+        allowed = planned_comics(model, effort, core, frontier)
+        recs = [r for cid, r in final_records(path).items()
+                if cid in comics and (allowed is None or cid in allowed)]
         if not recs:
             continue
         if stratum_of:
