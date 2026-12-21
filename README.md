@@ -70,34 +70,36 @@ gives those paired differences.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-sweep-dark.png">
-  <img alt="Quality at efforts low, medium, high, xhigh and max for Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2. Every model gains from medium to high; above high the changes are within the error bars, and max costs 3 to 12 times xhigh" src="docs/img/results-sweep-light.png">
+  <img alt="Quality at efforts low, medium, high, xhigh and max for Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2. Fable gains 0.04 from medium to xhigh and Sonnet 0.025; Opus and Haiku stay within the error bars; max is no better than xhigh and costs 2.5 to 12 times as much" src="docs/img/results-sweep-light.png">
 </picture>
 
-The four Claude 5.5 models also ran at every effort level on 200 comics weighted towards hard ones.
-Each point there is the model's all-comics score at `medium` plus its paired difference to
-`medium` on those 200 comics, so the luck of the subset cancels out.
+The four Claude 5.5 models also ran at every effort level on 600 comics weighted towards hard
+ones; `max`, by far the most expensive level, ran on the first 200 of them (Haiku on all 600). A
+point there is the model's all-comics score at `medium` plus its paired difference to `medium` on
+the sweep comics, so the luck of the subset cancels out; `max` is chained the same way to `xhigh`.
 
 | Model | low | medium | high | xhigh | max |
 |---|---|---|---|---|---|
-| Haiku 5.5 | 0.639 · $0.40 | 0.648 · $0.51 | 0.658 · $0.58 | 0.666 · $0.94 | **0.673** · $11.1 |
-| Sonnet 5.5 | 0.700 · $4.57 | 0.702 · $4.65 | 0.722 · $4.85 | **0.733** · $8.86 | 0.706 · $99.6 |
-| Opus 5.5 | 0.747 · $9.82 | 0.734 · $12.3 | 0.761 · $13.1 | 0.757 · $16.0 | **0.768** · $79.1 |
-| Fable 5.2 | 0.874 · $19.6 | 0.863 · $21.7 | 0.892 · $26.9 | **0.908** · $34.0 | 0.894 · $101 |
+| Haiku 5.5 | 0.642 · $0.41 | 0.648 · $0.51 | 0.652 · $0.59 | **0.662** · $0.96 | 0.653 · $11.0 |
+| Sonnet 5.5 | 0.700 · $4.57 | 0.702 · $4.65 | 0.713 · $4.97 | **0.727** · $9.30 | 0.701 · $99.6 |
+| Opus 5.5 | 0.725 · $9.88 | 0.734 · $12.3 | 0.739 · $13.3 | 0.742 · $16.4 | **0.753** · $79.0 |
+| Fable 5.2 | 0.869 · $20.0 | 0.863 · $21.7 | 0.886 · $28.4 | **0.903** · $40.5 | 0.890 · $101 |
 
 Quality · list price of 1000 comics; bold is the best level of each model.
 
-- **`high` is worth it.** It adds 0.01–0.03 over `medium` for every model (beyond doubt for Opus
-  and Fable, +0.027 ± 0.012 and +0.029 ± 0.012) and costs 4–24% more.
-- **Above `high`, nothing is clearly better.** `xhigh` is best for Sonnet and Fable and `max` for
-  Haiku and Opus, but no step above `high` is larger than two standard errors.
-- **`max` is a bad deal here.** It costs 3–12× as much as `xhigh`, and long reasoning runs into the
-  64k-token output cap: 23% of Haiku's and 14% of Sonnet's answers are cut off and count as random
-  guesses, which is why Sonnet scores lower at `max` than at `xhigh`.
-- **`low` is about as good as `medium`**: Opus 5.5 and Fable 5.2 even score slightly higher at `low`,
-  within the noise.
-- **Best buys:** Fable 5.2 beats every other model at every effort, even at `low`; its sweet spot is
-  `high` (0.892 for $27 per 1000 comics). At the cheap end, Haiku 5.5 at `medium` scores 0.648 for
-  $0.51.
+- **Only Fable 5.2 clearly profits from thinking longer.** From `medium` to `xhigh` it gains
+  0.040 ± 0.009, and each step counts on its own (`high` +0.023 ± 0.006, `xhigh` +0.017 ± 0.007).
+- **Sonnet 5.5 gains 0.025 ± 0.009 at `xhigh`** for twice the price of `medium`, which brings it
+  level with Sonnet 4.6 and Opus 5.5 at `medium` for less money.
+- **Opus 5.5 and Haiku 5.5 barely move.** From `medium` to `xhigh` Opus gains 0.008 ± 0.007 and
+  Haiku 0.014 ± 0.012; `low` is within 0.01 of `medium` for every model.
+- **`max` is a bad deal here.** It costs 2.5–12× as much as `xhigh` and is not clearly better for
+  any model (Opus: +0.011 ± 0.007). Long reasoning also runs into the 64k-token output cap: 22% of
+  Haiku's and 14% of Sonnet's answers are cut off and count as random guesses, which is why both
+  score lower at `max` than at `xhigh`.
+- **Best buys:** Fable 5.2 beats every other model at every effort, even at `low` (0.869 for $20
+  per 1000 comics); its best level is `xhigh` (0.903 for $41). At the cheap end, Haiku 5.5 at
+  `medium` scores 0.648 for $0.51.
 
 ## How it works
 

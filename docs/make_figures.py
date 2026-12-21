@@ -264,10 +264,10 @@ def results_sweep(t, mode, rows):
         ax.set_title(ps[0]["tier"], loc="left", fontsize=12, fontweight="bold", color=t["text"])
     axes[0].set_ylabel("quality = 1 − loss")
     fig.supxlabel(f"reasoning effort, with the cost of 1000 comics at list price · every panel spans {span:.2f}"
-                  " in quality · bars: ±2 standard errors (of the difference to medium, for the hollow points)",
+                  " in quality · bars: ±2 standard errors (for hollow points, of the difference to medium)",
                   fontsize=9.5, color=t["text2"])
     fig.suptitle("Reasoning effort, low to max (filled: all 1794 comics; hollow: estimated from the"
-                 " 200-comic sweep subset)", x=0.01, ha="left", fontsize=13, fontweight="bold", color=t["text"])
+                 " 600-comic sweep subset; max from its first 200, Haiku all 600)", x=0.01, ha="left", fontsize=13, fontweight="bold", color=t["text"])
     fig.tight_layout()
     fig.savefig(OUT / f"results-sweep-{mode}.png", dpi=130, facecolor=t["bg"])
     plt.close(fig)

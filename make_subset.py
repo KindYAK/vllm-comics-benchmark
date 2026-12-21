@@ -17,17 +17,19 @@
    (the --min first comics of every stratum, then Sainte-Lague by weight), and each stratum
    gives its comics in a fixed random order. A subset of size k is the first k comics of that
    ranking, so the frontier subset is part of core, and a bigger core contains a smaller one.
-   To top up a model later, rebuild with a bigger --k (same screening results and options)
-   and run it on the new core.json: run.py skips the comics it already has.
+   To top up a model later, rebuild with a bigger --k or --frontier-k and --freeze the
+   published core.json, and run it on the new subset: run.py skips the comics it already has.
+   --freeze reuses that file's strata and ranking; without it, retries that changed a few
+   losses since can move a comic to another stratum and break the nesting.
 
 Writes subsets/core.json (one point per model; by default every comic) and subsets/frontier.json
 (a stratified sub-sample of core, for the reasoning sweep), and subsets/suspicious.json: comics where the
 two strongest screeners (or all but one screener) agree on the same wrong order, which often
 means the panel cut or its reading order is wrong. Check those by eye.
 
-  python make_subset.py                       # core = all comics, frontier = 200 (the current plan)
+  python make_subset.py --frontier-k 200      # core = all comics, frontier = 200 (the first run)
+  python make_subset.py --freeze subsets/core.json --frontier-k 600   # the top-up: contains those 200
   python make_subset.py --k 350 --frontier-k 120
-  python make_subset.py --k 600 --out subsets/k600  # a top-up: contains the 350 above
   python make_subset.py --legacy          # planning only: 2024 GPT-4o runs as the difficulty proxy
 """
 from __future__ import annotations
@@ -111,7 +113,7 @@ def rank_comics(members: dict[str, list[str]], weights: dict[str, float], minimu
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--k", type=int, default=None, help="size of the core subset (default: all comics)")
-    ap.add_argument("--frontier-k", type=int, default=200, help="size of the frontier subset (part of core)")
+    ap.add_argument("--frontier-k", type=int, default=600, help="size of the frontier subset (part of core)")
     ap.add_argument("--base", type=float, default=0.3, help="sampling weight of a stratum is N_h*(base+difficulty)")
     ap.add_argument("--min", type=int, default=3, help="comics every stratum gives first (so every subset of "
                     "at least 18 x min comics has that many per stratum)")
@@ -122,6 +124,10 @@ def main() -> None:
     ap.add_argument("--legacy", action="store_true", help="use the 2024 runs as a difficulty proxy (planning)")
     ap.add_argument("--exclude-suspicious", action="store_true")
     ap.add_argument("--out", default="subsets")
+    ap.add_argument("--freeze", metavar="CORE_JSON",
+                    help="reuse the strata, difficulty and ranking of an earlier core.json (all comics) instead "
+                         "of recomputing them, so a bigger --frontier-k keeps every comic already run even if "
+                         "retries have since changed a few losses")
     args = ap.parse_args()
     if args.k is not None and args.frontier_k > args.k:
         raise SystemExit("--frontier-k must not exceed --k: the frontier subset is part of core")
@@ -167,6 +173,18 @@ def main() -> None:
     for cid, h in stratum_of.items():
         members[h].append(cid)
     ranked = rank_comics(members, weight, args.min, args.seed)
+    if args.freeze:
+        frozen = json.loads(Path(args.freeze).read_text(encoding="utf-8"))
+        if len(frozen["items"]) != len(frozen["stratum_of"]):
+            raise SystemExit(f"{args.freeze} must rank every comic (a core subset of all comics)")
+        for key in ("base", "min", "seed", "exclude_suspicious"):
+            setattr(args, key, frozen[key])
+        screeners = frozen["screeners"]
+        stratum_of = frozen["stratum_of"]
+        sizes = Counter({h: v["N"] for h, v in frozen["strata"].items()})
+        mean_d = {h: v["mean_difficulty"] for h, v in frozen["strata"].items()}
+        difficulty = {i["comic_id"]: i["difficulty"] for i in frozen["items"]}
+        ranked = [(i["stratum"], i["comic_id"]) for i in sorted(frozen["items"], key=lambda i: i["rank"])]
     core, front = defaultdict(list), defaultdict(list)
     for i, (h, cid) in enumerate(ranked[:args.k or len(ranked)]):
         core[h].append(cid)
