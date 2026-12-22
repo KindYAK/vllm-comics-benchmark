@@ -114,7 +114,7 @@ setting and in its default mode otherwise. All but Qwen4 Max and the two Seed mo
 
 | Model | Lab | Quality ± SE | Exact order | $ per 1000 comics | Reasoning tokens | Comics |
 |---|---|---|---|---|---|---|
-| Hunyuan HY4 | Tencent | 0.758 ± 0.026 | 55% | $12.1 | 8,970 | 199 |
+| Hunyuan HY4 | Tencent | 0.759 ± 0.026 | 55% | $12.2 | 8,975 | 200 |
 | MiniMax M4 | MiniMax | 0.756 ± 0.018 | 53% | $16.6 | 3,429 | 200 |
 | Seed 2.1 Turbo | ByteDance | 0.753 ± 0.022 | 57% | $27.1 | 8,390 | 200 |
 | Qwen4 Max | Alibaba | 0.750 ± 0.011 | 54% | $4.39 | 545 | 600 |
