@@ -1,8 +1,9 @@
 """Models to benchmark.
 
 The current plan runs Claude models only, on the Claude API directly (api="anthropic", paid
-by the Claude API credits of a claude.ai plan). The other models stay here as role="extra":
-they run through OpenRouter (api="openrouter", listed there on 2026-12-04).
+by the Claude API credits of a claude.ai plan). Chinese and open-weight models run through
+OpenRouter as role="open" (one point each, no sweep; listed and priced there on 2026-12-22).
+The other models stay here as role="extra" (OpenRouter, listed there on 2026-12-04).
 
 Prices are USD per 1M tokens: `std` is the regular price (what the cost axis of the
 chart uses, so models are compared at list price), `paid` is what the chosen `mode`
@@ -17,6 +18,8 @@ mode:
 role:
   core     - one point per model on the core subset, at the default effort
   frontier - core + a reasoning-effort sweep on the frontier subset
+  open     - Chinese and open-weight models: one point each at the default effort, on all comics
+             or on a prefix of the sweep ranking (aggregate.py picks the largest prefix answered)
   extra    - optional models, outside the plan; run with --model role:extra
 
 screen: if set, the model also runs on *all* comics at this effort and its errors define comic
@@ -56,6 +59,8 @@ class Model:
     default: str | None = field(default=None)
     api: str = "openrouter"         # "anthropic": the Claude API directly (bench/anthropic_api.py)
     api_id: str | None = None       # model ID on that API (the Claude API's own IDs)
+    max_tokens: int | None = None   # first output cap, for models that overrun the effort's usual one
+    routing: dict | None = field(default=None, hash=False)  # OpenRouter `provider` preferences (sync mode)
 
     @property
     def default_effort(self) -> str | None:
@@ -72,6 +77,18 @@ A5 = ("low", "medium", "high", "xhigh", "max")
 A4 = ("low", "medium", "high", "max")
 
 FULL = ("low", "high", "xhigh", "max")  # a full sweep: every effort besides the default
+PLAN_ROLES = ("core", "frontier")       # the Claude plan: these define difficulty and the main chart
+LMH = ("low", "medium", "high")         # OpenRouter reasoning effort, sent as medium by default
+
+
+# Cheapest provider first, but no 4-bit quantizations: they could cost the model quality.
+OPEN_ROUTING = {"sort": "price", "quantizations": ["fp8", "fp16", "bf16", "fp32", "unknown"]}
+
+
+def open_model(key, model_id, line, tier, rank, price, efforts, max_tokens, routing=OPEN_ROUTING) -> Model:
+    """A Chinese or open-weight model on OpenRouter: synchronous, list price, one point."""
+    return Model(key, model_id, line, tier, rank, "sync", None, price, price, efforts, role="open",
+                 max_tokens=max_tokens, routing=routing)
 
 
 def claude(key, api_id, line, tier, rank, std, efforts=A5, **kw) -> Model:
@@ -122,6 +139,39 @@ MODELS: list[Model] = [
           "batch", "xai", (2, 6), (1.6, 4.8), ("low", "medium", "high", "xhigh"), role="extra"),
     Model("deepseek-v4.1-flash", "deepseek/deepseek-v4.1-flash", "DeepSeek", "V4.1 Flash", 2,
           "flex", "deepinfra", (0.14, 0.42), (0.112, 0.336), ("low", "high", "max"), role="extra"),
+] + [
+    # --- Chinese and open-weight models (role="open"): one point each, synchronous, list price.
+    # effort models get reasoning effort medium; the others run in their own default mode.
+    open_model(*row) for row in (
+        # key, OpenRouter id, line (lab), tier, rank, (in, out) $/M, effort support, max_tokens[, routing]
+        ("qwen4-max", "qwen/qwen4-max", "Qwen", "Qwen4 Max", 4, (1.425, 4.275), LMH, None),
+        ("qwen3.8-27b", "qwen/qwen3.8-27b", "Qwen", "Qwen3.8 27B", 2, (0.06, 1.96), LMH, None),
+        ("qwen4-35b-a3b", "qwen/qwen4-35b-a3b", "Qwen", "Qwen4 35B-A3B", 1, (0.02, 0.15), LMH, None),
+        ("kimi-k3.1-pro", "moonshotai/kimi-k3.1-pro", "Kimi", "Kimi K3.1 Pro", 4, (0.23, 8.991), LMH, None),
+        ("glm-5.4", "z-ai/glm-5.4", "GLM", "GLM-5.4", 4, (1.4, 4.4), LMH, None),
+        ("glm-5.3-flash", "z-ai/glm-5.3-flash", "GLM", "GLM-5.3 Flash", 1, (0.11, 0.6), LMH, None),
+        ("deepseek-v4.1-flash-1214", "deepseek/deepseek-v4.1-flash-1214", "DeepSeek", "DeepSeek V4.1 Flash",
+         2, (0.034, 0.46), LMH, None),
+        ("minimax-m4", "minimax/minimax-m4", "MiniMax", "MiniMax M4", 4, (0.8, 3.1), LMH, None),
+        ("minimax-m3.1-flash", "minimax/minimax-m3.1-flash", "MiniMax", "MiniMax M3.1 Flash", 1,
+         (0.15, 0.6), LMH, None),
+        ("seed-2.1-turbo", "bytedance-seed/seed-2-1-turbo", "Seed", "Seed 2.1 Turbo", 4, (0.5, 2.5), (), 32000),
+        ("seed-2.0-mini", "bytedance-seed/seed-2.0-mini", "Seed", "Seed 2.0 Mini", 1, (0.1, 0.4), LMH, None),
+        ("step-5", "stepfun/step-5", "Step", "Step-5", 4, (1.0, 2.7), LMH, None),
+        ("mimo-v2.6-pro", "xiaomi/mimo-v2.6-pro", "MiMo", "MiMo V2.6 Pro", 4, (0.435, 0.87), (), 32000),
+        # Tencent's own endpoint (fp4): the others charge twice the list price
+        ("hy4", "tencent/hy4", "Hunyuan", "Hunyuan HY4", 4, (0.417, 1.25), LMH, 32000, {"only": ["tencent"]}),
+        ("gemma-4-31b", "google/gemma-4-31b-it", "Gemma", "Gemma 4 31B", 2, (0.2, 0.4), (), 16000),
+        # the same model with reasoning switched on (its default is off)
+        ("gemma-4-31b-thinking", "google/gemma-4-31b-it", "Gemma", "Gemma 4 31B thinking", 2, (0.2, 0.4), LMH, None),
+        ("mistral-large-4", "mistralai/mistral-large-4-0", "Mistral", "Mistral Large 4", 4, (0.7, 2.1), LMH,
+         32000),
+        ("mistral-5-flash", "mistralai/mistral-5-flash", "Mistral", "Mistral 5 Flash", 2, (0.084, 0.24), LMH,
+         None),
+        ("nemotron-3.5-super-vl", "nvidia/nemotron-3.5-super-vl", "Nemotron", "Nemotron 3.5 Super VL", 2,
+         (0.15, 0.47), (), 16000),
+        ("llama-4-maverick", "meta-llama/llama-4-maverick", "Llama", "Llama 4 Maverick", 3, (0.35, 1.0), (), None),
+    )
 ]
 
 SCREENERS = [m for m in MODELS if m.screen]

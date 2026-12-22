@@ -7,6 +7,9 @@ scale. Each (model, effort) counts only the comics of its own sample: all comics
 run, subsets/core.json for the default effort, subsets/frontier.json for the other efforts.
 Answers outside that sample (the smoke test, ad-hoc runs) are not a random draw and are left out.
 
+Models outside the Claude plan (role="open") count on the largest prefix of the ranking they
+answered: all comics, or the first 600 or 200.
+
 Sweep points (efforts other than the default) are difference estimates: the model's default point
 on all comics plus the paired difference (this effort - default effort) on the sweep subset. Both
 efforts answer the same comics, so the subset's own luck cancels out; quality_raw keeps the plain
@@ -27,6 +30,7 @@ from bench.results import BUCKETS, final_records, panel_bucket, parse_name, rand
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "results" / "summary.csv"
 PAIRED = ROOT / "results" / "paired.csv"
+REFERENCES = ("deepseek-v4.1-flash-1214", "claude-opus-5", "claude-opus-5.5", "claude-haiku-5.5")
 EFFORT_ORDER = ["none", "low", "medium", "high", "xhigh", "max"]
 FIELDS = ["key", "line", "tier", "rank", "role", "effort", "mode", "n", "failed", "loss", "se", "quality",
           "quality_raw", "chained_to", "exact", "cost_per_1k", "paid_total", "reasoning_tokens", "coverage"] + [f"loss_{b}" for b in BUCKETS]
@@ -47,6 +51,32 @@ def subset_ids(name: str) -> set[str] | None:
     return {it["comic_id"] for it in json.loads(path.read_text(encoding="utf-8"))["items"]}
 
 
+def ranked_ids() -> list[str]:
+    """Every comic in the order of the nested ranking (subsets/core.json ranks all comics)."""
+    data = json.loads((ROOT / "subsets" / "core.json").read_text(encoding="utf-8"))
+    return [i["comic_id"] for i in sorted(data["items"], key=lambda i: i["rank"])]
+
+
+def prefix_sample(done: set[str], ranked: list[str], sizes=(600, 200), share: float = 0.98) -> set[str]:
+    """The largest prefix of the ranking a model has answered: all comics, or the first 600 or 200.
+
+    Models outside the Claude plan (role="open") run on all comics or on a prefix of the ranking;
+    a prefix is a stratified random sample, so the usual weights apply. Answers outside it (the
+    smoke test) are left out.
+    """
+    for k in (len(ranked), *sizes):
+        first = set(ranked[:k])
+        if len(first & done) >= share * len(first):
+            return first
+    return done
+
+
+def sample_for(model, effort, done, core, frontier, ranked) -> set[str] | None:
+    if model is not None and model.role == "open":
+        return prefix_sample(done, ranked)
+    return planned_comics(model, effort, core, frontier)
+
+
 def planned_comics(model, effort, core, frontier) -> set[str] | None:
     """The sample this (model, effort) belongs to; None = all comics."""
     if model is None or (model.screen and model.screen == effort):
@@ -58,13 +88,14 @@ def summarise() -> list[dict]:
     comics = {c.comic_id: c for c in load_comics()}
     stratum_of, sizes = load_strata()
     core, frontier = subset_ids("core"), subset_ids("frontier")
+    ranked = ranked_ids()
     rows, finals = [], {}
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
-        allowed = planned_comics(model, effort, core, frontier)
-        recs = [r for cid, r in final_records(path).items()
-                if cid in comics and (allowed is None or cid in allowed)]
+        fin = final_records(path)
+        allowed = sample_for(model, effort, set(fin), core, frontier, ranked)
+        recs = [r for cid, r in fin.items() if cid in comics and (allowed is None or cid in allowed)]
         finals[(key, effort or "none")] = {r["comic_id"]: r for r in recs}
         if not recs:
             continue
@@ -151,19 +182,21 @@ def summarise() -> list[dict]:
 def paired(rows: list[dict]) -> list[dict]:
     """Quality differences on the comics both runs answered, with a standard error.
 
-    Two kinds of pairs: neighbours in the ranking of the default-effort points, and neighbouring
-    effort levels of one model (on the sweep subset). Comics are shared, so the error is far
-    smaller than the two separate errors would suggest.
+    Three kinds of pairs: neighbours in the ranking of the Claude default-effort points, every
+    role="open" model against a few reference models, and neighbouring effort levels of one model
+    (on the sweep subset). Comics are shared, so the luck of a small sample cancels out.
     """
     stratum_of, sizes = load_strata()
     comics = {c.comic_id for c in load_comics()}
     core, frontier = subset_ids("core"), subset_ids("frontier")
+    ranked = ranked_ids()
     finals = {}
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
-        allowed = planned_comics(model, effort, core, frontier)
-        finals[(key, effort or "none")] = {cid: r for cid, r in final_records(path).items()
+        fin = final_records(path)
+        allowed = sample_for(model, effort, set(fin), core, frontier, ranked)
+        finals[(key, effort or "none")] = {cid: r for cid, r in fin.items()
                                            if cid in comics and (allowed is None or cid in allowed)}
     points = [r for r in rows if r["key"] != "random"]
     by_key = {}
@@ -172,7 +205,11 @@ def paired(rows: list[dict]) -> list[dict]:
     defaults = sorted((r for r in points if r["n"] > 50 and (registry.BY_KEY.get(r["key"]) is None or
                        (r["effort"] if r["effort"] != "none" else None) == registry.BY_KEY[r["key"]].default_effort)),
                       key=lambda r: -r["quality"])
-    pairs = [(a, b) for a, b in zip(defaults, defaults[1:])]
+    opens = [r for r in defaults if r["role"] == "open"]
+    plan = [r for r in defaults if r["role"] != "open"]
+    refs = [r for r in defaults if r["key"] in REFERENCES]
+    pairs = [(a, b) for a, b in zip(plan, plan[1:])]
+    pairs += [(a, b) for a in opens for b in refs if a is not b]
     for key, rs in by_key.items():
         rs = sorted(rs, key=lambda r: EFFORT_ORDER.index(r["effort"]) if r["effort"] in EFFORT_ORDER else 9)
         pairs += [(b, a) for a, b in zip(rs, rs[1:])]  # higher effort first

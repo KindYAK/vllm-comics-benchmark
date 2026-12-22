@@ -154,7 +154,7 @@ def test_claude_response_to_record():
 
 
 def test_plan_is_claude_only():
-    plan = [m for m in registry.MODELS if m.role != "extra"]
+    plan = [m for m in registry.MODELS if m.role in registry.PLAN_ROLES]
     assert {m.api for m in plan} == {"anthropic"} and len(plan) == 9
     assert all(m.api_id and m.paid == (m.std[0] / 2, m.std[1] / 2) for m in plan)
     assert {m.key for m in registry.SCREENERS} == {"claude-haiku-5.5", "claude-sonnet-5.5"}
@@ -182,3 +182,25 @@ def test_truncation_at_the_ceiling_is_final():
     assert next_max_tokens("xhigh", [dict(cut, max_tokens=40000)]) == TOKEN_CEILING
     parse = {"failed": True, "fail_reason": "parse: x", "max_tokens": TOKEN_CEILING}
     assert not is_final([parse]) and is_final([parse] * 3)
+
+
+def test_open_models():
+    open_ = [m for m in registry.MODELS if m.role == "open"]
+    assert len(open_) == 20 and {m.api for m in open_} == {"openrouter"}
+    assert all(m.mode == "sync" and m.paid == m.std for m in open_)
+    # effort models get medium; models that think by default get a bigger first output cap
+    from bench.client import cap_for
+    assert registry.get("qwen4-max").default_effort == "medium"
+    assert registry.get("mimo-v2.6-pro").default_effort is None and cap_for(registry.get("mimo-v2.6-pro"), None) == 32000
+    assert cap_for(registry.get("llama-4-maverick"), None) == 4000
+    body = build_body(registry.get("glm-5.4"), "medium", load_comics()[0], ["x"] * load_comics()[0].n)
+    assert body["reasoning"]["effort"] == "medium" and body["usage"] == {"include": True}
+    assert body["provider"]["sort"] == "price" and "fp4" not in body["provider"]["quantizations"]
+
+
+def test_prefix_sample():
+    from aggregate import prefix_sample
+    ranked = [f"c{i}" for i in range(1000)]
+    assert prefix_sample(set(ranked), ranked) == set(ranked)
+    assert prefix_sample(set(ranked[:600]) | {"c999"}, ranked) == set(ranked[:600])  # smoke answer dropped
+    assert prefix_sample(set(ranked[:199]) | {"c700"}, ranked) == set(ranked[:200])  # 98% of the first 200
