@@ -119,7 +119,7 @@ def main() -> None:
                     "at least 18 x min comics has that many per stratum)")
     ap.add_argument("--seed", type=int, default=1)
     # every model in the plan answers all comics at its default effort, so all of them define difficulty
-    ap.add_argument("--screeners", default=",".join(m.key for m in registry.MODELS if m.role != "extra"),
+    ap.add_argument("--screeners", default=",".join(m.key for m in registry.MODELS if m.role in registry.PLAN_ROLES),
                     help="models whose losses define difficulty (each needs results on all comics)")
     ap.add_argument("--legacy", action="store_true", help="use the 2024 runs as a difficulty proxy (planning)")
     ap.add_argument("--exclude-suspicious", action="store_true")

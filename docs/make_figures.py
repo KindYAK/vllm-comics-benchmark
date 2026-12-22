@@ -166,7 +166,7 @@ def default_rows(rows):
     out = []
     for r in rows:
         m = registry.BY_KEY.get(r["key"])
-        if m and m.role != "extra" and (m.default_effort or "none") == r["effort"]:
+        if m and m.role in registry.PLAN_ROLES and (m.default_effort or "none") == r["effort"]:
             out.append(r)
     return out
 

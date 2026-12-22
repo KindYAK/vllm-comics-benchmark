@@ -43,7 +43,8 @@ def build_body(model: Model, effort: str | None, comic: Comic, image_refs: list[
     """Chat Completions body. image_refs are in *shown* order."""
     body: dict = {
         "messages": [{"role": "user", "content": build_content(image_refs)}],
-        "max_tokens": max_tokens or MAX_TOKENS[effort],
+        "max_tokens": max_tokens or cap_for(model, effort),
+        "usage": {"include": True},  # OpenRouter returns the cost actually charged
     }
     if effort and effort != "none":
         body["reasoning"] = {"effort": effort, "exclude": True}
@@ -55,7 +56,18 @@ def build_body(model: Model, effort: str | None, comic: Comic, image_refs: list[
             body["service_tier"] = "flex"
         if model.mode == "flex" and model.provider:
             body["provider"] = {"only": [model.provider], "allow_fallbacks": False}
+        elif model.mode == "sync" and model.routing:
+            body["provider"] = dict(model.routing)
     return body
+
+
+def cap_for(model: Model, effort: str | None) -> int:
+    """First output cap: the model's own if it has one, else the effort's."""
+    return model.max_tokens or MAX_TOKENS[effort]
+
+
+class OutOfCredits(Exception):
+    """OpenRouter answered 402: the balance or the key's limit is used up. Stop, record nothing."""
 
 
 def image_refs_inline(comic: Comic, shown: list[int]) -> list[str]:
@@ -125,6 +137,8 @@ async def post_chat(http: httpx.AsyncClient, body: dict, tries: int = 8) -> dict
                 status = int(code) if str(code).isdigit() else 500
             if status == 200:
                 return data
+            if status == 402:
+                raise OutOfCredits(str(err or r.text)[:300])
             if status not in RETRYABLE or i == tries - 1:
                 raise RuntimeError(f"HTTP {status}: {str(err or r.text)[:300]}")
             log.info("retry %s after HTTP %s: %s", i + 1, status, str(err)[:120])

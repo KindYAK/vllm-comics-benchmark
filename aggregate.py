@@ -47,6 +47,32 @@ def subset_ids(name: str) -> set[str] | None:
     return {it["comic_id"] for it in json.loads(path.read_text(encoding="utf-8"))["items"]}
 
 
+def ranked_ids() -> list[str]:
+    """Every comic in the order of the nested ranking (subsets/core.json ranks all comics)."""
+    data = json.loads((ROOT / "subsets" / "core.json").read_text(encoding="utf-8"))
+    return [i["comic_id"] for i in sorted(data["items"], key=lambda i: i["rank"])]
+
+
+def prefix_sample(done: set[str], ranked: list[str], sizes=(600, 200), share: float = 0.98) -> set[str]:
+    """The largest prefix of the ranking a model has answered: all comics, or the first 600 or 200.
+
+    Models outside the Claude plan (role="open") run on all comics or on a prefix of the ranking;
+    a prefix is a stratified random sample, so the usual weights apply. Answers outside it (the
+    smoke test) are left out.
+    """
+    for k in (len(ranked), *sizes):
+        first = set(ranked[:k])
+        if len(first & done) >= share * len(first):
+            return first
+    return done
+
+
+def sample_for(model, effort, done, core, frontier, ranked) -> set[str] | None:
+    if model is not None and model.role == "open":
+        return prefix_sample(done, ranked)
+    return planned_comics(model, effort, core, frontier)
+
+
 def planned_comics(model, effort, core, frontier) -> set[str] | None:
     """The sample this (model, effort) belongs to; None = all comics."""
     if model is None or (model.screen and model.screen == effort):
@@ -58,13 +84,14 @@ def summarise() -> list[dict]:
     comics = {c.comic_id: c for c in load_comics()}
     stratum_of, sizes = load_strata()
     core, frontier = subset_ids("core"), subset_ids("frontier")
+    ranked = ranked_ids()
     rows, finals = [], {}
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
-        allowed = planned_comics(model, effort, core, frontier)
-        recs = [r for cid, r in final_records(path).items()
-                if cid in comics and (allowed is None or cid in allowed)]
+        fin = final_records(path)
+        allowed = sample_for(model, effort, set(fin), core, frontier, ranked)
+        recs = [r for cid, r in fin.items() if cid in comics and (allowed is None or cid in allowed)]
         finals[(key, effort or "none")] = {r["comic_id"]: r for r in recs}
         if not recs:
             continue
@@ -158,12 +185,14 @@ def paired(rows: list[dict]) -> list[dict]:
     stratum_of, sizes = load_strata()
     comics = {c.comic_id for c in load_comics()}
     core, frontier = subset_ids("core"), subset_ids("frontier")
+    ranked = ranked_ids()
     finals = {}
     for path in result_files():
         key, effort = parse_name(path)
         model = registry.BY_KEY.get(key)
-        allowed = planned_comics(model, effort, core, frontier)
-        finals[(key, effort or "none")] = {cid: r for cid, r in final_records(path).items()
+        fin = final_records(path)
+        allowed = sample_for(model, effort, set(fin), core, frontier, ranked)
+        finals[(key, effort or "none")] = {cid: r for cid, r in fin.items()
                                            if cid in comics and (allowed is None or cid in allowed)}
     points = [r for r in rows if r["key"] != "random"]
     by_key = {}

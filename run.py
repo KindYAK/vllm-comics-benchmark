@@ -28,8 +28,8 @@ import httpx
 from dotenv import load_dotenv
 
 from bench import anthropic_api, batch, registry
-from bench.client import (API, MAX_TOKENS, build_body, headers, image_refs_inline, image_refs_urls,
-                          make_record, post_chat)
+from bench.client import (API, MAX_TOKENS, OutOfCredits, build_body, cap_for, headers, image_refs_inline,
+                          image_refs_urls, make_record, post_chat)
 from bench.data import Comic, load_comics, load_panel_urls, shown_order
 from bench.estimate import calibrate, comic_cost
 from bench.results import TOKEN_CEILING, is_final, read_jsonl, result_files, results_path_for
@@ -61,8 +61,8 @@ def is_done(recs: list[dict]) -> bool:
     return is_final(recs)
 
 
-def next_max_tokens(effort: str | None, recs: list[dict]) -> int:
-    cap = MAX_TOKENS[effort]
+def next_max_tokens(effort: str | None, recs: list[dict], model: registry.Model | None = None) -> int:
+    cap = cap_for(model, effort) if model else MAX_TOKENS[effort]
     if recs and recs[-1].get("fail_reason") == "truncated":
         cap = min(TOKEN_CEILING, (recs[-1].get("max_tokens") or cap) * 2)
     return cap
@@ -127,10 +127,13 @@ def pending_ids(key: str, effort: str | None) -> set[str]:
     return ids
 
 
-def committed() -> tuple[float, float]:
-    """Money already spent (all result files) and estimated for batches not collected yet."""
-    spent = sum(r.get("cost_paid") or 0.0 for f in result_files() for r in read_jsonl(f))
-    pending = sum(s.get("est") or 0.0 for _, s in batch.pending_states())
+def committed(apis: set[str] | None = None) -> tuple[float, float]:
+    """Money already spent (result files) and estimated for batches not collected yet, on the given
+    APIs (None = all). The Claude API and OpenRouter are paid from different accounts."""
+    def counts(api):
+        return apis is None or (api or "openrouter") in apis
+    spent = sum(r.get("cost_paid") or 0.0 for f in result_files() for r in read_jsonl(f) if counts(r.get("api")))
+    pending = sum(s.get("est") or 0.0 for _, s in batch.pending_states() if counts(s.get("api")))
     return spent, pending
 
 
@@ -158,7 +161,7 @@ async def run_sync(model, effort, mode, todo, records, path, args, ledger: dict)
             if stop.is_set():
                 return
             recs = records.get(comic.comic_id, [])
-            cap = next_max_tokens(effort, recs)
+            cap = next_max_tokens(effort, recs, model)
             shown = shown_order(comic.comic_id, comic.n)
             try:
                 if ac is not None:
@@ -168,6 +171,11 @@ async def run_sync(model, effort, mode, todo, records, path, args, ledger: dict)
                     body = build_body(m, effort, comic, image_refs_inline(comic, shown), max_tokens=cap)
                     resp = await post_chat(http, body)
                 rec = make_record(model, effort, mode, comic, resp, attempt=len(recs) + 1, max_tokens=cap)
+            except OutOfCredits as e:
+                if not stop.is_set():
+                    log.error("OpenRouter: out of credits (%s); stopping, nothing recorded", e)
+                stop.set()
+                return
             except RuntimeError as e:
                 rec = make_record(model, effort, mode, comic, None, error=str(e)[:300],
                                   attempt=len(recs) + 1, max_tokens=cap)
@@ -222,7 +230,7 @@ def submit_batches(model, effort, todo, records, args, measured) -> list[str]:
 
     for comic in todo:
         recs = records.get(comic.comic_id, [])
-        cap = next_max_tokens(effort, recs)
+        cap = next_max_tokens(effort, recs, model)
         if claude:
             body = anthropic_api.build_params(model, effort, comic, cap)
         else:
@@ -315,8 +323,8 @@ def main() -> None:
     ap.add_argument("--max-cost", type=float, default=None,
                     help="refuse/stop when estimated (batch) or spent (sync) cost of this call exceeds it")
     ap.add_argument("--budget", type=float, default=None,
-                    help="refuse if money spent by all runs so far + uncollected batches + this call's "
-                         "estimate would exceed it (USD)")
+                    help="refuse if money spent so far on the APIs of this call (Claude API or OpenRouter, "
+                         "counted apart) + uncollected batches + this call's estimate would exceed it (USD)")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--batch-size", type=int, default=200)
     ap.add_argument("--dry-run", action="store_true", help="print the plan and cost estimate, send nothing")
@@ -358,9 +366,10 @@ def main() -> None:
     for model, effort, mode, todo, *_rest, est in plan:
         print(f"{model.key:24} {str(effort):7} {mode:6} {len(todo):5} {est:8.2f}")
     print(f"{'total':45} {total:8.2f}")
-    spent, pending = committed()
-    print(f"spent so far ${spent:.2f}, uncollected batches ~${pending:.2f}, this call ~${total:.2f}"
-          f" -> ${spent + pending + total:.2f}")
+    apis = {m.api for m, *_ in plan}
+    spent, pending = committed(apis)
+    print(f"spent so far on {'+'.join(sorted(apis))} ${spent:.2f}, uncollected batches ~${pending:.2f},"
+          f" this call ~${total:.2f} -> ${spent + pending + total:.2f}")
     if args.dry_run:
         return
     if any(m.api == "openrouter" for m, *_ in plan):
