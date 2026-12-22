@@ -186,7 +186,7 @@ def test_truncation_at_the_ceiling_is_final():
 
 def test_open_models():
     open_ = [m for m in registry.MODELS if m.role == "open"]
-    assert len(open_) == 19 and {m.api for m in open_} == {"openrouter"}
+    assert len(open_) == 20 and {m.api for m in open_} == {"openrouter"}
     assert all(m.mode == "sync" and m.paid == m.std for m in open_)
     # effort models get medium; models that think by default get a bigger first output cap
     from bench.client import cap_for

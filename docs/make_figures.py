@@ -221,6 +221,86 @@ def results_lines(t, mode, rows):
     plt.close(fig)
 
 
+WEST = {"Gemma", "Mistral", "Nemotron", "Llama"}  # open-weight models from outside China
+GROUPS = [("Claude", "s1"), ("Chinese labs", "s2"), ("other open-weight", "s3")]
+# label offsets (points) on the all-models chart, placed by hand; default: right of the point
+OPEN_LABEL = {
+    "GLM-5.3 Flash": (0, -11, "center"), "Qwen4 35B-A3B": (-7, 5, "right"), "Mistral 5 Flash": (-4, 11, "center"),
+    "Gemma 4 31B": (9, 0, "left"), "Haiku 5.5": (9, 0, "left"), "Gemma 4 31B thinking": (0, 11, "center"),
+    "Seed 2.0 Mini": (-9, 0, "right"), "GLM-5.4": (-9, 0, "right"), "MiniMax M3.1 Flash": (9, -3, "left"),
+    "Nemotron 3.5 Super VL": (9, 0, "left"), "DeepSeek V4.1 Flash": (-9, 5, "right"), "Step-5": (-8, 4, "right"),
+    "Qwen3.8 27B": (-9, 1, "right"), "MiMo V2.6 Pro": (0, -11, "center"), "Kimi K3.1 Pro": (9, 7, "left"),
+    "Qwen4 Max": (0, 12, "center"), "Sonnet 5.5": (9, -3, "left"), "Sonnet 5": (9, 0, "left"),
+    "Sonnet 4.6": (4, -12, "center"), "Hunyuan HY4": (-9, 4, "right"), "Opus 5.5": (-9, -4, "right"),
+    "Opus 5": (8, -9, "left"), "MiniMax M4": (6, 12, "left"), "Opus 4.8": (9, 5, "left"),
+    "Mistral Large 4": (9, -5, "left"), "Seed 2.1 Turbo": (9, 0, "left"),
+}
+
+
+def one_point_rows(rows):
+    """One row per model, at its default effort: the Claude plan and the role="open" models."""
+    from bench import registry
+    out = []
+    for r in rows:
+        m = registry.BY_KEY.get(r["key"])
+        if m and m.role in (*registry.PLAN_ROLES, "open") and (m.default_effort or "none") == r["effort"]:
+            group = "Claude" if m.role != "open" else "other open-weight" if m.line in WEST else "Chinese labs"
+            out.append({**r, "group": group})
+    return out
+
+
+def pareto(ps):
+    """Points no other point beats on both cost and quality, cheapest first."""
+    front = []
+    for r in sorted(ps, key=lambda r: (r["cost_per_1k"], -r["quality"])):
+        if not front or r["quality"] > front[-1]["quality"]:
+            front.append(r)
+    return front
+
+
+def results_open(t, mode, rows):
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+    style(t)
+    fig, ax = plt.subplots(figsize=(11, 7.6))
+    pts = one_point_rows(rows)
+    # 200 comics are too few to claim a place on the line (see README), so it uses the others
+    front = pareto([r for r in pts if r["n"] >= 500])
+    ax.plot([r["cost_per_1k"] for r in front], [r["quality"] for r in front], color=t["muted"], linewidth=7,
+            alpha=0.35, zorder=1, solid_capstyle="round", solid_joinstyle="round", label="best value for money")
+    for group, slot in GROUPS:
+        ps = [r for r in pts if r["group"] == group]
+        ax.errorbar([r["cost_per_1k"] for r in ps], [r["quality"] for r in ps], yerr=[2 * r["se"] for r in ps],
+                    fmt="none", ecolor=t[slot], elinewidth=1.1, alpha=0.45, capsize=0, zorder=2)
+        for r in ps:
+            full = r["n"] > 1000
+            ax.scatter(r["cost_per_1k"], r["quality"], s=58, zorder=4, linewidths=2,
+                       color=t[slot] if full else t["bg"], edgecolors=t["bg"] if full else t[slot])
+            dx, dy, ha = OPEN_LABEL.get(r["tier"], (8, 0, "left"))
+            ax.annotate(r["tier"], (r["cost_per_1k"], r["quality"]), xytext=(dx, dy), textcoords="offset points",
+                        ha=ha, va="center", fontsize=9, color=t["text"], zorder=5,
+                        fontweight="bold" if r in front else "normal")
+        ax.scatter([], [], s=58, color=t[slot], label=group)
+    rnd = next(r for r in rows if r["key"] == "random")
+    ax.set_xscale("log")
+    ax.set_xlim(0.17, 62)
+    ax.set_ylim(0.55, 0.89)
+    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 5)))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"${v:g}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlabel("cost of 1000 comics at list price, retries included (log scale)")
+    ax.set_ylabel("quality = 1 − loss")
+    axes_style(ax, t)
+    ax.legend(loc="upper left", frameon=False, fontsize=10, labelcolor=t["text"])
+    ax.set_title(f"{len({r['key'].removesuffix('-thinking') for r in pts})} models: quality against cost", loc="left", fontsize=13, fontweight="bold",
+                 color=t["text"], pad=12)
+    fig.text(0.01, 0.01, "Filled: all 1794 comics; hollow: estimated from 600 or 200. Bars: ±2 standard errors. Bold and the grey"
+             " line: no model run on 600+ comics\nis both cheaper and better."
+             f" A random order scores {rnd['quality']:.2f}.", fontsize=9, color=t["text2"])
+    fig.tight_layout(rect=(0, 0.045, 1, 1))
+    fig.savefig(OUT / f"results-open-{mode}.png", dpi=130, facecolor=t["bg"])
+    plt.close(fig)
+
+
 def money(v):
     return f"${v:.2f}" if v < 1 else f"${v:.1f}" if v < 10 else f"${v:.0f}"
 
@@ -284,6 +364,7 @@ def main():
         if rows:
             results_lines(t, mode, rows)
             results_sweep(t, mode, rows)
+            results_open(t, mode, rows)
     print(f"wrote {sorted(p.name for p in OUT.glob('*.png'))}")
 
 

@@ -162,6 +162,8 @@ MODELS: list[Model] = [
         # Tencent's own endpoint (fp4): the others charge twice the list price
         ("hy4", "tencent/hy4", "Hunyuan", "Hunyuan HY4", 4, (0.417, 1.25), LMH, 32000, {"only": ["tencent"]}),
         ("gemma-4-31b", "google/gemma-4-31b-it", "Gemma", "Gemma 4 31B", 2, (0.2, 0.4), (), 16000),
+        # the same model with reasoning switched on (its default is off)
+        ("gemma-4-31b-thinking", "google/gemma-4-31b-it", "Gemma", "Gemma 4 31B thinking", 2, (0.2, 0.4), LMH, None),
         ("mistral-large-4", "mistralai/mistral-large-4-0", "Mistral", "Mistral Large 4", 4, (0.7, 2.1), LMH,
          32000),
         ("mistral-5-flash", "mistralai/mistral-5-flash", "Mistral", "Mistral 5 Flash", 2, (0.084, 0.24), LMH,

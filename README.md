@@ -4,7 +4,7 @@
 
 **Can a vision LLM put shuffled comic panels back in order?**
 
-1794 xkcd comics · 7305 panels · Claude 4.x, 5 and 5.5 · quality vs cost and reasoning effort
+1794 xkcd comics · 7305 panels · 9 Claude models, 19 Chinese and open-weight ones · quality vs cost and reasoning effort
 
 [![python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![comics](https://img.shields.io/badge/comics-1794-257de0)](#how-it-works)
@@ -35,7 +35,7 @@ makes it a good probe of narrative understanding across model sizes and reasonin
   <img alt="Quality against cost of 1000 comics, one line per Claude generation. Fable 5.2 at 0.86 is far above every other model; Opus 5, Opus 5.5, Opus 4.8 and Sonnet 4.6 cluster between 0.72 and 0.75; Haiku 5.5 reaches 0.65 for 50 cents, Haiku 4.5 0.58 for 2 dollars" src="docs/img/results-lines-light.png">
 </picture>
 
-Every model answered all 1794 comics at reasoning effort `medium` (Haiku 4.5 has no effort setting
+Every Claude model answered all 1794 comics at reasoning effort `medium` (Haiku 4.5 has no effort setting
 and runs without thinking).
 
 | Model | Generation | Quality ± SE | Exact order | $ per 1000 comics |
@@ -98,8 +98,68 @@ Quality · list price of 1000 comics; bold is the best level of each model.
   Haiku's and 14% of Sonnet's answers are cut off and count as random guesses, which is why both
   score lower at `max` than at `xhigh`.
 - **Best buys:** Fable 5.2 beats every other model at every effort, even at `low` (0.869 for $20
-  per 1000 comics); its best level is `xhigh` (0.903 for $41). At the cheap end, Haiku 5.5 at
-  `medium` scores 0.648 for $0.51.
+  per 1000 comics); its best level is `xhigh` (0.903 for $41). The cheap end belongs to the
+  open-weight models below.
+
+### Chinese and open-weight models
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-open-dark.png">
+  <img alt="Quality against cost of 1000 comics for 28 models. The best value for money runs from GLM-5.3 Flash, Qwen4 35B and Mistral 5 Flash at about 30 cents through Gemma 4 with thinking, DeepSeek V4.1 Flash at $2.8 and Qwen4 Max at $4.4 to Claude Fable 5.2 at $22" src="docs/img/results-open-light.png">
+</picture>
+
+Nineteen models from thirteen labs, one point each (two for Gemma 4), through [OpenRouter](https://openrouter.ai): the
+newest models that accept images, large and small, at effort `medium` where the model has the
+setting and in its default mode otherwise. All but Qwen4 Max and the two Seed models are open-weight.
+
+| Model | Lab | Quality ± SE | Exact order | $ per 1000 comics | Reasoning tokens | Comics |
+|---|---|---|---|---|---|---|
+| Hunyuan HY4 | Tencent | 0.758 ± 0.026 | 55% | $12.1 | 8,970 | 199 |
+| MiniMax M4 | MiniMax | 0.756 ± 0.018 | 53% | $16.6 | 3,429 | 200 |
+| Seed 2.1 Turbo | ByteDance | 0.753 ± 0.022 | 57% | $27.1 | 8,390 | 200 |
+| Qwen4 Max | Alibaba | 0.750 ± 0.011 | 54% | $4.39 | 545 | 600 |
+| **DeepSeek V4.1 Flash** | DeepSeek | **0.739** ± 0.006 | 54% | $2.76 | 3,868 | 1794 |
+| Mistral Large 4 | Mistral | 0.722 ± 0.017 | 44% | $21.9 | 9,132 | 200 |
+| Qwen3.8 27B | Alibaba | 0.717 ± 0.012 | 46% | $2.99 | 971 | 600 |
+| Gemma 4 31B thinking | Google | 0.710 ± 0.011 | 48% | $0.95 | 1,337 | 600 |
+| Kimi K3.1 Pro | Moonshot | 0.709 ± 0.009 | 49% | $4.11 | 219 | 600 |
+| Step-5 | StepFun | 0.692 ± 0.024 | 44% | $2.96 | 315 | 200 |
+| Mistral 5 Flash | Mistral | 0.687 ± 0.006 | 42% | $0.34 | 826 | 1794 |
+| MiMo V2.6 Pro | Xiaomi | 0.686 ± 0.018 | 44% | $4.07 | 3,721 | 200 |
+| Gemma 4 31B | Google | 0.685 ± 0.006 | 43% | $0.35 | 0 | 1794 |
+| GLM-5.4 | Z.ai | 0.678 ± 0.025 | 44% | $2.02 | 49 | 200 |
+| Qwen4 35B-A3B | Alibaba | 0.670 ± 0.006 | 41% | $0.27 | 1,355 | 1794 |
+| Nemotron 3.5 Super VL | NVIDIA | 0.660 ± 0.006 | 38% | $2.45 | 3,729 | 1794 |
+| GLM-5.3 Flash | Z.ai | 0.659 ± 0.007 | 38% | $0.27 | 95 | 1794 |
+| Seed 2.0 Mini | ByteDance | 0.643 ± 0.006 | 36% | $1.72 | 2,523 | 1794 |
+| MiniMax M3.1 Flash | MiniMax | 0.635 ± 0.007 | 35% | $2.12 | 2,231 | 1794 |
+| Llama 4 Maverick | Meta | 0.570 ± 0.007 | 26% | $0.64 | 0 | 1794 |
+
+- **DeepSeek V4.1 Flash plays at Opus level for a quarter of the price.** On all 1794 comics it is
+  level with Opus 5.5 (+0.005 ± 0.007) and Opus 5 (−0.008 ± 0.007) at $2.76 against $12.3 and $15.0.
+  Qwen4 Max is level with it (−0.002 ± 0.014).
+- **Only Fable 5.2 gets past 0.76.** The expensive newcomers do not: on the same 200 comics
+  HY4, MiniMax M4 and Seed 2.1 Turbo score 0.02–0.03 *below* DeepSeek (within the error, ± 0.02–0.03),
+  at 4–10× its price.
+- **At the cheap end Haiku 5.5 is beaten on both axes.** Mistral 5 Flash (+0.040 ± 0.008),
+  Gemma 4 31B (+0.037 ± 0.007) and Qwen4 35B-A3B (+0.023 ± 0.008) are better and cost less. The first
+  two match Sonnet 5, which costs 14× more.
+- **A flagship is no guarantee.** Kimi K3.1 Pro, GLM-5.4, Step-5 and MiMo V2.6 Pro trail DeepSeek by
+  0.04–0.10 on the same comics. GLM-5.4 hardly reasons here: 49 tokens per comic on average.
+- **Thinking helps Gemma, more thinking does not help DeepSeek.** Switched on, reasoning lifts Gemma 4
+  by 0.024 ± 0.012 for 2.7× the price. DeepSeek at `high` scores the same as at `medium`
+  (+0.000 ± 0.012, 600 comics).
+
+How far to trust the points: the *Comics* column says how many each model answered, always the first
+200 or 600 of the ranking behind the sweep subset, or all of them. For the 18 models that ran on
+everything, an estimate from those 200 comics alone misses the full score by 0.019 (root mean
+square) and by 0.044 at worst, mostly upwards for strong models. So compare 200-comic points
+through the paired differences on the same comics in [`results/paired.csv`](results/paired.csv).
+
+Cost is OpenRouter's catalog price on 2026-12-22, retries included. Except in a five-comic smoke test, requests went to the cheapest
+provider that does not declare 4-bit weights (HY4: Tencent's own endpoint), so the actual charge
+can differ from the catalog; every answer in `results/raw` records both, and its provider. Llama 4 Maverick's
+provider takes at most 10 images, so the 49 comics with more panels count as random guesses.
 
 ## How it works
 
@@ -123,8 +183,8 @@ flowchart LR
    `(n − LCS)/(n − 1)` and the adjacent swaps needed to fix it, divided by `n(n − 1)/2`.
    0 is perfect, 1 is reversed, a random order scores **0.526** on this dataset. Charts show
    `quality = 1 − loss`.
-3. **All comics, then a difficulty-weighted subset.** Every model answers all 1794 comics at effort
-   `medium`. The reasoning-effort sweep costs up to 50× more per comic at `max`, so it runs on
+3. **All comics, then a difficulty-weighted subset.** Every Claude model answers all 1794 comics at
+   effort `medium`; the open-weight ones answer all of them, or the first 600 or 200 of the ranking below. The reasoning-effort sweep costs up to 50× more per comic at `max`, so it runs on
    a subset: the models' mean loss is a comic's difficulty, comics are grouped by panel count ×
    difficulty tercile, and hard groups are sampled up to ~3× denser than easy ones, since what every
    model solves says little about effort. Each sampled comic carries the weight `N_h / n_h`,
@@ -194,7 +254,7 @@ took off in 2025.
 git clone https://github.com/KindYAK/vllm-comics-benchmark.git && cd vllm-comics-benchmark
 poetry install
 ant auth login        # Claude API sign-in (https://platform.claude.com), or set ANTHROPIC_API_KEY
-# OpenRouter models (role:extra) also need OPENROUTER_API_KEY in .env
+# OpenRouter models (role:open, role:extra) need OPENROUTER_API_KEY in the environment or .env
 
 python run.py --model role:core --limit 5 --dry-run                  # what it would cost
 python run.py --model role:core --limit 5 --budget 200               # 0 · smoke test (batch)
@@ -205,12 +265,13 @@ python run.py --collect                                              #     wait 
 python make_subset.py                                                # 2 · difficulty -> subsets/frontier.json
 python run.py --model role:sweep --effort sweep --subset subsets/frontier.json --no-wait --budget 200
 python run.py --collect                                              # 3 · the effort sweep
+python run.py --model role:open --subset subsets/pilot200.json --budget 50   # 4 · open models, 200 comics each
 python aggregate.py && python docs/make_figures.py                   # summary.csv, paired.csv, figures
 ```
 
 Re-running a command resumes it and retries failed comics. `--dry-run` prints what would run and
 its estimated cost without sending anything. `--budget 200` refuses a call when the money already
-spent (all result files), the batches still running and this call's estimate would together pass
+spent on the same account (Claude API or OpenRouter), the batches still running and this call's estimate would together pass
 $200; `--max-cost 10` caps a single call. Estimates use measured
 token counts once a (model, effort) has 5 answers. After the smoke test, check in `results/raw/` that answers parse and that `reasoning_tokens` change with the
 effort. The panel images (`data/xkcd/<comic>/panel_k.jpg`) are not in the main branch; the
